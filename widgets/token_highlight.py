@@ -17,6 +17,7 @@ TOKEN_PATTERN = re.compile(
     r'|(?P<tag></?[A-Za-z][^<>]*>)'
     r'|(?P<brace>\{[^{}]+\})'
 )
+CONDITIONAL_TOKEN_PATTERN = re.compile(r'\{([MFSP]\d*)\.[^{}]*\}')
 
 
 @dataclass(frozen=True)
@@ -83,10 +84,12 @@ def iter_highlight_tokens(text: str) -> Iterator[HighlightToken]:
 def validate_translation_tokens(source: str, translation: str) -> TokenValidationResult:
     source_tokens = tuple(token.text for token in iter_highlight_tokens(source))
     translation_tokens = tuple(token.text for token in iter_highlight_tokens(translation))
+    source_keys = tuple(token_compare_key(token) for token in source_tokens)
+    translation_keys = tuple(token_compare_key(token) for token in translation_tokens)
 
-    missing = tuple((Counter(source_tokens) - Counter(translation_tokens)).elements())
-    extra = tuple((Counter(translation_tokens) - Counter(source_tokens)).elements())
-    order_mismatch = not missing and not extra and source_tokens != translation_tokens
+    missing = __unmatched(source_tokens, Counter(source_keys) - Counter(translation_keys))
+    extra = __unmatched(translation_tokens, Counter(translation_keys) - Counter(source_keys))
+    order_mismatch = not missing and not extra and source_keys != translation_keys
     linebreak_mismatch = __linebreak_count(source_tokens) != __linebreak_count(translation_tokens)
 
     return TokenValidationResult(
@@ -95,6 +98,22 @@ def validate_translation_tokens(source: str, translation: str) -> TokenValidatio
         order_mismatch=order_mismatch,
         linebreak_mismatch=linebreak_mismatch,
     )
+
+
+def token_compare_key(token: str) -> str:
+    # {M0.he}{F0.she} and {S0.was}{P0.were} carry text that translators must translate; compare only the selector.
+    match = CONDITIONAL_TOKEN_PATTERN.fullmatch(token)
+    return f'{{{match.group(1)}.*}}' if match else token
+
+
+def __unmatched(tokens: tuple[str, ...], keys: Counter) -> tuple[str, ...]:
+    unmatched = []
+    for token in tokens:
+        key = token_compare_key(token)
+        if keys[key] > 0:
+            keys[key] -= 1
+            unmatched.append(token)
+    return tuple(unmatched)
 
 
 def __linebreak_count(tokens: tuple[str, ...]) -> int:

@@ -109,6 +109,19 @@ class ReleaseValidationTests(unittest.TestCase):
         self.assertTrue(any('Extra translation token' in reason for reason in warnings))
         self.assertTrue(any('Token order differs' in reason for reason in warnings))
 
+    def test_translated_conditional_tokens_are_not_reported(self):
+        gendered = make_record(
+            idx=1,
+            source='Did {M0.he}{F0.she} meet {1.SimFirstName}?',
+            translation='{M0.Anh ấy}{F0.Cô ấy} đã gặp {1.SimFirstName} chưa?',
+            flag=FLAG_TRANSLATED,
+        )
+
+        report = validate_release_records([gendered], 'Export JSON', 'VI_VN')
+        token_codes = {issue.code for issue in report.issues} & {'MISSING_TOKEN', 'EXTRA_TOKEN', 'TOKEN_ORDER_MISMATCH'}
+
+        self.assertEqual(token_codes, set())
+
     def test_soft_status_records_are_warnings_and_strict_status_records_are_critical(self):
         untranslated = make_record(idx=1, source='Hello', translation='Hello', flag=FLAG_UNVALIDATED)
         draft = make_record(idx=2, source='Draft', translation='Draft text', flag=FLAG_TRANSLATED)

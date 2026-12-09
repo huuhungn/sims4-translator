@@ -75,6 +75,27 @@ class TokenHighlightTests(unittest.TestCase):
         ok = validate_translation_tokens('{0.SimFirstName}\\n{1.Money}', '{0.SimFirstName}\\n{1.Money}')
         self.assertTrue(ok.ok)
 
+    def test_translation_token_validator_accepts_translated_conditional_text(self):
+        gender = validate_translation_tokens(
+            'Did {M0.he}{F0.she} meet {1.SimFirstName}?',
+            '{M0.Anh ấy}{F0.Cô ấy} đã gặp {1.SimFirstName} chưa?',
+        )
+        self.assertTrue(gender.ok, gender.details())
+
+        plural = validate_translation_tokens('{S.Wolfsbane}{P.Wolfsbanes} {S0.was}{P0.were}', '{S.Cỏ}{P.Cỏ} {S0.là}{P0.là}')
+        self.assertTrue(plural.ok, plural.details())
+
+        dropped = validate_translation_tokens('Did {M0.he}{F0.she} go?', '{M0.Anh ấy} đi chưa?')
+        self.assertEqual(('{F0.she}',), dropped.missing)
+        self.assertEqual((), dropped.extra)
+
+        swapped = validate_translation_tokens('{M0.he}{F0.she}', '{F0.cô ấy}{M0.anh ấy}')
+        self.assertTrue(swapped.order_mismatch)
+
+        renamed = validate_translation_tokens('{0.SimFirstName}', '{0.SimTên}')
+        self.assertEqual(('{0.SimFirstName}',), renamed.missing)
+        self.assertEqual(('{0.SimTên}',), renamed.extra)
+
     def test_table_delegate_renders_different_highlight_spans_for_token_groups(self):
         delegate = MainDelegatePaint()
 
