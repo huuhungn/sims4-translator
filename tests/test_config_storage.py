@@ -204,7 +204,21 @@ class ConfigStorageTests(unittest.TestCase):
             manager = self.__manager_in(root)
 
             self.assertEqual(manager.value('api', 'deepl_key'), '')
-            self.assertIn('saved:fx', (config_dir / 'config.xml.corrupt').read_text(encoding='utf-8'))
+            copies = list(config_dir.glob('config.xml.corrupt-*'))
+            self.assertEqual(len(copies), 1)
+            self.assertIn('saved:fx', copies[0].read_text(encoding='utf-8'))
+
+    def test_corrupt_config_copy_failure_does_not_block_startup(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            config_dir = root / 'userdata'
+            config_dir.mkdir()
+            (config_dir / 'config.xml').write_text('<config><api>', encoding='utf-8')
+
+            with patch('singletons.config.shutil.copyfile', side_effect=PermissionError('locked')):
+                manager = self.__manager_in(root)
+
+            self.assertEqual(manager.value('translation', 'source'), 'ENG_US')
 
 
 if __name__ == '__main__':

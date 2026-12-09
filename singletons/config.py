@@ -3,6 +3,7 @@
 import os
 import shutil
 import tempfile
+from datetime import datetime
 import ctypes
 import ctypes.wintypes
 import xml.etree.ElementTree as ElementTree
@@ -128,8 +129,7 @@ class ConfigManager:
                 continue
             except ElementTree.ParseError:
                 if path == self.__config_file:
-                    # Keep the unreadable file so saved settings and API keys can be recovered by hand.
-                    shutil.copy2(path, path.with_name(path.name + '.corrupt'))
+                    self.__keep_corrupt_copy(path)
                     break
                 continue
 
@@ -137,6 +137,18 @@ class ConfigManager:
             self.save()
         if self.__normalize_translation_defaults() or loaded_from_legacy:
             self.save()
+
+    @staticmethod
+    def __keep_corrupt_copy(path: Path) -> None:
+        # Keep the unreadable file so saved settings and API keys can be recovered by hand;
+        # never overwrite an earlier copy, and never block startup if the copy fails.
+        stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
+        target = path.with_name(f'{path.name}.corrupt-{stamp}')
+        try:
+            if not target.exists():
+                shutil.copyfile(path, target)
+        except OSError:
+            pass
 
     def save(self) -> None:
         root = ElementTree.Element('config')
