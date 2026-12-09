@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 2.3.7 - 2026-12-10
+
+### Fixed
+
+- Save settings atomically (temp file, fsync, replace) so a crash or full disk during save can no longer truncate `config.xml` and wipe saved API keys; an unreadable `config.xml` is now kept as a timestamped `config.xml.corrupt-*` copy before defaults are written; API keys, models, and URLs that look like numbers or `true`/`false` are no longer converted on load. Ported from the reliability work in caioohe/sims4-translator (MIT).
+- Stop Release QA and the token checks from flagging translated conditional text: gender pairs such as {M0.he}{F0.she} and singular/plural pairs such as {S0.was}{P0.were} now pass when the words inside are translated, while dropped, extra, or reordered pairs and changed {0.SimFirstName}-style tokens are still reported.
+
 ## Version 2.3.6 - 2026-06-07
 
 ### Added

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ts language="en_US" name="English" version="2.3.6" authors="">
+<ts language="en_US" name="English" version="2.3.7" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>

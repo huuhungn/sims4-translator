@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Release version without the leading v, for example 2.3.6
+        description: Release version without the leading v, for example 2.3.7
         required: true
-        default: 2.3.6
+        default: 2.3.7
   push:
     tags:
       - 'v*.*.*'
