@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
 import os
+import shutil
+import tempfile
 import ctypes
 import ctypes.wintypes
 import xml.etree.ElementTree as ElementTree
@@ -105,6 +107,8 @@ class ConfigManager:
         }
     }
 
+    API_TYPED_OPTIONS = frozenset({'ollama_enabled'})
+
     def __init__(self) -> None:
         self.__config_file = self.__resolve_config_file()
         self.__legacy_config_file = resource_path('prefs', CONFIG_FILE_NAME)
@@ -124,6 +128,8 @@ class ConfigManager:
                 continue
             except ElementTree.ParseError:
                 if path == self.__config_file:
+                    # Keep the unreadable file so saved settings and API keys can be recovered by hand.
+                    shutil.copy2(path, path.with_name(path.name + '.corrupt'))
                     break
                 continue
 
@@ -144,9 +150,21 @@ class ConfigManager:
         reparsed = minidom.parseString(rough)
         prettyxml = reparsed.toprettyxml(indent='  ', encoding='utf-8')
 
-        self.__config_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.__config_file, 'wb') as fp:
-            fp.write(prettyxml)
+        # Write a sibling temp file and swap it in, so a crash mid-save never truncates config.xml.
+        directory = self.__config_file.parent
+        directory.mkdir(parents=True, exist_ok=True)
+        temp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=directory, prefix='.config-', suffix='.tmp', delete=False) as fp:
+                temp_path = fp.name
+                fp.write(prettyxml)
+                fp.flush()
+                os.fsync(fp.fileno())
+            os.replace(temp_path, self.__config_file)
+            temp_path = None
+        finally:
+            if temp_path:
+                Path(temp_path).unlink(missing_ok=True)
 
     def value(self, section: str, option: str) -> Union[str, int, bool, None]:
         return self.__config.get(section, {}).get(option)
@@ -183,7 +201,11 @@ class ConfigManager:
             section_name = section.tag
             for option in section:
                 option_name = option.tag
-                option_value = self.__convert_value(option.text)
+                if section_name == 'api' and option_name not in self.API_TYPED_OPTIONS:
+                    # API keys, models and URLs are opaque text: never coerce '123' or 'true' to int/bool.
+                    option_value = option.text or ''
+                else:
+                    option_value = self.__convert_value(option.text)
                 if section_name not in self.__config:
                     self.__config[section_name] = {}
                 self.__config[section_name][option_name] = option_value
