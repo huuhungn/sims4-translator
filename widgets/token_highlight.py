@@ -116,8 +116,12 @@ def __unmatched(tokens: tuple[str, ...], keys: Counter) -> tuple[str, ...]:
     return tuple(unmatched)
 
 
-def split_dropped_plural_pairs(missing: tuple[str, ...]) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    # Languages without plural forms may drop a whole {S0.x}{P0.y} pair; a half-dropped pair is still an error.
+def split_dropped_plural_pairs(missing: tuple[str, ...],
+                               extra: tuple[str, ...] = ()) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    # Languages without plural forms may drop a whole {S0.x}{P0.y} pair; a half-dropped pair is still an error,
+    # and so is a pair re-pointed to another argument ({S0}{P0} -> {S1}{P1}).
+    if any(__plural_partner(token) for token in extra):
+        return missing, ()
     selectors = {CONDITIONAL_TOKEN_PATTERN.fullmatch(token).group(1)
                  for token in missing if CONDITIONAL_TOKEN_PATTERN.fullmatch(token)}
     dropped = tuple(token for token in missing if __plural_partner(token) in selectors)

@@ -464,7 +464,7 @@ def _record_issues(item: MainRecord, include_untranslated: bool, rid=None, profi
         ))
 
     token_result = validate_translation_tokens(source, translation)
-    missing, dropped_plurals = split_dropped_plural_pairs(token_result.missing)
+    missing, dropped_plurals = split_dropped_plural_pairs(token_result.missing, token_result.extra)
     if missing:
         issues.append(_issue(
             SEVERITY_CRITICAL,

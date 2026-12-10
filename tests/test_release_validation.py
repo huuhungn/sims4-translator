@@ -142,15 +142,23 @@ class ReleaseValidationTests(unittest.TestCase):
             flag=FLAG_TRANSLATED,
         )
 
-        report = validate_release_records([dropped, half, gender], 'Export JSON', 'VI_VN')
+        repointed = make_record(
+            idx=4,
+            source='{S0.Simoleon}{P0.Simoleons}',
+            translation='{S1.Simoleon}{P1.Simoleons}',
+            flag=FLAG_TRANSLATED,
+        )
+
+        report = validate_release_records([dropped, half, gender, repointed], 'Export JSON', 'VI_VN')
         codes = [(issue.code, issue.severity) for issue in report.issues if issue.category == 'Token safety']
 
         self.assertIn(('PLURAL_PAIR_DROPPED', SEVERITY_WARNING), codes)
         critical = [issue for issue in report.issues if issue.code == 'MISSING_TOKEN']
-        self.assertEqual(len(critical), 2)
+        self.assertEqual(len(critical), 3)
         self.assertTrue(all(issue.severity == SEVERITY_CRITICAL for issue in critical))
         self.assertTrue(any('{P0.Simoleons}' in issue.reason and '{S0.Simoleon}' not in issue.reason for issue in critical))
         self.assertTrue(any('{M0.He}' in issue.reason for issue in critical))
+        self.assertTrue(any('{S0.Simoleon}, {P0.Simoleons}' in issue.reason for issue in critical))
 
     def test_soft_status_records_are_warnings_and_strict_status_records_are_critical(self):
         untranslated = make_record(idx=1, source='Hello', translation='Hello', flag=FLAG_UNVALIDATED)
