@@ -19,7 +19,7 @@ from utils.constants import (
     FLAG_VALIDATED,
 )
 from utils.functions import compare, fnv64, text_to_edit, text_to_table, text_to_stbl
-from widgets.token_highlight import validate_translation_tokens
+from widgets.token_highlight import split_dropped_plural_pairs, validate_translation_tokens
 
 
 SEVERITY_CRITICAL = 'Critical'
@@ -464,13 +464,24 @@ def _record_issues(item: MainRecord, include_untranslated: bool, rid=None, profi
         ))
 
     token_result = validate_translation_tokens(source, translation)
-    if token_result.missing:
+    missing, dropped_plurals = split_dropped_plural_pairs(token_result.missing)
+    if missing:
         issues.append(_issue(
             SEVERITY_CRITICAL,
             item,
-            'Missing source token(s): ' + ', '.join(token_result.missing),
+            'Missing source token(s): ' + ', '.join(missing),
             rid=rid,
             code='MISSING_TOKEN',
+            category=CATEGORY_TOKEN,
+        ))
+    if dropped_plurals:
+        issues.append(_issue(
+            SEVERITY_WARNING,
+            item,
+            'Singular/plural pair dropped: ' + ', '.join(dropped_plurals)
+            + '. Fine for languages without plural forms; check the number still reads correctly.',
+            rid=rid,
+            code='PLURAL_PAIR_DROPPED',
             category=CATEGORY_TOKEN,
         ))
     if token_result.extra:

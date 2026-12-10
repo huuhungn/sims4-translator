@@ -92,6 +92,9 @@ class TokenHighlightTests(unittest.TestCase):
         swapped = validate_translation_tokens('{M0.he}{F0.she}', '{F0.cô ấy}{M0.anh ấy}')
         self.assertTrue(swapped.order_mismatch)
 
+        inner_break = validate_translation_tokens('{M0.he\\nthere}{F0.she}', '{M0.anh}{F0.cô}')
+        self.assertTrue(inner_break.linebreak_mismatch)
+
         renamed = validate_translation_tokens('{0.SimFirstName}', '{0.SimTên}')
         self.assertEqual(('{0.SimFirstName}',), renamed.missing)
         self.assertEqual(('{0.SimTên}',), renamed.extra)

@@ -122,6 +122,36 @@ class ReleaseValidationTests(unittest.TestCase):
 
         self.assertEqual(token_codes, set())
 
+    def test_fully_dropped_plural_pair_is_warning_but_half_pair_is_critical(self):
+        dropped = make_record(
+            idx=1,
+            source='{0.Number} {S0.Simoleon}{P0.Simoleons}',
+            translation='{0.Number} Simoleon',
+            flag=FLAG_TRANSLATED,
+        )
+        half = make_record(
+            idx=2,
+            source='{0.Number} {S0.Simoleon}{P0.Simoleons}',
+            translation='{0.Number} {S0.Simoleon}',
+            flag=FLAG_TRANSLATED,
+        )
+        gender = make_record(
+            idx=3,
+            source='{M0.He}{F0.She} left.',
+            translation='Đã rời đi.',
+            flag=FLAG_TRANSLATED,
+        )
+
+        report = validate_release_records([dropped, half, gender], 'Export JSON', 'VI_VN')
+        codes = [(issue.code, issue.severity) for issue in report.issues if issue.category == 'Token safety']
+
+        self.assertIn(('PLURAL_PAIR_DROPPED', SEVERITY_WARNING), codes)
+        critical = [issue for issue in report.issues if issue.code == 'MISSING_TOKEN']
+        self.assertEqual(len(critical), 2)
+        self.assertTrue(all(issue.severity == SEVERITY_CRITICAL for issue in critical))
+        self.assertTrue(any('{P0.Simoleons}' in issue.reason and '{S0.Simoleon}' not in issue.reason for issue in critical))
+        self.assertTrue(any('{M0.He}' in issue.reason for issue in critical))
+
     def test_soft_status_records_are_warnings_and_strict_status_records_are_critical(self):
         untranslated = make_record(idx=1, source='Hello', translation='Hello', flag=FLAG_UNVALIDATED)
         draft = make_record(idx=2, source='Draft', translation='Draft text', flag=FLAG_TRANSLATED)

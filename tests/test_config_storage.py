@@ -194,6 +194,29 @@ class ConfigStorageTests(unittest.TestCase):
             self.assertEqual([p.name for p in config_dir.iterdir()], ['config.xml'])
             self.assertIn('kept:fx', (config_dir / 'config.xml').read_text(encoding='utf-8'))
 
+    def test_save_retries_when_config_is_briefly_locked(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            manager = self.__manager_in(root)
+            manager.set_value('api', 'deepl_key', 'retried:fx')
+            real_replace = os.replace
+            calls = []
+
+            def flaky_replace(src, dst):
+                calls.append(dst)
+                if len(calls) < 3:
+                    raise PermissionError('locked by scanner')
+                return real_replace(src, dst)
+
+            with patch('singletons.config.os.replace', side_effect=flaky_replace), \
+                    patch('singletons.config.time.sleep'):
+                manager.save()
+
+            config_dir = root / 'userdata'
+            self.assertEqual(len(calls), 3)
+            self.assertEqual([p.name for p in config_dir.iterdir()], ['config.xml'])
+            self.assertIn('retried:fx', (config_dir / 'config.xml').read_text(encoding='utf-8'))
+
     def test_corrupt_config_is_kept_before_defaults_are_written(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)

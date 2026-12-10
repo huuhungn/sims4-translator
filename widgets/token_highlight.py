@@ -116,8 +116,26 @@ def __unmatched(tokens: tuple[str, ...], keys: Counter) -> tuple[str, ...]:
     return tuple(unmatched)
 
 
+def split_dropped_plural_pairs(missing: tuple[str, ...]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    # Languages without plural forms may drop a whole {S0.x}{P0.y} pair; a half-dropped pair is still an error.
+    selectors = {CONDITIONAL_TOKEN_PATTERN.fullmatch(token).group(1)
+                 for token in missing if CONDITIONAL_TOKEN_PATTERN.fullmatch(token)}
+    dropped = tuple(token for token in missing if __plural_partner(token) in selectors)
+    kept = tuple(token for token in missing if token not in dropped)
+    return kept, dropped
+
+
+def __plural_partner(token: str) -> str:
+    match = CONDITIONAL_TOKEN_PATTERN.fullmatch(token)
+    if not match or match.group(1)[0] not in 'SP':
+        return ''
+    selector = match.group(1)
+    return ('P' if selector[0] == 'S' else 'S') + selector[1:]
+
+
 def __linebreak_count(tokens: tuple[str, ...]) -> int:
-    return sum(token.count('\\n') for token in tokens if classify_token(token) == TOKEN_LINEBREAK)
+    # Count escaped line breaks inside any token too, e.g. {M0.he\\nthere}.
+    return sum(token.count('\\n') for token in tokens)
 
 
 def classify_token(token: str) -> str:
