@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 2.3.8 - 2026-12-10
+
+### Fixed
+
+- Release QA now reports a fully dropped singular/plural pair such as {S0.Simoleon}{P0.Simoleons} as a Warning instead of a Critical missing token, because languages without plural forms (such as Vietnamese) can drop the pair; dropping only one half, or any gender pair, is still Critical. The line-break check now also counts `\n` written inside tokens, and saving settings retries briefly when antivirus or an indexer holds `config.xml`.
+
 ## Version 2.3.7 - 2026-12-10
 
 ### Fixed
