@@ -3,6 +3,7 @@
 import os
 import shutil
 import tempfile
+import time
 from datetime import datetime
 import ctypes
 import ctypes.wintypes
@@ -172,7 +173,15 @@ class ConfigManager:
                 fp.write(prettyxml)
                 fp.flush()
                 os.fsync(fp.fileno())
-            os.replace(temp_path, self.__config_file)
+            for attempt in range(5):
+                try:
+                    os.replace(temp_path, self.__config_file)
+                    break
+                except PermissionError:
+                    # Antivirus or indexers can hold config.xml for a moment on Windows.
+                    if attempt == 4:
+                        raise
+                    time.sleep(0.05 * (attempt + 1))
             temp_path = None
         finally:
             if temp_path:
