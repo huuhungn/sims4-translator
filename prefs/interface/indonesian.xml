@@ -1060,6 +1060,14 @@ Kesalahan:
       <translation>Gunakan mode simpan bebas konflik (eksperimental)</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>Simpan sebagai paket menulis ke slot bahasa Inggris</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>Game hanya memuat tabel string untuk bahasanya sendiri, jadi slot bahasa Vietnam tidak pernah ditampilkan. Aktifkan agar paket yang disimpan menggantikan teks bahasa Inggris di dalam game. Untuk melanjutkan terjemahan, buka kembali paket asli, bukan hasil ini.</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>Jika diaktifkan, pengisian otomatis kamus akan lebih ketat dan menghindari pencocokan cadangan dari teks sumber yang sama. Biarkan dinonaktifkan untuk menggunakan kembali lebih banyak terjemahan kamus, lalu tinjau string peka konteks secara manual.</translation>
     </string>

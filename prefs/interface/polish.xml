@@ -1060,6 +1060,14 @@ Błędy:
       <translation>Użyj trybu zapisu bez konfliktów (eksperymentalnie)</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>Zapisz jako pakiet zapisuje do miejsca języka angielskiego</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>Gra wczytuje tylko tabele tekstów własnego języka, więc miejsce wietnamskie nigdy nie jest wyświetlane. Włącz, aby zapisany pakiet zastępował angielski tekst w grze. Aby dalej tłumaczyć, otwórz ponownie oryginalny pakiet, a nie ten plik wynikowy.</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>Po włączeniu automatyczne uzupełnianie słownika jest bardziej rygorystyczne i pozwala uniknąć dopasowań zastępczych z tego samego tekstu źródłowego. Pozostaw opcję wyłączoną, aby ponownie wykorzystać więcej tłumaczeń słownikowych, a następnie ręcznie przejrzyj ciągi kontekstowe.</translation>
     </string>

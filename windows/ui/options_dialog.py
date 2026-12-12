@@ -89,6 +89,7 @@ class Ui_OptionsDialog(object):
 
         self.cb_backup = QCheckBox(self.gb_safety)
         self.cb_experemental = QCheckBox(self.gb_safety)
+        self.cb_english_slot = QCheckBox(self.gb_safety)
         self.cb_strong = QCheckBox(self.gb_safety)
         self.lbl_safety_hint = QLabel(self.gb_safety)
         self.lbl_safety_hint.setObjectName('optionsHint')
@@ -96,6 +97,7 @@ class Ui_OptionsDialog(object):
 
         layout_group.addWidget(self.cb_backup)
         layout_group.addWidget(self.cb_experemental)
+        layout_group.addWidget(self.cb_english_slot)
         layout_group.addWidget(self.cb_strong)
         layout_group.addWidget(self.lbl_safety_hint)
 

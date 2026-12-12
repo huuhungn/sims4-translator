@@ -1060,6 +1060,14 @@ Errors:
       <translation>使用無衝突保存模式（實驗性）</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>另存为包时写入英文槽位</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>游戏只加载自身语言的字符串表，因此越南语槽位永远不会显示。启用后，保存的包会在游戏中替换英文文本。要继续翻译，请重新打开原始包，而不是此输出文件。</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>啟用後，字典自動填充會更加嚴格，並避免來自相同來源文字的後備匹配。保持停用狀態以重複使用更多字典翻譯，然後手動查看上下文相關字串。</translation>
     </string>

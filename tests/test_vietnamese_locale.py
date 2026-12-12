@@ -48,6 +48,7 @@ class VietnameseLocaleTests(unittest.TestCase):
         config.set_value('group', 'highbit', False)
         config.set_value('save', 'experemental', False)
         config.set_value('save', 'backup', False)
+        config.set_value('save', 'english_slot', False)
         app_state.set_current_package(None)
         app_state.set_current_instance(0)
 
@@ -251,6 +252,33 @@ class VietnameseLocaleTests(unittest.TestCase):
         self.assertEqual(finalize_result.resource_count, 1)
         self.assertEqual(next(iter(saved_tables.values())), {42: 'Xin chao', 7: 'The gioi'})
         self.assertEqual(next(iter(finalized_tables.values())), {42: 'Xin chao', 7: 'The gioi'})
+
+
+    def test_save_can_write_english_slot_so_an_english_game_shows_it(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            package_path = os.path.join(tmpdir, 'synthetic.package')
+            saved_path = os.path.join(tmpdir, 'saved_en_slot.package')
+            create_synthetic_package(package_path, include_duplicate=False)
+
+            storage = PackagesStorage()
+            app_state.set_packages_storage(storage)
+            storage.load(package_path)
+            for item in storage.model.items:
+                item.translate = 'Xin chao' if item.id == 42 else 'The gioi'
+                item.flag = FLAG_VALIDATED
+
+            config.set_value('save', 'english_slot', True)
+            try:
+                storage.save(saved_path, asynchronous=False)
+            finally:
+                config.set_value('save', 'english_slot', False)
+
+            english_tables = read_stbl_by_locale(saved_path, 'ENG_US')
+            vietnamese_tables = read_stbl_by_locale(saved_path, 'VI_VN')
+
+        self.assertEqual(next(iter(english_tables.values())), {42: 'Xin chao', 7: 'The gioi'})
+        self.assertEqual(vietnamese_tables, {})
+        self.assertFalse(ConfigManager.DEFAULTS['save']['english_slot'])
 
 
 if __name__ == '__main__':

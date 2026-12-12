@@ -1060,6 +1060,14 @@ Fehler:
       <translation>Konfliktfreien Speichermodus verwenden (experimentell)</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>Als Paket speichern schreibt in den englischen Platz</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>Das Spiel lädt nur Stringtabellen der eigenen Sprache, daher wird ein vietnamesischer Platz nie angezeigt. Aktivieren, damit das gespeicherte Paket den englischen Text im Spiel ersetzt. Zum Weiterübersetzen das ursprüngliche Paket erneut öffnen, nicht diese Ausgabe.</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>Wenn diese Option aktiviert ist, ist das automatische Ausfüllen des Wörterbuchs strenger und vermeidet Fallback-Übereinstimmungen aus demselben Quelltext. Lassen Sie die Option deaktiviert, um weitere Wörterbuchübersetzungen wiederzuverwenden, und überprüfen Sie dann kontextsensitive Zeichenfolgen manuell.</translation>
     </string>

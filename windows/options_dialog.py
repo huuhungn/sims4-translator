@@ -342,6 +342,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
 
         self.cb_backup.setChecked(config.value('save', 'backup'))
         self.cb_experemental.setChecked(config.value('save', 'experemental'))
+        self.cb_english_slot.setChecked(config.value('save', 'english_slot'))
         self.cb_strong.setChecked(config.value('dictionaries', 'strong'))
 
         for lang in interface.languages:
@@ -358,6 +359,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
 
         self.cb_backup.clicked.connect(self.checkbox_click)
         self.cb_experemental.clicked.connect(self.checkbox_click)
+        self.cb_english_slot.clicked.connect(self.checkbox_click)
         self.cb_strong.clicked.connect(self.checkbox_click)
 
         self.txt_path.setText(config.value('dictionaries', 'gamepath'))
@@ -463,6 +465,14 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
             'OptionsDialog',
             'Creates separate hashed STBL resources instead of touching the original STBL resources. '
             'Use only when testing conflict avoidance with a package copy.'
+        ))
+        self.cb_english_slot.setText(interface.text('OptionsDialog',
+                                                    'Save as package writes to the English slot'))
+        self.cb_english_slot.setToolTip(interface.text(
+            'OptionsDialog',
+            'The game only loads string tables for its own language, so a Vietnamese slot is never shown. '
+            'Turn this on to make the saved package replace the English text in game. '
+            'Reopen the original package, not this output, to keep translating.'
         ))
         self.cb_strong.setText(interface.text('OptionsDialog',
                                               'Only use exact dictionary matches'))
@@ -1433,6 +1443,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
     def checkbox_click(self):
         config.set_value('save', 'backup', self.cb_backup.isChecked())
         config.set_value('save', 'experemental', self.cb_experemental.isChecked())
+        config.set_value('save', 'english_slot', self.cb_english_slot.isChecked())
         config.set_value('dictionaries', 'strong', self.cb_strong.isChecked())
         config.save()
 
