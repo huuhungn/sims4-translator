@@ -1060,6 +1060,14 @@ Erreurs :
       <translation>Utiliser le mode de sauvegarde sans conflit (expérimental)</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>Enregistrer en tant que package écrit dans l'emplacement anglais</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>Le jeu ne charge que les tables de chaînes de sa propre langue, donc un emplacement vietnamien n'est jamais affiché. Activez cette option pour que le package enregistré remplace le texte anglais en jeu. Pour continuer à traduire, rouvrez le package d'origine, pas ce fichier de sortie.</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>Lorsqu'elle est activée, le remplissage automatique du dictionnaire est plus strict et évite les correspondances de secours à partir du même texte source. Laissez cette option désactivée pour réutiliser davantage de traductions de dictionnaire, puis examinez manuellement les chaînes contextuelles.</translation>
     </string>

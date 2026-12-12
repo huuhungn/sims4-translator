@@ -58,7 +58,8 @@ class ConfigManager:
         },
         'save': {
             'backup': True,
-            'experemental': False
+            'experemental': False,
+            'english_slot': False
         },
         'group': {
             'original': True,

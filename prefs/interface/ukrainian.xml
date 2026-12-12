@@ -1060,6 +1060,14 @@ Errors:
       <translation>Використовуйте безконфліктний режим збереження (експериментальний)</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>«Зберегти як пакет» записує в англійський слот</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>Гра завантажує таблиці рядків лише своєї мови, тому вʼєтнамський слот ніколи не показується. Увімкніть, щоб збережений пакет замінював англійський текст у грі. Щоб продовжити переклад, відкрийте вихідний пакет, а не цей результат.</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>Якщо ввімкнено, автоматичне заповнення словника суворіше й уникає резервних збігів із того самого вихідного тексту. Залиште вимкненим, щоб повторно використати більше перекладів словника, а потім перегляньте контекстно-залежні рядки вручну.</translation>
     </string>

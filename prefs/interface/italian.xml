@@ -1060,6 +1060,14 @@ Errori:
       <translation>Utilizza la modalità di salvataggio senza conflitti (sperimentale)</translation>
     </string>
     <string>
+      <source>Save as package writes to the English slot</source>
+      <translation>Salva come pacchetto scrive nello slot inglese</translation>
+    </string>
+    <string>
+      <source>The game only loads string tables for its own language, so a Vietnamese slot is never shown. Turn this on to make the saved package replace the English text in game. Reopen the original package, not this output, to keep translating.</source>
+      <translation>Il gioco carica solo le tabelle di stringhe della propria lingua, quindi uno slot vietnamita non viene mai mostrato. Attiva questa opzione perché il pacchetto salvato sostituisca il testo inglese nel gioco. Per continuare a tradurre, riapri il pacchetto originale, non questo file di output.</translation>
+    </string>
+    <string>
       <source>When enabled, dictionary auto-fill is stricter and avoids fallback matches from the same source text. Leave disabled to reuse more dictionary translations, then review context-sensitive strings manually.</source>
       <translation>Se abilitata, la compilazione automatica del dizionario è più rigorosa ed evita corrispondenze di fallback dallo stesso testo di origine. Lascia disabilitato per riutilizzare più traduzioni del dizionario, quindi rivedi manualmente le stringhe sensibili al contesto.</translation>
     </string>

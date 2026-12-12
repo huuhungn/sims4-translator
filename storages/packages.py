@@ -367,7 +367,8 @@ class PackagesStorage(QObject):
             items=self.__save_items(items),
             convert=True,
             experimental=config.value('save', 'experemental'),
-            destination_locale=config.value('translation', 'destination'),
+            # The game only reads its own language's STBL slot; English slot output is what an English install shows.
+            destination_locale='ENG_US' if config.value('save', 'english_slot') else config.value('translation', 'destination'),
             message=interface.text('System', 'Saving package {}...').format(os.path.basename(path))
         )
 
