@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 2.3.9 - 2026-12-12
+
+### Added
+
+- New option in Settings: "Save as package writes to the English slot". The game only loads the string tables of its own language, so a package saved to the Vietnamese slot (0x14) never shows up in an English install. With the option on, Save as package writes to the English slot (0x00) so the translation shows in game. It is off by default; reopen the original package, not the output, to keep translating.
+
 ## Version 2.3.8 - 2026-12-10
 
 ### Fixed
