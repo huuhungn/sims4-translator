@@ -587,6 +587,10 @@
       <source>Rewrite displayed and exported STBL resource groups to 0x0... for tools or mods that require low-bit groups.</source>
       <translation>Menulis ulang grup resource STBL yang ditampilkan dan diekspor menjadi 0x0... untuk tool atau mod yang membutuhkan grup low-bit.</translation>
     </string>
+    <string>
+      <source>Scan mod folder...</source>
+      <translation>Pindai folder mod...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -1986,6 +1990,136 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     <string>
       <source>Warning</source>
       <translation>Peringatan</translation>
+    </string>
+  </context>
+  <context name="ModScanDialog">
+    <string>
+      <source>Scan Mod Folder</source>
+      <translation>Pindai folder mod</translation>
+    </string>
+    <string>
+      <source>See how much of each package is translated into {}. Nothing in the folder is changed.</source>
+      <translation>Lihat seberapa banyak tiap package sudah diterjemahkan ke {}. Isi folder tidak diubah.</translation>
+    </string>
+    <string>
+      <source>Folder</source>
+      <translation>Folder</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Pilih folder...</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Pindai</translation>
+    </string>
+    <string>
+      <source>Search packages...</source>
+      <translation>Cari package...</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Status</translation>
+    </string>
+    <string>
+      <source>All statuses</source>
+      <translation>Semua status</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Sebagian</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Selesai</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Tanpa teks</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Tidak terbaca</translation>
+    </string>
+    <string>
+      <source>No text (translation file)</source>
+      <translation>Tanpa teks (file terjemahan)</translation>
+    </string>
+    <string>
+      <source>Package</source>
+      <translation>Package</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>String</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Translations found in: {}</source>
+      <translation>Terjemahan ditemukan di: {}</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Open selected</source>
+      <translation>Buka yang dipilih</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>No folder scanned yet</source>
+      <translation>Belum ada folder yang dipindai</translation>
+    </string>
+    <string>
+      <source>Choose your Mods folder to see which packages still need translation.</source>
+      <translation>Pilih folder Mods untuk melihat package mana yang masih perlu diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Scanning packages...</source>
+      <translation>Memindai package...</translation>
+    </string>
+    <string>
+      <source>Scan cancelled</source>
+      <translation>Pemindaian dibatalkan</translation>
+    </string>
+    <string>
+      <source>Press Scan to start again.</source>
+      <translation>Tekan Pindai untuk memulai lagi.</translation>
+    </string>
+    <string>
+      <source>The folder could not be scanned</source>
+      <translation>Folder tidak bisa dipindai</translation>
+    </string>
+    <string>
+      <source>No packages found</source>
+      <translation>Tidak ada package</translation>
+    </string>
+    <string>
+      <source>This folder and its subfolders contain no .package files.</source>
+      <translation>Folder ini dan subfoldernya tidak berisi file .package.</translation>
+    </string>
+    <string>
+      <source>No matches</source>
+      <translation>Tidak ada yang cocok</translation>
+    </string>
+    <string>
+      <source>No packages match the search and status filter.</source>
+      <translation>Tidak ada package yang cocok dengan pencarian dan filter status.</translation>
+    </string>
+    <string>
+      <source>Showing {} of {} packages</source>
+      <translation>Menampilkan {} dari {} package</translation>
     </string>
   </context>
 </ts>

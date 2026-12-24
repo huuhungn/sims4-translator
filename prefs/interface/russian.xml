@@ -587,6 +587,10 @@
       <source>Rewrite displayed and exported STBL resource groups to 0x0... for tools or mods that require low-bit groups.</source>
       <translation>Перезаписывает отображаемые и экспортируемые группы ресурсов STBL в 0x0... для инструментов или модов, которым нужны группы low-bit.</translation>
     </string>
+    <string>
+      <source>Scan mod folder...</source>
+      <translation>Сканировать папку модов...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -1986,6 +1990,136 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Warning</source>
       <translation>Предупреждение</translation>
+    </string>
+  </context>
+  <context name="ModScanDialog">
+    <string>
+      <source>Scan Mod Folder</source>
+      <translation>Сканирование папки модов</translation>
+    </string>
+    <string>
+      <source>See how much of each package is translated into {}. Nothing in the folder is changed.</source>
+      <translation>Показывает, какая часть каждого пакета переведена на {}. Файлы в папке не изменяются.</translation>
+    </string>
+    <string>
+      <source>Folder</source>
+      <translation>Папка</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Выбрать папку...</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Сканировать</translation>
+    </string>
+    <string>
+      <source>Search packages...</source>
+      <translation>Поиск пакетов...</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Статус</translation>
+    </string>
+    <string>
+      <source>All statuses</source>
+      <translation>Все статусы</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Не переведено</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Частично</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Переведено</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Нет текста</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Не читается</translation>
+    </string>
+    <string>
+      <source>No text (translation file)</source>
+      <translation>Нет текста (файл перевода)</translation>
+    </string>
+    <string>
+      <source>Package</source>
+      <translation>Пакет</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>Строки</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Переведено</translation>
+    </string>
+    <string>
+      <source>Translations found in: {}</source>
+      <translation>Переводы найдены в: {}</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Open selected</source>
+      <translation>Открыть выбранные</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>No folder scanned yet</source>
+      <translation>Папка ещё не сканировалась</translation>
+    </string>
+    <string>
+      <source>Choose your Mods folder to see which packages still need translation.</source>
+      <translation>Выберите папку Mods, чтобы увидеть, какие пакеты ещё нужно перевести.</translation>
+    </string>
+    <string>
+      <source>Scanning packages...</source>
+      <translation>Сканирование пакетов...</translation>
+    </string>
+    <string>
+      <source>Scan cancelled</source>
+      <translation>Сканирование отменено</translation>
+    </string>
+    <string>
+      <source>Press Scan to start again.</source>
+      <translation>Нажмите «Сканировать», чтобы начать снова.</translation>
+    </string>
+    <string>
+      <source>The folder could not be scanned</source>
+      <translation>Не удалось просканировать папку</translation>
+    </string>
+    <string>
+      <source>No packages found</source>
+      <translation>Пакеты не найдены</translation>
+    </string>
+    <string>
+      <source>This folder and its subfolders contain no .package files.</source>
+      <translation>В этой папке и её подпапках нет файлов .package.</translation>
+    </string>
+    <string>
+      <source>No matches</source>
+      <translation>Нет совпадений</translation>
+    </string>
+    <string>
+      <source>No packages match the search and status filter.</source>
+      <translation>Ни один пакет не подходит под поиск и фильтр статуса.</translation>
+    </string>
+    <string>
+      <source>Showing {} of {} packages</source>
+      <translation>Показано {} из {} пакетов</translation>
     </string>
   </context>
 </ts>

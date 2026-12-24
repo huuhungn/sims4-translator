@@ -2,9 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- File > Scan mod folder... (Ctrl+Shift+O) lists every .package below a folder with its string count, translated count and status, counts translations kept in separate packages, and opens the selected ones. The scan only reads files. Idea and status rules from Rahl81/lingo@ffb0bdf (MIT).
+
 ### Fixed
 
 - A damaged or cut-off package no longer freezes the app or fills the memory: impossible string counts, index counts and resource sizes are refused at once, and the message names the file. The other files of the same load still open.
+- A file that cannot be opened (for example locked by another program) is reported and the other selected files still load. A package entry that claims to end after the file is refused instead of allocating up to 2 GB.
 - A failed or cancelled save with backup on gives the original package its name back instead of leaving only the .backup file.
 - Finalizing the same package twice with backup on works; the first backup is kept and .backup2 always holds the latest one.
 - Importing a damaged .binary file shows the reason instead of doing nothing.
