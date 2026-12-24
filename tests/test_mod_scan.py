@@ -167,6 +167,35 @@ class ModScanTaskTests(ModFolderTestCase):
         self.assertTrue(rows['mod_fr.package'].translation_file)
         self.assertEqual(rows['mod_fr.package'].status, STATUS_NO_TEXT)
 
+    def test_mod_without_english_is_paired_with_its_english_slot_translation(self):
+        self.write('mod.package', {'KOR_KR': ENGLISH})
+        self.write('1_mod_VI_VN.package', {'ENG_US': {1: 'Xin chào', 2: 'Ngủ ngon'}})
+
+        rows = self.scan()
+
+        self.assertRow(rows['mod.package'], STATUS_COMPLETE, 2, 2)
+        self.assertTrue(rows['1_mod_VI_VN.package'].translation_file)
+
+    def test_empty_table_does_not_hide_the_others(self):
+        path = os.path.join(self.folder, 'mod.package')
+        with DbpfPackage.write(path) as dbfile:
+            for instance, content in ((1, None), (2, b'')):
+                rid = ResourceID(group=0, instance=instance, type=0x220557DA).convert_instance('ENG_US')
+                stbl = Stbl(rid)
+                stbl.add(1, 'Hello')
+                dbfile.put(rid, stbl.binary if content is None else content)
+
+        self.assertRow(self.scan()['mod.package'], STATUS_UNTRANSLATED, 1, 0)
+
+    def test_oversized_table_is_refused_before_it_is_unpacked(self):
+        self.write('mod.package', {'ENG_US': {1: 'word ' * 2000}})
+
+        with patch('storages.mod_scan.MAX_TABLE_BYTES', 5000):
+            row = self.scan()['mod.package']
+
+        self.assertEqual(row.status, STATUS_UNREADABLE)
+        self.assertIn('Damaged resource', row.error)
+
     def test_tables_that_cannot_be_decoded_are_unreadable(self):
         path = self.write('compression.package', {'ENG_US': ENGLISH})
         with open(path, 'r+b') as fp:

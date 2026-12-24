@@ -91,6 +91,7 @@ def _read_strings(path: str, source: str, destination: str, token: CancellationT
     with DbpfPackage.read(path) as dbfile:
         if dbfile.package.get_header() is None:
             raise ValueError('Not a Sims 4 package.')
+        dbfile.max_size = MAX_TABLE_BYTES
 
         for rid in dbfile.search_stbl():
             token.raise_if_cancelled()
@@ -106,6 +107,8 @@ def _read_strings(path: str, source: str, destination: str, token: CancellationT
             else:
                 continue
             content = dbfile[rid].content  # None for an unknown compression
+            if content == b'':
+                continue  # the app opens such a package too
             if not content or content[:6] != b'STBL\x05\x00':
                 raise ValueError('Damaged or unsupported string table.')
             size += len(content)
@@ -130,8 +133,8 @@ def _build_rows(packages: list, destination: str) -> tuple:
     plain_keys = set()
     source_keys = set()  # keys that exist in the source language itself
     for _path, name, source, fallback, _translations, _error in packages:
-        source_keys.update(source)
         if marker not in os.path.basename(name).lower():
+            source_keys.update(source)
             plain_keys.update(source or fallback)
 
     merged = []

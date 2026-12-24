@@ -198,6 +198,8 @@ class _DbpfWriter:
 
 class DbpfPackage:
 
+    max_size = None  # a reader that needs less than MAX_RESOURCE_SIZE sets it on its instance
+
     def __init__(self, name, mode='r'):
         super().__init__()
 
@@ -253,12 +255,12 @@ class DbpfPackage:
         if resource.locator.compression[0] == 0:
             return ibuf
         elif resource.locator.compression[0] == 0xFFFE:
-            return decode_ref_pack(ibuf)
+            return decode_ref_pack(ibuf, self.max_size)
         elif resource.locator.compression[0] == 0xFFFF:
-            return decode_ref_pack(ibuf)
+            return decode_ref_pack(ibuf, self.max_size)
         elif resource.locator.compression[0] == 0x5A42:
             decoder = zlib.decompressobj()
-            content = decoder.decompress(ibuf, MAX_RESOURCE_SIZE)
+            content = decoder.decompress(ibuf, self.max_size or MAX_RESOURCE_SIZE)
             if not decoder.eof:
                 raise ValueError('Damaged resource: the compressed data is cut off or too large.')
             return content
@@ -297,7 +299,7 @@ class DbpfPackage:
             dbfile.commit()
 
 
-def decode_ref_pack(ibuf):
+def decode_ref_pack(ibuf, max_size=None):
     if ibuf[1] != 0xFB:
         raise ValueError('Damaged resource: invalid compressed data.')
 
@@ -311,7 +313,7 @@ def decode_ref_pack(ibuf):
         iptr += 1
 
     # Four input bytes can stand for at most 1031 output bytes.
-    if osize > min(len(ibuf) * 258, MAX_RESOURCE_SIZE):
+    if osize > min(len(ibuf) * 258, max_size or MAX_RESOURCE_SIZE):
         raise ValueError('Damaged resource: the declared size does not fit the compressed data.')
 
     obuf = bytearray(osize)
