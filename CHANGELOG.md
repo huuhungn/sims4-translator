@@ -10,6 +10,7 @@
 
 ### Fixed
 
+- A file opened twice under two spellings of its path (for example from a file dialog and from the mod scan) is loaded once; before, saving could write the old text over a translation typed in between.
 - A damaged or cut-off package no longer freezes the app or fills the memory: impossible string counts, index counts and resource sizes are refused at once, and the message names the file. The other files of the same load still open.
 - A file that cannot be opened (for example locked by another program) is reported and the other selected files still load. A package entry that claims to end after the file is refused instead of allocating up to 2 GB.
 - A failed or cancelled save with backup on gives the original package its name back instead of leaving only the .backup file.

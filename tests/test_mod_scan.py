@@ -23,6 +23,7 @@ from singletons.config import config
 from singletons.signals import window_signals
 from singletons.state import app_state
 from singletons.undo import undo
+from storages.container import Container
 from storages.dictionaries import DictionariesStorage
 from storages.mod_scan import (
     STATUS_COMPLETE,
@@ -564,6 +565,20 @@ class ModScanOpenTests(ModFolderTestCase):
         with patch.object(MainWindow, 'load') as load:
             self.open_scan(QDialog.DialogCode.Accepted)
         load.assert_called_once_with([second], added=True)  # loaded work stays open
+
+    def test_one_mod_opened_by_either_spelling_of_its_path_loads_once(self):
+        mod = os.path.normpath(self.write('mod.package', {'ENG_US': ENGLISH}))
+        storage = app_state.packages_storage
+        storage.load([mod.replace(os.sep, '/')])  # what a file dialog returns
+        storage.model.items[0].translate = 'typed'
+
+        storage.load([mod], added=True)  # what the mod scan passes
+
+        self.assertEqual([package.name for package in storage.packages], ['mod'])
+        self.assertEqual([item.translate for item in storage.model.items], ['typed', 'Good night'])
+        if os.name == 'nt':
+            upper_folder = os.path.join(os.path.dirname(mod).upper(), 'mod.package')
+            self.assertEqual(Container(upper_folder).key, Container(mod).key)
 
     def test_reopening_scans_again(self):
         self.write('mod.package', {'ENG_US': ENGLISH})

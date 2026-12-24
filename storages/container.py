@@ -19,12 +19,15 @@ from utils.functions import md5, parsexml
 class Container:
 
     def __init__(self, path: str) -> None:
+        # Qt dialogs give C:/..., the mod scan C:\...: one file must have one key, or it loads twice.
+        # Keys live only in memory (bundles store paths), so changing how they are made loses nothing.
+        path = os.path.normpath(path)
         self.path = path
         self.directory = os.path.dirname(path)
         self.fullname = os.path.basename(path)
         self.name = os.path.splitext(self.fullname)[0]
 
-        self.key = '[' + md5(path)[0:8] + '] ' + self.fullname
+        self.key = '[' + md5(os.path.normcase(path))[0:8] + '] ' + self.fullname
 
         self.instances = []
         self.modified = False
