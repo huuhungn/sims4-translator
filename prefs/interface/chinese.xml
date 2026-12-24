@@ -1487,6 +1487,18 @@ Errors:
       <source>Apply matching translations while keeping validated work protected.</source>
       <translation>應用相符的翻譯，同時保護經過驗證的作品。</translation>
     </string>
+    <string>
+      <source>Filled {} strings from paired translations.</source>
+      <translation>已从配对的翻译中填入 {} 个字符串。</translation>
+    </string>
+    <string>
+      <source>Not loaded:</source>
+      <translation>未加载：</translation>
+    </string>
+    <string>
+      <source>Loading was cancelled. Translations were not filled from:</source>
+      <translation>加载已取消。未从以下文件填入翻译：</translation>
+    </string>
   </context>
   <context name="TranslateDialog">
     <string>

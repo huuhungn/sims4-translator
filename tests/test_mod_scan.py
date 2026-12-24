@@ -7,11 +7,12 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 import unittest
 from unittest.mock import patch
 
 import shiboken6
-from PySide6.QtCore import QEvent, Qt
+from PySide6.QtCore import QEvent, QItemSelectionModel, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QDialog
 
@@ -19,7 +20,10 @@ from packer.dbpf import DbpfPackage
 from packer.resource import ResourceID
 from packer.stbl import Stbl
 from singletons.config import config
+from singletons.signals import window_signals
 from singletons.state import app_state
+from singletons.undo import undo
+from storages.container import Container
 from storages.dictionaries import DictionariesStorage
 from storages.mod_scan import (
     STATUS_COMPLETE,
@@ -33,7 +37,9 @@ from storages.mod_scan import (
     scan_mod_folder_task,
 )
 from storages.packages import PackagesStorage
+from utils.constants import FLAG_PROGRESS, FLAG_UNVALIDATED, FLAG_VALIDATED
 from utils.task_runner import CancellationToken, CancelledTask
+from windows import main_window
 from windows.main_window import MainWindow
 from windows.mod_scan_dialog import ModScanDialog
 
@@ -78,9 +84,9 @@ class ModFolderTestCase(unittest.TestCase):
         write_package(path, tables, instance)
         return path
 
-    def scan(self, **kwargs):
+    def scan(self, destination='VI_VN'):
         rows = scan_mod_folder_task(
-            CancellationToken(), Reporter(), ModScanRequest(self.folder, 'ENG_US', 'VI_VN'), **kwargs)
+            CancellationToken(), Reporter(), ModScanRequest(self.folder, 'ENG_US', destination))
         return {row.name.replace(os.sep, '/'): row for row in rows}
 
     def assertRow(self, row, status, strings, translated):
@@ -212,6 +218,57 @@ class ModScanTaskTests(ModFolderTestCase):
 
         self.assertEqual(row.status, STATUS_UNREADABLE)
         self.assertIn('Damaged resource', row.error)
+
+    def test_unmarked_english_slot_vietnamese_counts_as_translated(self):
+        self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: unicodedata.normalize('NFD', 'Ngủ ngon')}})
+
+        self.assertRow(self.scan()['saved.package'], STATUS_COMPLETE, 2, 2)
+        self.assertRow(self.scan(destination='FRE_FR')['saved.package'], STATUS_UNTRANSLATED, 2, 0)
+
+    def test_untranslated_names_and_numbers_in_a_vietnamese_package(self):
+        self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Bella Goth', 3: 'Ngủ ngon', 4: '123'}})
+
+        self.assertRow(self.scan()['saved.package'], STATUS_PARTIAL, 4, 3)
+
+    def test_unmarked_english_slot_translation_is_paired_with_its_mod(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: '123'}})
+        self.write('mod viet hoa.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: '123'}})
+
+        rows = self.scan()
+
+        self.assertRow(rows['mod.package'], STATUS_COMPLETE, 3, 3)
+        self.assertEqual(rows['mod.package'].translations, ('mod viet hoa.package',))
+        self.assertTrue(rows['mod viet hoa.package'].translation_file)
+
+    def test_one_vietnamese_name_does_not_make_an_english_mod_a_translation(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'Đặng Thị Hương'}})
+        self.write('copy.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'Đặng Thị Hương'}})
+
+        rows = self.scan()
+
+        for name in ('mod.package', 'copy.package'):
+            self.assertFalse(rows[name].translation_file)
+            self.assertRow(rows[name], STATUS_PARTIAL, 3, 1)
+
+    def test_accented_letters_of_other_languages_are_not_vietnamese(self):
+        self.write('mod.package', {'ENG_US': {
+            1: 'Déjà vu à côté', 2: 'Für Öl', 3: 'Żółć i gęś', 4: 'São João', 5: 'Řeč čápů', 6: 'Être ou ne pas être'}})
+
+        self.assertRow(self.scan()['mod.package'], STATUS_UNTRANSLATED, 6, 0)
+
+    def test_romanian_and_croatian_are_not_vietnamese(self):
+        self.write('romanian.package', {'ENG_US': {1: 'Casă nouă', 2: 'Bucătărie mare', 3: 'Șemineu și masă'}}, 1)
+        self.write('croatian.package', {'ENG_US': {1: 'Također', 2: 'Čovjek i pas', 3: 'Đurđica'}}, 2)
+
+        rows = self.scan()
+
+        self.assertRow(rows['romanian.package'], STATUS_UNTRANSLATED, 3, 0)
+        self.assertRow(rows['croatian.package'], STATUS_UNTRANSLATED, 3, 0)
+
+    def test_a_foreign_name_does_not_disqualify_a_vietnamese_package(self):
+        self.write('saved.package', {'ENG_US': {1: 'Cảm ơn Igor Klobučar', 2: 'Ngủ ngon', 3: 'Đang ăn'}})
+
+        self.assertRow(self.scan()['saved.package'], STATUS_COMPLETE, 3, 3)
 
     def test_tables_that_cannot_be_decoded_are_unreadable(self):
         path = self.write('compression.package', {'ENG_US': ENGLISH})
@@ -482,7 +539,13 @@ class ModScanOpenTests(ModFolderTestCase):
         self.addCleanup(app_state.set_dictionaries_storage, previous[1])
         self.addCleanup(app_state.set_packages_storage, previous[0])
         self.window = MainWindow()
-        self.addCleanup(self.window.deleteLater)
+        self.addCleanup(self.dispose_window)
+
+    def dispose_window(self):
+        # A window left alive keeps reacting to app-wide signals and timers in later tests.
+        self.window.filter_timer.stop()
+        self.window.deleteLater()
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
     def open_scan(self, result=QDialog.DialogCode.Rejected):
         """Open the dialog from the menu and close it at once with the given result."""
@@ -517,6 +580,22 @@ class ModScanOpenTests(ModFolderTestCase):
             self.open_scan(QDialog.DialogCode.Accepted)
         load.assert_called_once_with([second], added=True)  # loaded work stays open
 
+    def test_one_mod_opened_by_either_spelling_of_its_path_loads_once(self):
+        mod = os.path.normpath(self.write('mod.package', {'ENG_US': ENGLISH}))
+        storage = app_state.packages_storage
+        storage.load([mod.replace(os.sep, '/')])  # what a file dialog returns
+        storage.model.items[0].translate = 'typed'
+
+        storage.load([mod, mod], added=True)  # what the mod scan passes; a bundle can list a file twice
+        if os.name == 'nt':
+            storage.load([mod.upper()], added=True)
+
+        self.assertEqual([package.name for package in storage.packages], ['mod'])
+        self.assertEqual([item.translate for item in storage.model.items], ['typed', 'Good night'])
+        if os.name == 'nt':
+            upper_folder = os.path.join(os.path.dirname(mod).upper(), 'mod.package')
+            self.assertEqual(Container(upper_folder).key, Container(mod).key)
+
     def test_reopening_scans_again(self):
         self.write('mod.package', {'ENG_US': ENGLISH})
         dialog = self.open_scan()
@@ -532,10 +611,11 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertEqual(dialog.model.rows[0].status, STATUS_COMPLETE)
 
     def test_dialog_with_a_running_scan_is_not_deleted_until_it_finishes(self):
-        release = threading.Event()
+        entered, release = threading.Event(), threading.Event()
         self.addCleanup(release.set)
 
         def blocked(_token, _reporter, _request):
+            entered.set()
             release.wait(5)
             return ()
 
@@ -543,7 +623,10 @@ class ModScanOpenTests(ModFolderTestCase):
             old = self.open_scan()
             old.set_folder(self.folder)
             old.scan()
-            QTest.qWait(50)  # the worker is now inside the task
+            deadline = time.monotonic() + 5
+            while not entered.is_set() and time.monotonic() < deadline:
+                QTest.qWait(10)
+            self.assertTrue(entered.is_set())  # cancelled before it starts, it could finish during the reopen
             old.reject()
             config.set_value('translation', 'destination', 'FRE_FR')
             new = self.open_scan()
@@ -553,9 +636,161 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertTrue(shiboken6.isValid(old))
         release.set()
         self.wait_for_scan(old)
-        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        # The slot that deletes it is queued separately from the one that clears the handle.
+        deadline = time.monotonic() + 5
+        while shiboken6.isValid(old) and time.monotonic() < deadline:
+            QTest.qWait(10)
+            QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         self.assertFalse(shiboken6.isValid(old))
 
+    def open_rows(self, *names, before_open=None):
+        """Scan, select the named rows and open them, then wait for the message about the paired files."""
+        def run(dialog):
+            dialog.set_folder(self.folder)
+            dialog.scan()
+            self.wait_for_scan(dialog)
+            if before_open:
+                before_open()
+            for row in range(dialog.proxy.rowCount()):
+                if dialog.proxy.index(row, 0).data() in names:
+                    dialog.table.selectionModel().select(
+                        dialog.proxy.index(row, 0),
+                        QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows)
+            dialog.open_selected()
+            return dialog.result()
+
+        undo.clean()
+        app_state.dictionaries_storage.load()
+        messages = []
+        window_signals.message.connect(messages.append)
+        self.addCleanup(window_signals.message.disconnect, messages.append)
+        information = patch.object(main_window.QMessageBox, 'information', lambda *_args: None)
+        information.start()
+        self.addCleanup(information.stop)
+        with patch.object(ModScanDialog, 'exec', run):
+            self.window.action_scan_mods.trigger()
+        return messages
+
+    def wait_for_message(self, messages):
+        deadline = time.monotonic() + 20
+        while not messages:
+            self.assertLess(time.monotonic(), deadline, 'no message about the paired translations')
+            QTest.qWait(10)
+
+    def rows(self):
+        return {item.source: (item.translate, item.flag) for item in app_state.packages_storage.model.items}
+
+    def test_opening_a_paired_mod_fills_it_from_the_translation_packages(self):
+        self.write('first.package', {'ENG_US': {1: 'Hello there', 2: 'Good night'}}, instance=1)
+        self.write('translation.package', {'VI_VN': {1: 'Xin ch\u00e0o'}}, instance=1)
+        self.write('second.package', {'ENG_US': {3: 'See you'}}, instance=2)
+        self.write('1_second_VI_VN.package', {'ENG_US': {3: 'H\u1eb9n g\u1eb7p l\u1ea1i'}}, instance=2)
+
+        messages = self.open_rows('first.package', 'second.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual(self.rows(), {
+            'Hello there': ('Xin ch\u00e0o', FLAG_PROGRESS),
+            'Good night': ('Good night', FLAG_UNVALIDATED),
+            'See you': ('H\u1eb9n g\u1eb7p l\u1ea1i', FLAG_PROGRESS),
+        })
+        self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
+
+        undo.restore()  # one step undoes the whole fill
+        self.assertEqual(self.rows()['Hello there'], ('Hello there', FLAG_UNVALIDATED))
+        self.assertEqual(self.rows()['See you'], ('See you', FLAG_UNVALIDATED))
+        self.assertFalse(undo.available)
+
+    def test_opening_a_mod_fills_it_from_an_unmarked_english_slot_translation(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'}})
+        self.write('mod viet hoa.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: 'See you later'}})
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Hello there': 'Xin chào bạn', 'Good night': 'Ngủ ngon', 'See you': 'See you'})
+        self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
+
+    def test_vietnamese_in_the_source_slot_of_the_opened_mod_is_kept(self):
+        self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: 'See you'}})
+        self.write('older.package', {'VI_VN': {1: 'bản cũ', 3: 'Hẹn gặp lại'}})
+
+        messages = self.open_rows('saved.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Xin chào bạn': 'Xin chào bạn', 'Ngủ ngon': 'Ngủ ngon', 'See you': 'Hẹn gặp lại'})
+
+    def test_unaccented_text_and_old_english_are_filled_for_review(self):
+        self.write('mod.package', {'ENG_US': {1: 'Ghost', 2: 'Good night, all'}})
+        self.write('1_mod_VI_VN.package', {'VI_VN': {1: 'Con ma', 2: 'Good night'}})
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual(self.rows(), {
+            'Ghost': ('Con ma', FLAG_PROGRESS),
+            'Good night, all': ('Good night', FLAG_PROGRESS),
+        })
+
+    def test_english_slot_translation_is_filled_when_the_source_language_is_not_english(self):
+        config.set_value('translation', 'source', 'FRE_FR')  # setUp restores it
+        self.write('mod.package', {'FRE_FR': {1: 'Bonjour'}})
+        self.write('1_mod_VI_VN.package', {'ENG_US': {1: 'Xin chào'}})
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual(self.rows(), {'Bonjour': ('Xin chào', FLAG_PROGRESS)})
+        self.assertEqual(messages, ['Filled 1 strings from paired translations.'])
+
+    def test_paired_translations_never_replace_an_existing_translation(self):
+        mod = self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'},
+                                         'VI_VN': {1: 'own text'}})
+        self.write('translation.package', {'VI_VN': {1: 'bản khác', 2: 'bản khác', 3: 'được ghép'}})
+        app_state.packages_storage.load([mod])
+        edited = next(item for item in app_state.packages_storage.model.items if item.source == 'Good night')
+        edited.translate, edited.flag = 'typed by hand', FLAG_VALIDATED
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Hello there': 'own text', 'Good night': 'typed by hand', 'See you': 'được ghép'})
+
+    def test_vanished_and_damaged_paired_files_are_named_and_the_mod_still_opens(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'}})
+        vanished = self.write('vanished.package', {'VI_VN': {1: 'one'}})
+        damaged = self.write('damaged.package', {'VI_VN': {2: 'two'}})
+        self.write('good.package', {'VI_VN': {3: 'thứ ba'}})
+
+        def break_files():
+            os.remove(vanished)
+            with open(damaged, 'wb') as fp:
+                fp.write(b'broken')
+
+        messages = self.open_rows('mod.package', before_open=break_files)
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Hello there': 'Hello there', 'Good night': 'Good night', 'See you': 'thứ ba'})
+        self.assertEqual(len(messages), 1)
+        self.assertIn('Filled 1 strings', messages[0])
+        self.assertIn('vanished.package', messages[0])
+        self.assertIn('damaged.package', messages[0])
+
+    def test_cancelled_load_says_the_translations_were_not_filled(self):
+        self.write('mod.package', {'ENG_US': ENGLISH})
+        self.write('translation.package', {'VI_VN': {1: 'one'}})
+
+        messages = self.open_rows('mod.package')
+        app_state.packages_storage.close()  # cancels the load that is still waiting to start
+        self.wait_for_message(messages)
+
+        self.assertEqual(app_state.packages_storage.model.items, [])
+        self.assertEqual(len(messages), 1)
+        self.assertIn('translation.package', messages[0])
 
 if __name__ == '__main__':
     unittest.main()

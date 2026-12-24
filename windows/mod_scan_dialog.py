@@ -153,6 +153,7 @@ class ModScanDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.selected_paths = []
+        self.selected_pairs = {}  # mod path -> paths of the translation packages its row names
         self.folder = ''
         self.handle = None
         self.__has_rows = False  # a finished scan is on screen
@@ -357,11 +358,13 @@ class ModScanDialog(QDialog):
 
     def open_selected(self) -> None:
         indexes = self.table.selectionModel().selectedRows()
-        paths = [self.model.rows[self.proxy.mapToSource(index).row()].path for index in sorted(
+        rows = [self.model.rows[self.proxy.mapToSource(index).row()] for index in sorted(
             indexes, key=lambda index: index.row())]
-        paths = [path for path in paths if not os.path.isdir(path)]  # rows for unreadable folders
-        if paths:
-            self.selected_paths = paths
+        rows = [row for row in rows if not os.path.isdir(row.path)]  # rows for unreadable folders
+        if rows:
+            self.selected_paths = [row.path for row in rows]
+            self.selected_pairs = {row.path: tuple(os.path.join(self.folder, name) for name in row.translations)
+                                   for row in rows if row.translations}
             self.accept()
 
     def done(self, result: int) -> None:

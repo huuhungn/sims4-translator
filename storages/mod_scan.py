@@ -8,6 +8,7 @@ utils/mod_scan.py in Rahl81/lingo (MIT).
 
 import os
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Tuple
 
@@ -126,18 +127,67 @@ def _read_strings(path: str, source: str, destination: str, token: CancellationT
     return originals, fallback, translations
 
 
+def is_marked(path: str, destination: str) -> bool:
+    """Whether the file name says the package is a translation into the destination language."""
+    return '_' + destination.lower() in os.path.basename(path).lower()
+
+
+# o-horn, u-horn and the tone-marked vowels (U+1EA0-U+1EF9) are written by Vietnamese only.
+_VIETNAMESE = re.compile('[\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]')
+# a-breve is also Romanian and d-bar also Croatian: they count only next to none of the letters below.
+_SHARED = re.compile('[\u0102\u0103\u0110\u0111]')
+# s and t with comma or cedilla, i-circumflex (Romanian); c, z and s with caron, c-acute (Croatian).
+_NOT_VIETNAMESE = re.compile('[\u0218\u0219\u015e\u015f\u021a\u021b\u0162\u0163\u00ce\u00ee'
+                             '\u010c\u010d\u0106\u0107\u017d\u017e\u0160\u0161]')
+
+
+def has_vietnamese(text: str) -> bool:
+    # shortcut: Vietnamese only, and a string without any of these letters ("Con ma", "Bàn") counts as English;
+    # add a word list if that undercounts real translations.
+    text = unicodedata.normalize('NFC', text)
+    return bool(_VIETNAMESE.search(text) or (_SHARED.search(text) and not _NOT_VIETNAMESE.search(text)))
+
+
+def _is_other_language(strings: dict) -> bool:
+    """Romanian or Croatian: their own letters are at least as common as the Vietnamese ones, not a few names."""
+    texts = [unicodedata.normalize('NFC', text) for text in strings.values()]
+    foreign = sum(1 for text in texts if _NOT_VIETNAMESE.search(text))
+    return 0 < foreign >= sum(1 for text in texts if _VIETNAMESE.search(text))
+
+
+def _is_vietnamese_file(strings: dict) -> bool:
+    """Most of the text is Vietnamese. A few Vietnamese names do not make an English mod a translation."""
+    if _is_other_language(strings):
+        return False
+    texts = [text for text in strings.values() if has_letters(text)]
+    return sum(map(has_vietnamese, texts)) * 2 > len(texts)
+
+
+def source_slot_translations(name: str, strings: dict, destination: str) -> dict:
+    """The strings of a translation package's source slot that are translations into the destination language."""
+    if is_marked(name, destination):
+        return strings
+    if destination != 'VI_VN':
+        return {}
+    return {key: text for key, text in strings.items() if has_vietnamese(text) or not has_letters(text)}
+
+
 def _is_translated(original: str, translation: str) -> bool:
     return translation != original or not has_letters(original)
 
 
 def _build_rows(packages: list, destination: str) -> tuple:
-    # "Save as package writes to the English slot" leaves the translation in the source slot;
-    # the language in the file name is then the only way to tell it from an original.
-    marker = '_' + destination.lower()
+    # "Save as package writes to the English slot" leaves the translation in the source slot; only the
+    # language in the file name or, for Vietnamese, the text itself tells it from an original.
+    vietnamese = destination == 'VI_VN'
+    translated_names = {
+        name for _path, name, source, _fallback, _translations, _error in packages
+        if is_marked(name, destination) or (vietnamese and _is_vietnamese_file(source))
+    }
     plain_keys = set()
     source_keys = set()  # keys that exist in the source language itself
     for _path, name, source, fallback, _translations, _error in packages:
-        if marker not in os.path.basename(name).lower():
+        if name not in translated_names:
             source_keys.update(source)
             plain_keys.update(source or fallback)
 
@@ -145,31 +195,37 @@ def _build_rows(packages: list, destination: str) -> tuple:
     for path, name, source, fallback, translations, error in packages:
         originals = source or fallback
         other_language = False  # a translation pack for a language we are not scanning for
-        if marker in os.path.basename(name).lower() and not translations and not plain_keys.isdisjoint(originals):
-            originals, translations = {}, originals
+        # Source-slot strings that are Vietnamese count as translated, one by one.
+        counted = set()
+        if vietnamese and not _is_other_language(source):
+            whole_file = name in translated_names  # its names and numbers need no translating
+            counted = {key for key, text in source.items()
+                       if has_vietnamese(text) or (whole_file and not has_letters(text))}
+        if name in translated_names and not translations and not plain_keys.isdisjoint(originals):
+            originals, translations = {}, source_slot_translations(name, originals, destination)
         elif not source and not source_keys.isdisjoint(fallback):
             originals, other_language = {}, True
-        merged.append((path, name, originals, translations, other_language, error))
+        merged.append((path, name, originals, translations, other_language, counted, error))
     packages = merged
 
     # shortcut: pairs by table instance and string id, so the experimental save that renames
     # instances is not recognised. Match on string id alone if users need that.
     index = {}
     all_originals = set()
-    for _path, name, originals, translations, _other_language, _error in packages:
+    for _path, name, originals, translations, _other_language, _counted, _error in packages:
         all_originals.update(originals)
         for key, text in translations.items():
             index.setdefault(key, []).append((text, name))
 
     rows = []
-    for path, name, originals, translations, other_language, error in packages:
+    for path, name, originals, translations, other_language, counted, error in packages:
         if error:
             rows.append(ModScanRow(path, name, STATUS_UNREADABLE, error=error))
         elif originals:
             translated = 0
             used = set()
             for key, original in originals.items():
-                if key in translations and _is_translated(original, translations[key]):
+                if key in counted or (key in translations and _is_translated(original, translations[key])):
                     translated += 1
                     continue
                 for text, other in index.get(key, ()):

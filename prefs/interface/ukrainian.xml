@@ -1487,6 +1487,18 @@ Errors:
       <source>Apply matching translations while keeping validated work protected.</source>
       <translation>Застосовуйте відповідні переклади, захищаючи підтверджену роботу.</translation>
     </string>
+    <string>
+      <source>Filled {} strings from paired translations.</source>
+      <translation>Заповнено рядків із пов’язаних перекладів: {}.</translation>
+    </string>
+    <string>
+      <source>Not loaded:</source>
+      <translation>Не завантажено:</translation>
+    </string>
+    <string>
+      <source>Loading was cancelled. Translations were not filled from:</source>
+      <translation>Завантаження скасовано. Переклади не заповнено з:</translation>
+    </string>
   </context>
   <context name="TranslateDialog">
     <string>

@@ -1487,6 +1487,18 @@ Errores:
       <source>Apply matching translations while keeping validated work protected.</source>
       <translation>Aplique traducciones coincidentes mientras mantiene protegido el trabajo validado.</translation>
     </string>
+    <string>
+      <source>Filled {} strings from paired translations.</source>
+      <translation>{} cadenas rellenadas desde las traducciones emparejadas.</translation>
+    </string>
+    <string>
+      <source>Not loaded:</source>
+      <translation>No cargado:</translation>
+    </string>
+    <string>
+      <source>Loading was cancelled. Translations were not filled from:</source>
+      <translation>Se canceló la carga. No se rellenaron las traducciones de:</translation>
+    </string>
   </context>
   <context name="TranslateDialog">
     <string>
