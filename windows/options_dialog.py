@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import logging
 from dataclasses import dataclass
 
 from PySide6.QtCore import Qt, QCoreApplication, QObject, QTimer, QAbstractTableModel, \
@@ -31,6 +32,7 @@ from singletons.translator import (
     openai_compatible_models,
     translator,
 )
+from utils.app_logging import LOGGER_NAME
 from utils.functions import openfile, opendir, savefile
 from utils.diagnostics import provider_health_snapshot
 from utils.ollama_setup import (
@@ -169,6 +171,14 @@ class DictWorker(QRunnable):
         self.signals = DictSignals()
 
     def run(self):
+        try:
+            self.build()
+        except Exception:
+            logging.getLogger(LOGGER_NAME).exception('Could not build dictionary %s', self.expansion.dictionary)
+        finally:
+            self.signals.finished.emit()  # the dialog counts these to know when it is done
+
+    def build(self):
         file_source = self.expansion.file_source
         file_dest = self.expansion.file_dest
 
@@ -200,8 +210,6 @@ class DictWorker(QRunnable):
                                            None, [], ''))
 
         app_state.dictionaries_storage.save_standalone(self.expansion.dictionary, items)
-
-        self.signals.finished.emit()
 
 
 class Model(QAbstractTableModel):

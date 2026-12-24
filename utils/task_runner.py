@@ -50,6 +50,11 @@ class CancellationToken:
         if self.cancelled:
             raise CancelledTask()
 
+    def wait(self, seconds: float) -> None:
+        """Sleep that ends at once, with CancelledTask, when the task is cancelled."""
+        if self.__event.wait(seconds):
+            raise CancelledTask()
+
 
 class CancelledTask(Exception):
     pass

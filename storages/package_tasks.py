@@ -86,6 +86,7 @@ class PackageLoadResult:
     loaded: Tuple[str, ...]
     empty: Tuple[str, ...]
     skipped_duplicates: int = 0
+    damaged: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -197,6 +198,7 @@ def load_packages_task(
     occurrences = []
     loaded = []
     empty = []
+    damaged = []
     skipped_duplicates = 0
 
     for file in request.files:
@@ -207,7 +209,11 @@ def load_packages_task(
             continue
 
         reporter.progress(0, 0, request.file_message_template.format(package.fullname))
-        strings = package.open()
+        try:
+            strings = package.open()
+        except ValueError as e:  # one damaged file must not stop the others
+            damaged.append(f'{package.name}: {e}')
+            continue
         token.raise_if_cancelled()
 
         if not strings:
@@ -299,7 +305,8 @@ def load_packages_task(
         occurrences=tuple(occurrences),
         loaded=tuple(loaded),
         empty=tuple(empty),
-        skipped_duplicates=skipped_duplicates
+        skipped_duplicates=skipped_duplicates,
+        damaged=tuple(damaged)
     )
 
 
@@ -335,6 +342,16 @@ def save_package_task(
     return SavePackageResult(path=request.path, resource_count=len(stbl))
 
 
+def _free_backup_path(path: str) -> str:
+    """Never overwrite an earlier backup: it may be the only copy of the original package."""
+    backup = path + '.backup'
+    number = 2
+    while os.path.exists(backup):
+        backup = f'{path}.backup{number}'
+        number += 1
+    return backup
+
+
 def finalize_package_task(
         token: CancellationToken,
         reporter: TaskReporter,
@@ -356,7 +373,7 @@ def finalize_package_task(
 
     is_temp = False
     if request.backup and source_path.lower() == target_path.lower():
-        source_path = source_path + '.backup'
+        source_path = _free_backup_path(source_path)
         os.rename(request.source_path, source_path)
     else:
         source_path = create_temporary_copy(source_path)
@@ -407,6 +424,8 @@ def finalize_package_task(
             pathlib.Path(source_path).unlink(missing_ok=True)
         if not committed:
             pathlib.Path(target_temp_path).unlink(missing_ok=True)
+            if not is_temp:
+                os.replace(source_path, request.source_path)  # give the untouched package its name back
 
     return FinalizePackageResult(source_path=request.source_path, target_path=target_path, resource_count=resource_count)
 

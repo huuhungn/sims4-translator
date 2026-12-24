@@ -959,7 +959,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             elif filename.lower().endswith('.stbl'):
                 found = app_state.packages_storage.check_stbl(filename)
             elif filename.lower().endswith('.package'):
-                found = app_state.packages_storage.check_package(filename)
+                try:
+                    found = app_state.packages_storage.check_package(filename)
+                except ValueError as e:
+                    QMessageBox.information(self, self.windowTitle(), str(e))
+                    return
             elif filename.lower().endswith('.json'):
                 found = app_state.packages_storage.check_json(filename)
             elif filename.lower().endswith('.binary'):
