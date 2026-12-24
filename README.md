@@ -82,6 +82,10 @@ Open a package, choose a string, edit it in Translation Studio, check token warn
 | Use machine translation | Connect DeepL, Google, MyMemory, Gemini, OpenAI-compatible endpoints, or local Ollama, with cache and Translation Memory reuse. |
 | Release more safely | Run Validate Release before Save as package, Export, or Finalize, including consistency warnings for repeated source text. |
 
+## Scan Your Mods Folder
+
+**File > Scan mod folder...** (`Ctrl+Shift+O`) checks every `.package` below a folder and shows how many strings each one has and how many are translated into your destination language: untranslated, partial, complete, no text, or unreadable. A translation kept in a separate package in the same folder tree is counted too. Search, filter and sort the list, then double-click a row or use **Open selected**. The scan only reads files.
+
 ## A Quick Look
 
 ### Table-first workspace

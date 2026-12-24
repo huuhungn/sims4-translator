@@ -86,6 +86,10 @@ Bạn cần hỗ trợ? Hãy [báo lỗi hoặc góp ý](https://github.com/huuh
 | Dùng dịch máy | Cấu hình DeepL, Google, MyMemory, Gemini, OpenAI-compatible endpoint hoặc Ollama local, có cache và Translation Memory để dùng lại bản dịch cũ. |
 | Xuất bản an toàn hơn | Chạy Validate Release trước khi Save as package, Export hoặc Finalize, có thêm cảnh báo nhất quán cho source lặp lại. |
 
+## Quét Thư Mục Mod
+
+**File > Quét thư mục mod...** (`Ctrl+Shift+O`) kiểm tra mọi tệp `.package` trong thư mục và cho biết mỗi tệp có bao nhiêu chuỗi, đã dịch sang ngôn ngữ đích bao nhiêu: chưa dịch, dịch một phần, đã dịch xong, không có văn bản, hoặc không đọc được. Bản dịch để trong package riêng ở cùng cây thư mục cũng được tính. Tìm, lọc, sắp xếp danh sách rồi nhấp đúp vào một dòng hoặc bấm **Mở mục đã chọn**. Việc quét chỉ đọc, không ghi gì vào thư mục.
+
 ## Xem Nhanh Giao Diện
 
 ### Workspace dạng bảng

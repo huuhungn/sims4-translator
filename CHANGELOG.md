@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- File > Scan mod folder... (Ctrl+Shift+O) lists every .package below a folder with its string count, translated count and status, counts translations kept in separate packages, and opens the selected ones. The scan only reads files. Idea and status rules from Rahl81/lingo@ffb0bdf (MIT).
+
 ### Fixed
 
 - A damaged or cut-off package no longer freezes the app or fills the memory: impossible string counts, index counts and resource sizes are refused at once, and the message names the file. The other files of the same load still open.
