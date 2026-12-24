@@ -412,7 +412,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
         if cancelled:
             self.__validation_cancelled = True
             self.__validation_continue = None
-            window_signals.log.emit('Validation cancelled')
+            window_signals.log.emit(interface.text('MainWindow', 'Validation cancelled'))
             self.__set_busy(False)
 
     def __export_name(self) -> str:

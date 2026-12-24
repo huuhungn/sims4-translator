@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 import themes.balanced as theme
 
 from singletons.config import config
+from singletons.interface import interface
 from singletons.state import app_state
 from utils.constants import *
 from widgets.token_highlight import (
@@ -181,7 +182,7 @@ class MainDelegatePaint(QStyledItemDelegate):
         painter.drawRoundedRect(pill_rect, pill_rect.height() / 2, pill_rect.height() / 2)
 
         painter.setPen(border)
-        painter.drawText(pill_rect, Qt.AlignmentFlag.AlignCenter, label)
+        painter.drawText(pill_rect, Qt.AlignmentFlag.AlignCenter, interface.text('Status', label))
 
     def __paint_rich_text(self, painter, option, index, selected: bool) -> None:
         text = index.data(Qt.ItemDataRole.DisplayRole) or ''

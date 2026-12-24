@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>caractères</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>Entrée</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -590,6 +594,78 @@
     <string>
       <source>Scan mod folder...</source>
       <translation>Analyser le dossier des mods...</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Tous</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Non traduit</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Brouillon</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Approuvé</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>À revoir</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>Modifiés seuls</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>Réduire l'aperçu</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>Développer l'aperçu</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>package</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>packages</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>Validation manuelle</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>Enregistrer comme package</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>Recherche l'ID exact de la chaîne. Les valeurs hexadécimales comme 0x0000002A sont acceptées.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>Recherche les textes d'origine et traduits qui commencent par la requête.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>Recherche les textes d'origine et traduits qui contiennent la requête.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>Recherche les textes d'origine et traduits qui se terminent par la requête.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>Recherche les textes d'origine et traduits identiques à la requête.</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>Recherche dans l'original, la traduction et l'ID avec une expression régulière.</translation>
     </string>
   </context>
   <context name="Messages">
@@ -1711,6 +1787,10 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
       <source>active background job(s)</source>
       <translation>travail(s) d'arrière-plan actif(s)</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>Terminé</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1832,94 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     <string>
       <source>Token Assistant</source>
       <translation>Assistant de jetons</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>Noms et pronoms</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>Nombres et argent</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>Mise en forme</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>Prénom du Sim</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>Nom de famille du Sim</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>Nom complet du Sim</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>Pronom sujet</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>Pronom complément</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>Pronom possessif</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>Nombre</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>Argent</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>Devise</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>Décimal</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>Saut de ligne</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>Double saut de ligne</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>Paire de balises gras</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>Paire de balises italique</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>Il/Elle</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>Le/La</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>Son/Sa</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>Insérer un saut de ligne échappé</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>Insérer deux sauts de ligne échappés</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2113,38 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
       <source>Markdown summary (*.md)</source>
       <translation>Résumé Markdown (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>Critique</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>Avertissement</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>Informations</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>Entrées</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>Packages</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>Ressources STBL</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>Destination</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>Préréglage</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2179,10 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
       <source>Token safety</source>
       <translation>Sécurité des jetons</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>Cohérence</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2206,10 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     <string>
       <source>Warning</source>
       <translation>Avertissement</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Tous</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2340,62 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>{} packages affichés sur {}</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>Hybride</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>Contient</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>Exact</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>Commence par</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>Se termine par</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID égal à</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>Non traduit</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>À revoir</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Approuvé</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Brouillon</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>Modifié</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>Inconnu</translation>
     </string>
   </context>
 </ts>

@@ -45,6 +45,31 @@ DYNAMIC_INTERFACE_SOURCES = {
     ('OptionsDialog', 'Yes'),
     ('OptionsDialog', 'No'),
 }
+# Sources that reach interface.text through a variable, which the AST scan below cannot read.
+DYNAMIC_INTERFACE_SOURCES |= {
+    (context, source)
+    for context, sources in {
+        'Status': ('Untranslated', 'Needs review', 'Approved', 'Draft', 'Edited', 'Unknown'),
+        'SearchMode': ('Hybrid', 'Contains', 'Exact', 'Begins with', 'Ends with', 'Regex', 'ID equals'),
+        'MainWindow': (
+            'All', 'Untranslated', 'Draft', 'Approved', 'Needs review', 'Modified only', 'package', 'packages',
+            'Manual validation', 'Save as package', 'Validate Release', 'Finalize package',
+            'Search ID, original text, and translation text at the same time.',
+            'Search original and translation text that contains the query.',
+            'Search original and translation text that exactly matches the query.',
+            'Search original and translation text that begins with the query.',
+            'Search original and translation text that ends with the query.',
+            'Search original, translation, and ID with a regular expression.',
+            'Search exact string ID. Hex values like 0x0000002A are supported.',
+        ),
+        'ReleaseValidationDialog': (
+            'Critical', 'Warning', 'Info', 'Records', 'Packages', 'STBL resources', 'Destination', 'Preset',
+        ),
+        'ValidationCategory': ('Consistency',),
+        'ValidationSeverity': ('All',),
+    }.items()
+    for source in sources
+}
 
 
 def _load_catalog(path: Path) -> tuple[str, dict[tuple[str, str], str]]:
@@ -91,6 +116,14 @@ def _placeholders(text: str) -> set[str]:
     return set(PLACEHOLDER_PATTERN.findall(text or ''))
 
 
+def _literals(node: ast.expr) -> list[str]:
+    if isinstance(node, ast.IfExp):
+        return _literals(node.body) + _literals(node.orelse)
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [node.value]
+    return []
+
+
 def _used_interface_literals() -> set[tuple[str, str]]:
     used = set(DYNAMIC_INTERFACE_SOURCES)
     for root_name in CODE_ROOTS:
@@ -103,6 +136,11 @@ def _used_interface_literals() -> set[tuple[str, str]]:
                 if not isinstance(node, ast.Call) or len(node.args) < 2:
                     continue
                 func = node.func
+                if isinstance(func, ast.Name) and func.id == 'TokenCatalogItem':
+                    # Arguments are category, label, token and an optional hint; the raw token is not translated.
+                    for argument in (node.args[0], node.args[1], *node.args[3:4]):
+                        used.update(('TokenAssistant', source) for source in _literals(argument))
+                    continue
                 is_interface_text = (
                     isinstance(func, ast.Attribute)
                     and func.attr == 'text'
@@ -112,13 +150,11 @@ def _used_interface_literals() -> set[tuple[str, str]]:
                 is_display_text = isinstance(func, ast.Name) and func.id == '_display_text'
                 if not (is_interface_text or is_display_text):
                     continue
-                try:
-                    context_name = ast.literal_eval(node.args[0])
-                    source = ast.literal_eval(node.args[1])
-                except (ValueError, SyntaxError):
-                    continue
-                if isinstance(context_name, str) and isinstance(source, str):
-                    used.add((context_name, source))
+                used.update(
+                    (context_name, source)
+                    for context_name in _literals(node.args[0])
+                    for source in _literals(node.args[1])
+                )
     return used
 
 
