@@ -22,6 +22,7 @@ from storages.package_tasks import (
     finalize_package_task,
     load_packages_task,
 )
+from storages.packages import PackagesStorage
 from utils.app_logging import LOGGER_NAME
 from utils.task_runner import CancellationToken, CancelledTask
 from windows import translate_dialog
@@ -122,16 +123,27 @@ class DamagedInputTests(unittest.TestCase):
             self.assertEqual(fp.read(), before)
         self.assertFalse(os.path.exists(path + '.backup') or os.path.exists(path + '.tmp'))
 
-    def test_second_save_with_backup_keeps_the_first_backup(self):
+    def test_later_saves_keep_only_the_first_and_the_latest_backup(self):
         path = self.package()
         with open(path, 'rb') as fp:
             before = fp.read()
-        for _ in range(2):
+        for _ in range(3):
+            with open(path, 'rb') as fp:
+                latest = fp.read()
             finalize_package_task(CancellationToken(), SilentReporter(),
                                   FinalizePackageRequest(path, path, (), True, 'ENG_US', ''))
         with open(path + '.backup', 'rb') as fp:
             self.assertEqual(fp.read(), before)
-        self.assertTrue(os.path.exists(path + '.backup2'))
+        with open(path + '.backup2', 'rb') as fp:
+            self.assertEqual(fp.read(), latest)
+        self.assertFalse(os.path.exists(path + '.backup3'))
+
+    def test_damaged_binary_import_is_reported(self):
+        path = self.package() + '.binary'
+        with open(path, 'wb') as fp:
+            fp.write(b'STBL\x05\x00\x00' + b'\xff' * 30)
+        with self.assertRaises(ValueError):
+            PackagesStorage.read_binary(path)
 
     def test_damaged_stbl_file_is_reported(self):
         path = os.path.splitext(self.package())[0] + '.stbl'

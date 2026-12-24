@@ -193,7 +193,7 @@ def verify_stbl_export(path: Path) -> str:
 
 def _export_files(directory: Path, primary_package: Path) -> Iterable[Path]:
     for path in sorted(directory.iterdir(), key=lambda item: item.name):
-        if path == primary_package or path.name.endswith('.backup') or not path.is_file():
+        if path == primary_package or path.name.endswith(('.backup', '.backup2')) or not path.is_file():
             continue
         yield path
 

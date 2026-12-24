@@ -342,14 +342,10 @@ def save_package_task(
     return SavePackageResult(path=request.path, resource_count=len(stbl))
 
 
-def _free_backup_path(path: str) -> str:
-    """Never overwrite an earlier backup: it may be the only copy of the original package."""
-    backup = path + '.backup'
-    number = 2
-    while os.path.exists(backup):
-        backup = f'{path}.backup{number}'
-        number += 1
-    return backup
+def _backup_path(path: str) -> str:
+    """Keep the first backup (the original package) and the latest one, not a full copy of every save."""
+    first = path + '.backup'
+    return first + '2' if os.path.exists(first) else first
 
 
 def finalize_package_task(
@@ -373,8 +369,8 @@ def finalize_package_task(
 
     is_temp = False
     if request.backup and source_path.lower() == target_path.lower():
-        source_path = _free_backup_path(source_path)
-        os.rename(request.source_path, source_path)
+        source_path = _backup_path(source_path)
+        os.replace(request.source_path, source_path)
     else:
         source_path = create_temporary_copy(source_path)
         is_temp = True

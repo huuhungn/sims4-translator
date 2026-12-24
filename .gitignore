@@ -28,6 +28,7 @@ dist/
 *.package
 *.tmp
 *.backup
+*.backup2
 *.log
 .ruff_cache/
 
