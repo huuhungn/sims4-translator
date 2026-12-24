@@ -958,11 +958,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # The dialog keeps its results between openings; texts and counts depend on these settings.
         settings = tuple(config.value(*key) for key in (
             ('interface', 'language'), ('translation', 'source'), ('translation', 'destination')))
-        if self.__mod_scan_dialog is None or settings != self.__mod_scan_settings:
-            if self.__mod_scan_dialog:
-                self.__mod_scan_dialog.deleteLater()
+        old = self.__mod_scan_dialog
+        if old is None or settings != self.__mod_scan_settings:
+            if old and old.handle:
+                # Its scan still reports to it; deleting it now would raise on the next signal.
+                old.handle.finished.connect(lambda _cancelled: old.deleteLater())
+            elif old:
+                old.deleteLater()
             self.__mod_scan_dialog = ModScanDialog(self)
             self.__mod_scan_settings = settings
+        else:
+            old.rescan()
         if self.__mod_scan_dialog.exec() == QDialog.DialogCode.Accepted:
             self.load(self.__mod_scan_dialog.selected_paths, added=app_state.packages_storage.enabled)
 

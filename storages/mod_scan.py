@@ -22,6 +22,11 @@ STATUS_NO_TEXT = 'no_text'
 STATUS_UNREADABLE = 'unreadable'
 STATUSES = (STATUS_UNTRANSLATED, STATUS_PARTIAL, STATUS_COMPLETE, STATUS_NO_TEXT, STATUS_UNREADABLE)
 
+# Per package, over the tables the scan reads. The whole game has about 170,000 strings per
+# language; index entries sharing one table can claim far more from a tiny file.
+MAX_TABLE_BYTES = 64 * 1024 * 1024
+MAX_STRINGS = 500_000
+
 # Tokens and tags are removed before looking for letters.
 _NOT_TEXT = re.compile(r'\{[^{}]*\}|</?[a-zA-Z][^>]*>|&[a-zA-Z]+;|&#\d+;|\\n')
 _LETTER = re.compile(r'[^\W\d_]')
@@ -54,7 +59,7 @@ def has_letters(text: str) -> bool:
     return not (len(clean.split()) == 1 and clean.isupper())
 
 
-def find_packages(folder: str, token: CancellationToken) -> list:
+def find_packages(folder: str, token: CancellationToken, on_error=None) -> list:
     """All .package files below the folder. Linked folders are followed once, loops are not."""
     try:
         os.listdir(folder)  # os.walk hides the error for a missing or locked top folder
@@ -64,7 +69,7 @@ def find_packages(folder: str, token: CancellationToken) -> list:
     seen = set()
     found = []
 
-    for root, dirs, files in os.walk(folder, followlinks=True):
+    for root, dirs, files in os.walk(folder, onerror=on_error, followlinks=True):
         token.raise_if_cancelled()
         real = os.path.normcase(os.path.realpath(root))
         # A link to a parent of the scanned folder would pull in everything around it.
@@ -78,9 +83,10 @@ def find_packages(folder: str, token: CancellationToken) -> list:
 
 
 def _read_strings(path: str, source: str, destination: str, token: CancellationToken) -> tuple:
-    """(original strings, destination strings), keyed by (base instance, string id)."""
+    """(source strings, other-language strings, destination strings), keyed by (base instance, string id)."""
     originals, fallback, translations = {}, {}, {}
     fallback_locale = None
+    size = count = 0
 
     with DbpfPackage.read(path) as dbfile:
         if dbfile.package.get_header() is None:
@@ -99,11 +105,18 @@ def _read_strings(path: str, source: str, destination: str, token: CancellationT
                 target = fallback
             else:
                 continue
-            for sid, text in Stbl(rid, dbfile[rid].content).strings.items():
+            content = dbfile[rid].content  # None for an unknown compression
+            if not content or content[:6] != b'STBL\x05\x00':
+                raise ValueError('Damaged or unsupported string table.')
+            size += len(content)
+            count += int.from_bytes(content[7:15], 'little')  # checked before the strings are built
+            if size > MAX_TABLE_BYTES or count > MAX_STRINGS:
+                raise ValueError('Too much text to scan in one package.')
+            for sid, text in Stbl(rid, content).strings.items():
                 if text:
                     target[(rid.base_instance, sid)] = text
 
-    return originals or fallback, translations
+    return originals, fallback, translations
 
 
 def _is_translated(original: str, translation: str) -> bool:
@@ -115,28 +128,34 @@ def _build_rows(packages: list, destination: str) -> tuple:
     # the language in the file name is then the only way to tell it from an original.
     marker = '_' + destination.lower()
     plain_keys = set()
-    for _path, name, originals, _translations, _error in packages:
+    source_keys = set()  # keys that exist in the source language itself
+    for _path, name, source, fallback, _translations, _error in packages:
+        source_keys.update(source)
         if marker not in os.path.basename(name).lower():
-            plain_keys.update(originals)
+            plain_keys.update(source or fallback)
 
-    packages = [
-        (path, name, {}, originals, error)
-        if (marker in os.path.basename(name).lower() and not translations and not plain_keys.isdisjoint(originals))
-        else (path, name, originals, translations, error)
-        for path, name, originals, translations, error in packages
-    ]
+    merged = []
+    for path, name, source, fallback, translations, error in packages:
+        originals = source or fallback
+        other_language = False  # a translation pack for a language we are not scanning for
+        if marker in os.path.basename(name).lower() and not translations and not plain_keys.isdisjoint(originals):
+            originals, translations = {}, originals
+        elif not source and not source_keys.isdisjoint(fallback):
+            originals, other_language = {}, True
+        merged.append((path, name, originals, translations, other_language, error))
+    packages = merged
 
     # shortcut: pairs by table instance and string id, so the experimental save that renames
     # instances is not recognised. Match on string id alone if users need that.
     index = {}
     all_originals = set()
-    for _path, name, originals, translations, _error in packages:
+    for _path, name, originals, translations, _other_language, _error in packages:
         all_originals.update(originals)
         for key, text in translations.items():
             index.setdefault(key, []).append((text, name))
 
     rows = []
-    for path, name, originals, translations, error in packages:
+    for path, name, originals, translations, other_language, error in packages:
         if error:
             rows.append(ModScanRow(path, name, STATUS_UNREADABLE, error=error))
         elif originals:
@@ -156,7 +175,7 @@ def _build_rows(packages: list, destination: str) -> tuple:
             else:
                 status = STATUS_PARTIAL if translated else STATUS_UNTRANSLATED
             rows.append(ModScanRow(path, name, status, len(originals), translated, tuple(sorted(used))))
-        elif not all_originals.isdisjoint(translations):
+        elif other_language or not all_originals.isdisjoint(translations):
             rows.append(ModScanRow(path, name, STATUS_NO_TEXT, translation_file=True))
         elif translations:
             rows.append(ModScanRow(path, name, STATUS_COMPLETE, len(translations), len(translations)))
@@ -175,19 +194,24 @@ def scan_mod_folder_task(
     if source == request.destination_locale:
         source = 'ENG_US'
 
-    paths = find_packages(request.folder, token)
-    packages = []
+    unlisted = []
+    paths = find_packages(request.folder, token, unlisted.append)
+    packages = [
+        (error.filename, os.path.join(os.path.relpath(error.filename, request.folder), ''), {}, {}, {},
+         error.strerror or str(error))
+        for error in unlisted
+    ]
 
     for number, path in enumerate(paths, 1):
         token.raise_if_cancelled()
         name = os.path.relpath(path, request.folder)
         reporter.progress(number, len(paths), name)
         try:
-            originals, translations = _read_strings(path, source, request.destination_locale, token)
-            packages.append((path, name, originals, translations, ''))
+            tables = _read_strings(path, source, request.destination_locale, token)
+            packages.append((path, name, *tables, ''))
         except CancelledTask:
             raise
         except Exception as e:  # one damaged package must not stop the scan
-            packages.append((path, name, {}, {}, str(e) or type(e).__name__))
+            packages.append((path, name, {}, {}, {}, str(e) or type(e).__name__))
 
     return _build_rows(packages, request.destination_locale)

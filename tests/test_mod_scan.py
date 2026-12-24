@@ -2,13 +2,16 @@
 
 import os
 import shutil
+import struct
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
 
-from PySide6.QtCore import Qt
+import shiboken6
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QDialog
 
@@ -154,6 +157,93 @@ class ModScanTaskTests(ModFolderTestCase):
             self.assertEqual(rows[name].status, STATUS_UNREADABLE, name)
             self.assertTrue(rows[name].error, name)
 
+    def test_translation_pack_in_another_language_is_not_an_untranslated_mod(self):
+        self.write('mod.package', {'ENG_US': ENGLISH})
+        self.write('mod_fr.package', {'FRE_FR': {1: 'Salut', 2: 'Bonne nuit'}})
+
+        rows = self.scan()
+
+        self.assertRow(rows['mod.package'], STATUS_UNTRANSLATED, 2, 0)
+        self.assertTrue(rows['mod_fr.package'].translation_file)
+        self.assertEqual(rows['mod_fr.package'].status, STATUS_NO_TEXT)
+
+    def test_tables_that_cannot_be_decoded_are_unreadable(self):
+        path = self.write('compression.package', {'ENG_US': ENGLISH})
+        with open(path, 'r+b') as fp:
+            fp.seek(64)
+            index_pos = struct.unpack('<I', fp.read(4))[0]
+            fp.seek(index_pos + 32)
+            fp.write(struct.pack('<H', 0x1234))
+        rid = ResourceID(group=0, instance=1, type=0x220557DA).convert_instance('ENG_US')
+        with DbpfPackage.write(os.path.join(self.folder, 'signature.package')) as dbfile:
+            dbfile.put(rid, b'not a string table')
+
+        rows = self.scan()
+
+        for name in ('compression.package', 'signature.package'):
+            self.assertEqual(rows[name].status, STATUS_UNREADABLE, name)
+
+    def write_shared_table(self, strings, entries):
+        """A small file whose index points many times at the same compressed table."""
+        path = os.path.join(self.folder, 'shared.package')
+        rid = ResourceID(group=0, instance=0, type=0x220557DA).convert_instance('ENG_US')
+        stbl = Stbl(rid)
+        for key, value in strings.items():
+            stbl.add(key, value)
+        with DbpfPackage.write(path) as dbfile:
+            dbfile.put(rid, stbl.binary)
+            entry = dbfile[rid]
+            for index in range(1, entries):
+                other = rid._replace(instance=rid.instance + index)
+                dbfile._index_cache[other] = entry._replace(id=other)
+        return path
+
+    def test_more_strings_than_any_real_package_are_refused(self):
+        self.write_shared_table({key: 'word' for key in range(1000)}, entries=501)
+
+        row = self.scan()['shared.package']
+
+        self.assertEqual(row.status, STATUS_UNREADABLE)
+        self.assertIn('Too much text', row.error)
+
+    def test_more_string_table_bytes_than_any_real_package_are_refused(self):
+        self.write_shared_table({1: 'x' * 65000}, entries=1100)
+
+        row = self.scan()['shared.package']
+
+        self.assertEqual(row.status, STATUS_UNREADABLE)
+        self.assertIn('Too much text', row.error)
+
+    def test_unreadable_subfolder_is_listed(self):
+        app()
+        self.write('open/mod.package', {'ENG_US': ENGLISH})
+        self.write('locked/mod.package', {'ENG_US': ENGLISH})
+        scandir = os.scandir
+
+        def locked(path='.'):
+            if os.path.basename(path) == 'locked':
+                raise PermissionError(13, 'Access is denied', path)
+            return scandir(path)
+
+        with patch('os.scandir', locked):
+            rows = self.scan()
+
+        self.assertEqual(sorted(rows), ['locked/', 'open/mod.package'])
+        self.assertEqual(rows['locked/'].status, STATUS_UNREADABLE)
+        self.assertIn('Access is denied', rows['locked/'].error)
+
+        dialog = ModScanDialog()
+        self.addCleanup(dialog.deleteLater)
+        dialog.set_folder(self.folder)
+        with patch('os.scandir', locked):
+            dialog.scan()
+            deadline = time.monotonic() + 20
+            while dialog.handle is not None and time.monotonic() < deadline:
+                QTest.qWait(10)
+        dialog.table.selectAll()
+        dialog.open_selected()
+        self.assertEqual(dialog.selected_paths, [os.path.join(self.folder, 'open', 'mod.package')])
+
     def test_cancel_stops_between_packages(self):
         for index in range(5):
             self.write(f'mod{index}.package', {'ENG_US': ENGLISH})
@@ -282,6 +372,21 @@ class ModScanDialogTests(ModFolderTestCase):
         self.run_scan()
         self.assertEqual(self.dialog.model.rowCount(), 2)
 
+    def test_cancel_after_the_work_is_done_does_not_leave_the_scanning_state(self):
+        self.dialog.set_folder(self.folder)
+        self.dialog.scan()
+        handle = self.dialog.handle
+        ended = []
+        handle.finished.connect(ended.append)
+        self.dialog.cancel_scan()
+        handle.finished.emit(False)  # the task ended before the cancel reached it
+        title = self.dialog.message_title.text()
+        deadline = time.monotonic() + 20
+        while len(ended) < 2 and time.monotonic() < deadline:  # let the real task end too
+            QTest.qWait(10)
+
+        self.assertEqual(title, 'Scan cancelled')
+
     def test_closing_the_dialog_cancels_the_scan(self):
         self.fill_folder()
         self.dialog.set_folder(self.folder)
@@ -315,33 +420,95 @@ class ModScanDialogTests(ModFolderTestCase):
 
 class ModScanOpenTests(ModFolderTestCase):
 
-    def test_menu_action_opens_the_selection_through_the_normal_load(self):
+    def setUp(self):
+        super().setUp()
         app()
-        path = self.write('mod.package', {'ENG_US': ENGLISH})
+        for section, option, value in (
+                ('interface', 'language', 'en_US'),
+                ('translation', 'source', 'ENG_US'),
+                ('translation', 'destination', 'VI_VN'),
+        ):
+            self.addCleanup(config.set_value, section, option, config.value(section, option))
+            config.set_value(section, option, value)
         previous = app_state.packages_storage, app_state.dictionaries_storage
         app_state.set_packages_storage(PackagesStorage())
         app_state.set_dictionaries_storage(DictionariesStorage())
         self.addCleanup(app_state.set_dictionaries_storage, previous[1])
         self.addCleanup(app_state.set_packages_storage, previous[0])
-        window = MainWindow()
-        self.addCleanup(window.deleteLater)
+        self.window = MainWindow()
+        self.addCleanup(self.window.deleteLater)
 
-        # A MagicMock class attribute crashes PySide when it builds the dialog's meta object: use functions.
-        with patch.object(ModScanDialog, 'exec', lambda _self: QDialog.DialogCode.Rejected), \
-                patch.object(MainWindow, 'load') as load:
-            window.action_scan_mods.trigger()
+    def open_scan(self, result=QDialog.DialogCode.Rejected):
+        """Open the dialog from the menu and close it at once with the given result."""
+        # A MagicMock class attribute crashes PySide when it builds the dialog's meta object: use a function.
+        with patch.object(ModScanDialog, 'exec', lambda _self: result):
+            self.window.action_scan_mods.trigger()
+        return self.window.findChildren(ModScanDialog)[-1]
+
+    def wait_for_scan(self, dialog):
+        deadline = time.monotonic() + 20
+        while dialog.handle is not None:
+            self.assertLess(time.monotonic(), deadline, 'scan did not finish')
+            QTest.qWait(10)
+
+    def test_menu_action_opens_the_selection_through_the_normal_load(self):
+        first = self.write('first.package', {'ENG_US': ENGLISH}, instance=1)
+        second = self.write('second.package', {'ENG_US': ENGLISH}, instance=2)
+        with patch.object(MainWindow, 'load') as load:
+            dialog = self.open_scan()
         load.assert_not_called()
 
-        dialog = window.findChild(ModScanDialog)
-        dialog.selected_paths = [path]
-        with patch.object(ModScanDialog, 'exec', lambda _self: QDialog.DialogCode.Accepted), \
-                patch.object(MainWindow, 'load') as load:
-            window.action_scan_mods.trigger()
-        load.assert_called_once_with([path], added=False)
-        self.assertIs(window.findChild(ModScanDialog), dialog)  # results are kept between openings
+        dialog.selected_paths = [first]
+        with patch.object(MainWindow, 'load') as load:
+            self.assertIs(self.open_scan(QDialog.DialogCode.Accepted), dialog)  # results are kept
+        load.assert_called_once_with([first], added=False)
 
-        app_state.packages_storage.load([path])
+        app_state.packages_storage.load([first])
         self.assertEqual(len(app_state.packages_storage.model.items), 2)
+
+        dialog.selected_paths = [second]
+        with patch.object(MainWindow, 'load') as load:
+            self.open_scan(QDialog.DialogCode.Accepted)
+        load.assert_called_once_with([second], added=True)  # loaded work stays open
+
+    def test_reopening_scans_again(self):
+        self.write('mod.package', {'ENG_US': ENGLISH})
+        dialog = self.open_scan()
+        dialog.set_folder(self.folder)
+        dialog.scan()
+        self.wait_for_scan(dialog)
+        self.assertEqual(dialog.model.rows[0].status, STATUS_UNTRANSLATED)
+
+        self.write('mod.package', {'ENG_US': ENGLISH, 'VI_VN': {1: 'Xin ch\u00e0o', 2: 'Ng\u1ee7 ngon'}})
+        self.open_scan()
+        self.wait_for_scan(dialog)
+
+        self.assertEqual(dialog.model.rows[0].status, STATUS_COMPLETE)
+
+    def test_dialog_with_a_running_scan_is_not_deleted_until_it_finishes(self):
+        release = threading.Event()
+        self.addCleanup(release.set)
+
+        def blocked(_token, _reporter, _request):
+            release.wait(5)
+            return ()
+
+        with patch('windows.mod_scan_dialog.scan_mod_folder_task', blocked):
+            old = self.open_scan()
+            old.set_folder(self.folder)
+            old.scan()
+            QTest.qWait(50)  # the worker is now inside the task
+            old.reject()
+            config.set_value('translation', 'destination', 'FRE_FR')
+            new = self.open_scan()
+            QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+        self.assertIsNot(new, old)
+        self.assertTrue(shiboken6.isValid(old))
+        release.set()
+        self.wait_for_scan(old)
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        self.assertFalse(shiboken6.isValid(old))
 
 
 if __name__ == '__main__':

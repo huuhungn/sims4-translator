@@ -47,6 +47,10 @@ STATUS_COLORS = {
     STATUS_UNREADABLE: theme.TEXT_ERROR,
 }
 
+# One runner for the app's lifetime. A dialog must not own one: destroying a QThreadPool waits for
+# its worker while holding the GIL that the worker needs to finish, and both threads hang.
+_scan_runner = TaskRunner(max_threads=1)
+
 
 def default_mods_folder() -> str:
     folder = config.value('temporary', 'mods_directory') or os.path.join(
@@ -152,7 +156,6 @@ class ModScanDialog(QDialog):
         self.folder = ''
         self.handle = None
         self.__has_rows = False  # a finished scan is on screen
-        self.__runner = TaskRunner(max_threads=1, parent=self)
         self.__source = config.value('translation', 'source')
         self.__destination = config.value('translation', 'destination')
 
@@ -308,6 +311,11 @@ class ModScanDialog(QDialog):
         footer.addWidget(btn_close)
         layout.addLayout(footer)
 
+    def rescan(self) -> None:
+        """Refresh a finished scan: packages may have been saved since."""
+        if self.__has_rows:
+            self.scan()
+
     def set_folder(self, folder: str) -> None:
         self.folder = folder
         self.folder_edit.setText(folder)
@@ -332,7 +340,7 @@ class ModScanDialog(QDialog):
         self.__show_message(interface.text('ModScanDialog', 'Scanning packages...'))
         self.__set_scanning(True)
 
-        handle = self.__runner.start(
+        handle = _scan_runner.start(
             scan_mod_folder_task,
             ModScanRequest(self.folder, self.__source, self.__destination),
             job_name=interface.text('ModScanDialog', 'Scan Mod Folder'),
@@ -351,6 +359,7 @@ class ModScanDialog(QDialog):
         indexes = self.table.selectionModel().selectedRows()
         paths = [self.model.rows[self.proxy.mapToSource(index).row()].path for index in sorted(
             indexes, key=lambda index: index.row())]
+        paths = [path for path in paths if not os.path.isdir(path)]  # rows for unreadable folders
         if paths:
             self.selected_paths = paths
             self.accept()
@@ -392,7 +401,7 @@ class ModScanDialog(QDialog):
             return
         self.handle = None
         self.__set_scanning(False)
-        if cancelled:
+        if cancelled or handle.cancelled:  # a late cancel drops the result too
             self.__show_message(
                 interface.text('ModScanDialog', 'Scan cancelled'),
                 interface.text('ModScanDialog', 'Press Scan to start again.'),
