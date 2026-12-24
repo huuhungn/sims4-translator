@@ -211,7 +211,7 @@ def load_packages_task(
         reporter.progress(0, 0, request.file_message_template.format(package.fullname))
         try:
             strings = package.open()
-        except ValueError as e:  # one damaged file must not stop the others
+        except (ValueError, OSError) as e:  # one damaged or locked file must not stop the others
             damaged.append(f'{package.name}: {e}')
             continue
         token.raise_if_cancelled()

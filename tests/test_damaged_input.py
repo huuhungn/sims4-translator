@@ -76,6 +76,35 @@ class DamagedInputTests(unittest.TestCase):
         with DbpfPackage.read(self.package()) as dbfile:
             self.assertEqual(Stbl(RID, dbfile[RID].content).strings, {1: 'Hello'})
 
+    def test_index_entry_longer_than_the_file_is_refused(self):
+        def change(data):
+            index_pos = struct.unpack_from('<I', data, 64)[0]
+            struct.pack_into('<I', data, index_pos + 24, 0xFFFFFFFF)
+            return data
+
+        with DbpfPackage.read(self.package(change)) as dbfile:
+            with self.assertRaisesRegex(ValueError, 'Damaged resource'):
+                dbfile[RID].content
+
+    def test_file_that_cannot_be_opened_does_not_stop_the_others(self):
+        good = self.package()
+        folder = tempfile.mkdtemp(suffix='.package')  # opening it fails with an OSError, like a locked file
+        self.addCleanup(os.rmdir, folder)
+
+        result = load_packages_task(CancellationToken(), SilentReporter(), PackageLoadRequest(
+            files=(folder, good),
+            existing_package_keys=(),
+            existing_record_keys=(),
+            dictionaries=DictionarySnapshot(),
+            strong_dictionary=False,
+            group_original=True,
+            group_highbit=False,
+            file_message_template='{}',
+        ))
+
+        self.assertEqual(len(result.loaded), 1)
+        self.assertEqual(len(result.damaged), 1)
+
     def test_package_with_an_impossible_index_count_is_refused(self):
         def change(data):
             struct.pack_into('<I', data, 36, 0xFFFFFFFF)

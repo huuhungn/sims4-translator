@@ -242,6 +242,11 @@ class DbpfPackage:
         assert isinstance(resource, Resource)
         assert resource.package is self
 
+        # read() allocates the whole length first, so an impossible one must not reach it.
+        f = self.package.f
+        if not f.writable and resource.locator.offset + resource.locator.length > f.raw_len:
+            raise ValueError('Damaged resource: it ends after the end of the file.')
+
         with self.package.f.at(resource.locator.offset):
             ibuf = self.package.f.get_raw_bytes(resource.locator.length)
 
