@@ -187,6 +187,23 @@ class ModScanTaskTests(ModFolderTestCase):
 
         self.assertRow(self.scan()['mod.package'], STATUS_UNTRANSLATED, 1, 0)
 
+    def test_many_empty_tables_still_count_towards_the_limit(self):
+        path = os.path.join(self.folder, 'shared.package')
+        rid = ResourceID(group=0, instance=0, type=0x220557DA).convert_instance('ENG_US')
+        with DbpfPackage.write(path) as dbfile:
+            dbfile.put(rid, b'')
+            entry = dbfile[rid]
+            self.assertGreater(entry.locator.length, 0)
+            for index in range(1, 1000):
+                other = rid._replace(instance=rid.instance + index)
+                dbfile._index_cache[other] = entry._replace(id=other)
+
+        with patch('storages.mod_scan.MAX_TABLE_BYTES', 5000):
+            row = self.scan()['shared.package']
+
+        self.assertEqual(row.status, STATUS_UNREADABLE)
+        self.assertIn('Too much text', row.error)
+
     def test_oversized_table_is_refused_before_it_is_unpacked(self):
         self.write('mod.package', {'ENG_US': {1: 'word ' * 2000}})
 

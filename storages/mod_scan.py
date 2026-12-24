@@ -106,7 +106,11 @@ def _read_strings(path: str, source: str, destination: str, token: CancellationT
                 target = fallback
             else:
                 continue
-            content = dbfile[rid].content  # None for an unknown compression
+            resource = dbfile[rid]
+            size += resource.locator.length  # reading costs time even when nothing comes out
+            if size > MAX_TABLE_BYTES:
+                raise ValueError('Too much text to scan in one package.')
+            content = resource.content  # None for an unknown compression
             if content == b'':
                 continue  # the app opens such a package too
             if not content or content[:6] != b'STBL\x05\x00':
