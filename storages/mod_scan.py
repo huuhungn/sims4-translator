@@ -210,7 +210,7 @@ def _build_rows(packages: list, destination: str) -> tuple:
             translated = 0
             used = set()
             for key, original in originals.items():
-                if key in translations and _is_translated(original, translations[key]):
+                if key in counted or (key in translations and _is_translated(original, translations[key])):
                     translated += 1
                     continue
                 for text, other in index.get(key, ()):
@@ -218,8 +218,6 @@ def _build_rows(packages: list, destination: str) -> tuple:
                         translated += 1
                         used.add(other)
                         break
-                else:
-                    translated += key in counted
             if translated == len(originals):
                 status = STATUS_COMPLETE
             else:

@@ -16,7 +16,7 @@ from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
 from storages.container import Container
-from storages.mod_scan import source_slot_translations
+from storages.mod_scan import has_vietnamese, source_slot_translations
 from utils.functions import compare, text_to_stbl
 from utils.constants import *
 
@@ -135,9 +135,11 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> str:
                     return path, instance, item.id
         return None
 
-    # Only rows nobody has translated: not the dictionaries, not the mod itself, not this session.
+    # Only rows nobody has translated: not the dictionaries, not the mod itself (which may hold Vietnamese in
+    # its source slot), not this session.
     items = [item for item in storage.model.items
              if item.flag == FLAG_UNVALIDATED and compare(item.translate, item.source)
+             and not (destination == 'VI_VN' and has_vietnamese(item.source))
              and any(occurrence.package in mods for occurrence in item.occurrences)]
     stats = apply_translations(items, table, key=paired_key)
 

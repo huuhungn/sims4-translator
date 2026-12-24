@@ -667,6 +667,16 @@ class ModScanOpenTests(ModFolderTestCase):
                          {'Hello there': 'Xin chào bạn', 'Good night': 'Ngủ ngon', 'See you': 'See you'})
         self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
 
+    def test_vietnamese_in_the_source_slot_of_the_opened_mod_is_kept(self):
+        self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: 'See you'}})
+        self.write('older.package', {'VI_VN': {1: 'bản cũ', 3: 'Hẹn gặp lại'}})
+
+        messages = self.open_rows('saved.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Xin chào bạn': 'Xin chào bạn', 'Ngủ ngon': 'Ngủ ngon', 'See you': 'Hẹn gặp lại'})
+
     def test_paired_translations_never_replace_an_existing_translation(self):
         mod = self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'},
                                          'VI_VN': {1: 'own text'}})
