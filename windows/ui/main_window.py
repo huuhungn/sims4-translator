@@ -43,6 +43,10 @@ class Ui_MainWindow(object):
         self.action_load_file.setIcon(QIcon(':/images/load.png'))
         self.action_load_file.setShortcut('Ctrl+O')
 
+        self.action_scan_mods = QAction(MainWindow)
+        self.action_scan_mods.setIcon(QIcon(':/images/load.png'))
+        self.action_scan_mods.setShortcut('Ctrl+Shift+O')
+
         self.action_save_as = QAction(MainWindow)
         self.action_save_as.setEnabled(False)
         self.action_save_as.setIcon(QIcon(':/images/dict.png'))
@@ -186,6 +190,7 @@ class Ui_MainWindow(object):
         self.menubar.addAction(self.menu_options.menuAction())
         self.menubar.addAction(self.menu_help.menuAction())
         self.menu_file.addAction(self.action_load_file)
+        self.menu_file.addAction(self.action_scan_mods)
         self.menu_file.addSeparator()
         self.menu_file.addAction(self.action_add_file)
         self.menu_file.addSeparator()

@@ -4,7 +4,7 @@ import sys
 import pyperclip
 from pathlib import Path
 from PySide6.QtCore import Qt, QTimer, Slot
-from PySide6.QtWidgets import QApplication, QFileDialog, QInputDialog, QMainWindow, QMenu, QMessageBox
+from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QInputDialog, QMainWindow, QMenu, QMessageBox
 from PySide6.QtGui import QAction, QActionGroup, QIcon
 
 from .ui.main_window import Ui_MainWindow
@@ -16,6 +16,7 @@ from .export_dialog import ExportDialog
 from .import_dialog import ImportDialog
 from .translate_dialog import TranslateDialog
 from .release_validation_dialog import ReleaseValidationDialog
+from .mod_scan_dialog import ModScanDialog
 
 from singletons.config import config
 from singletons.interface import interface
@@ -103,6 +104,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.__selection_preview_expanded = True
         self.__workspace_summary_text = ''
         self.__workspace_summary_tooltip = ''
+        self.__mod_scan_dialog = None
+        self.__mod_scan_settings = None
         self.__validation_runner = TaskRunner(max_threads=1, parent=self)
         self.__validation_handle = None
         self.__validation_continue = None
@@ -113,6 +116,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.action_load_file.triggered.connect(self.open_hybrid_file)
         self.action_add_file.triggered.connect(self.add_file)
+        self.action_scan_mods.triggered.connect(self.scan_mod_folder)
         self.action_save.triggered.connect(self.save)
         self.action_save_as.triggered.connect(self.save_as)
         self.action_finalize.triggered.connect(self.finalize)
@@ -267,6 +271,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.action_reset_all_translations.setText(interface.text('MainWindow', 'Reset all translations'))
         self.action_exit.setText(interface.text('MainWindow', 'Exit'))
         self.action_add_file.setText(interface.text('MainWindow', 'Add file...'))
+        self.action_scan_mods.setText(interface.text('MainWindow', 'Scan mod folder...'))
         self.action_undo.setText(interface.text('MainWindow', 'Undo'))
         self.action_copy_diagnostics.setText(interface.text('MainWindow', 'Copy diagnostics'))
         self.action_export_diagnostics.setText(interface.text('MainWindow', 'Export diagnostics...'))
@@ -948,6 +953,18 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def add_file(self):
         self.open_file(True)
+
+    def scan_mod_folder(self):
+        # The dialog keeps its results between openings; texts and counts depend on these settings.
+        settings = tuple(config.value(*key) for key in (
+            ('interface', 'language'), ('translation', 'source'), ('translation', 'destination')))
+        if self.__mod_scan_dialog is None or settings != self.__mod_scan_settings:
+            if self.__mod_scan_dialog:
+                self.__mod_scan_dialog.deleteLater()
+            self.__mod_scan_dialog = ModScanDialog(self)
+            self.__mod_scan_settings = settings
+        if self.__mod_scan_dialog.exec() == QDialog.DialogCode.Accepted:
+            self.load(self.__mod_scan_dialog.selected_paths, added=app_state.packages_storage.enabled)
 
     def import_translation(self):
         filename = open_supported()

@@ -587,6 +587,10 @@
       <source>Rewrite displayed and exported STBL resource groups to 0x0... for tools or mods that require low-bit groups.</source>
       <translation>Schreibt angezeigte und exportierte STBL-Ressourcengruppen in 0x0... um, für Tools oder Mods, die Low-Bit-Gruppen benötigen.</translation>
     </string>
+    <string>
+      <source>Scan mod folder...</source>
+      <translation>Mod-Ordner durchsuchen...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -1986,6 +1990,136 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     <string>
       <source>Warning</source>
       <translation>Warnung</translation>
+    </string>
+  </context>
+  <context name="ModScanDialog">
+    <string>
+      <source>Scan Mod Folder</source>
+      <translation>Mod-Ordner durchsuchen</translation>
+    </string>
+    <string>
+      <source>See how much of each package is translated into {}. Nothing in the folder is changed.</source>
+      <translation>Zeigt, wie viel von jedem Paket in {} übersetzt ist. Im Ordner wird nichts geändert.</translation>
+    </string>
+    <string>
+      <source>Folder</source>
+      <translation>Ordner</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Ordner wählen...</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Durchsuchen</translation>
+    </string>
+    <string>
+      <source>Search packages...</source>
+      <translation>Pakete suchen...</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Status</translation>
+    </string>
+    <string>
+      <source>All statuses</source>
+      <translation>Alle Status</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Nicht übersetzt</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Teilweise</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Vollständig</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Kein Text</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Nicht lesbar</translation>
+    </string>
+    <string>
+      <source>No text (translation file)</source>
+      <translation>Kein Text (Übersetzungsdatei)</translation>
+    </string>
+    <string>
+      <source>Package</source>
+      <translation>Paket</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>Texte</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Übersetzt</translation>
+    </string>
+    <string>
+      <source>Translations found in: {}</source>
+      <translation>Übersetzungen gefunden in: {}</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Abbrechen</translation>
+    </string>
+    <string>
+      <source>Open selected</source>
+      <translation>Auswahl öffnen</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Schließen</translation>
+    </string>
+    <string>
+      <source>No folder scanned yet</source>
+      <translation>Noch kein Ordner durchsucht</translation>
+    </string>
+    <string>
+      <source>Choose your Mods folder to see which packages still need translation.</source>
+      <translation>Wähle deinen Mods-Ordner, um zu sehen, welche Pakete noch übersetzt werden müssen.</translation>
+    </string>
+    <string>
+      <source>Scanning packages...</source>
+      <translation>Pakete werden durchsucht...</translation>
+    </string>
+    <string>
+      <source>Scan cancelled</source>
+      <translation>Durchsuchen abgebrochen</translation>
+    </string>
+    <string>
+      <source>Press Scan to start again.</source>
+      <translation>Klicke auf Durchsuchen, um neu zu starten.</translation>
+    </string>
+    <string>
+      <source>The folder could not be scanned</source>
+      <translation>Der Ordner konnte nicht durchsucht werden</translation>
+    </string>
+    <string>
+      <source>No packages found</source>
+      <translation>Keine Pakete gefunden</translation>
+    </string>
+    <string>
+      <source>This folder and its subfolders contain no .package files.</source>
+      <translation>Dieser Ordner und seine Unterordner enthalten keine .package-Dateien.</translation>
+    </string>
+    <string>
+      <source>No matches</source>
+      <translation>Keine Treffer</translation>
+    </string>
+    <string>
+      <source>No packages match the search and status filter.</source>
+      <translation>Kein Paket passt zur Suche und zum Statusfilter.</translation>
+    </string>
+    <string>
+      <source>Showing {} of {} packages</source>
+      <translation>{} von {} Paketen angezeigt</translation>
     </string>
   </context>
 </ts>
