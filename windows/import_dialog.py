@@ -87,16 +87,15 @@ def apply_translations(items, table, flags=None, replace=True, key=lambda item: 
     )
 
 
-def import_paired_translations(pairs: dict, cancelled: bool = False) -> None:
+def import_paired_translations(pairs: dict, cancelled: bool = False) -> str:
     """Fill the untranslated strings of mods opened from the scan from the packages the scan paired them with.
 
-    pairs maps a mod path to the paths of its translation packages.
+    pairs maps a mod path to the paths of its translation packages. Returns the message for the user, or ''.
     """
     if cancelled:
         names = sorted({os.path.basename(path) for paths in pairs.values() for path in paths}, key=str.lower)
-        window_signals.message.emit("\n".join([interface.text(
-            'ImportDialog', 'Loading was cancelled. Translations were not filled from:')] + names))
-        return
+        return "\n".join([interface.text(
+            'ImportDialog', 'Loading was cancelled. Translations were not filled from:')] + names)
 
     storage = app_state.packages_storage
     destination = config.value('translation', 'destination')
@@ -107,7 +106,7 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> None:
     # A mod that did not open was already reported by the load.
     mods = {Container(mod).key: paths for mod, paths in pairs.items() if storage.exists(Container(mod).key)}
     if not mods:
-        return
+        return ''
 
     table = {}
     failed = []
@@ -145,7 +144,7 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> None:
     message = [interface.text('ImportDialog', 'Filled {} strings from paired translations.').format(stats.applied)]
     if failed:
         message += [interface.text('ImportDialog', 'Not loaded:')] + failed
-    window_signals.message.emit("\n".join(message))
+    return "\n".join(message)
 
 
 class ImportDialog(QDialog, Ui_ImportDialog):

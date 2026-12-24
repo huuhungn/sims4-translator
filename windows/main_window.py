@@ -978,9 +978,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.load(self.__mod_scan_dialog.selected_paths, added=app_state.packages_storage.enabled, **options)
 
     def __fill_paired_translations(self, pairs: dict, cancelled: bool) -> None:
-        import_paired_translations(pairs, cancelled)
+        message = import_paired_translations(pairs, cancelled)
         self.update_workspace_summary()
         self.update_inspector_item(self.tableview.selected_item())
+        if message:
+            window_signals.message.emit(message)
 
     def import_translation(self):
         filename = open_supported()
