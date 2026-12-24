@@ -82,6 +82,10 @@ class TranslationChunkResult:
     error: str = ''
 
 
+# Seconds to wait before asking again when a service answers "too many requests" (HTTP 429).
+RATE_LIMIT_WAITS = (5, 15)
+
+
 def translate_chunk_task(
         token: CancellationToken,
         _reporter: TaskReporter,
@@ -104,14 +108,18 @@ def translate_chunk_task(
     else:
         combined_text = text_to_edit(request.items[0].source)
 
-    response = translator.translate(
-        request.engine,
-        combined_text,
-        context=request.context,
-        glossary_id=request.glossary_id,
-        preserve_newlines=request.fast,
-    )
-    token.raise_if_cancelled()
+    for wait in (*RATE_LIMIT_WAITS, None):
+        response = translator.translate(
+            request.engine,
+            combined_text,
+            context=request.context,
+            glossary_id=request.glossary_id,
+            preserve_newlines=request.fast,
+        )
+        token.raise_if_cancelled()
+        if response.status_code != 429 or wait is None:
+            break
+        token.wait(wait)
 
     if response.status_code != 200:
         return TranslationChunkResult(error=response.text)

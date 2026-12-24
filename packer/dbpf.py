@@ -9,6 +9,9 @@ from packer.resource import Resource, ResourceID
 from packer import Packer
 
 
+# Far above any real resource, low enough to keep a hostile package from filling the memory.
+MAX_RESOURCE_SIZE = 512 * 1024 * 1024
+
 _Header = namedtuple('_Header', 'file_version user_version ctime mtime index_count index_pos index_size')
 
 
@@ -89,6 +92,12 @@ class _DbpfReader:
                 entry_group = self.f.get_uint32()
             if flags & _CONST_INSTANCE_EX:
                 entry_inst_ex = self.f.get_uint32()
+
+            # A truncated or damaged package has no usable index.
+            fixed = _CONST_TYPE, _CONST_GROUP, _CONST_INSTANCE_EX
+            entry_min = 16 + 4 * sum(not flags & flag for flag in fixed)
+            if header.index_count * entry_min > self.f.raw_len - self.f.seek:
+                return
 
             for _ in range(header.index_count):
                 if not flags & _CONST_TYPE:
@@ -237,7 +246,11 @@ class DbpfPackage:
         elif resource.locator.compression[0] == 0xFFFF:
             return decode_ref_pack(ibuf)
         elif resource.locator.compression[0] == 0x5A42:
-            return zlib.decompress(ibuf, 15, resource.size)
+            decoder = zlib.decompressobj()
+            content = decoder.decompress(ibuf, MAX_RESOURCE_SIZE)
+            if not decoder.eof:
+                raise ValueError('Damaged resource: the compressed data is cut off or too large.')
+            return content
 
     def commit(self):
         if self.writable:
@@ -285,6 +298,10 @@ def decode_ref_pack(ibuf):
     for _ in range(4 if flags & 0x80 else 3):
         osize = (osize << 8) | ibuf[iptr]
         iptr += 1
+
+    # Four input bytes can stand for at most 1031 output bytes.
+    if osize > min(len(ibuf) * 258, MAX_RESOURCE_SIZE):
+        raise ValueError('Damaged resource: the declared size does not fit the compressed data.')
 
     obuf = bytearray(osize)
     while iptr < len(ibuf):

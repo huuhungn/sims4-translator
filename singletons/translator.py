@@ -400,7 +400,7 @@ class Translator:
                 'q': text
             }
 
-            url = 'http://translate.google.com/m?sl=auto'
+            url = 'https://translate.google.com/m'
             ua = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
                   'AppleWebKit/537.36 (KHTML, like Gecko) '
                   'Chrome/122.0.0.0 Safari/537.36')
@@ -410,7 +410,10 @@ class Translator:
                 if req.status_code == 200:
                     content = req.content.decode('utf-8')
                     expr = r'(?s)class="(?:t0|result-container)">(.*?)<'
-                    return Response(200, html.unescape(re.findall(expr, content)[0]))
+                    found = re.search(expr, content)
+                    if not found:
+                        return Response(502, interface.text('Errors', 'Translation failed with error code: {}').format(502))
+                    return Response(200, html.unescape(found.group(1)))
                 else:
                     return Response(req.status_code,
                                     interface.text('Errors', 'Translation failed with error code: {}').format(

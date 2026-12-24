@@ -40,12 +40,18 @@ class Stbl:
 
         get_uint32 = f.get_uint32
 
+        # Every entry takes at least 7 bytes: a larger count comes from a damaged file and could loop for hours.
+        if num_entries * 7 > f.raw_len - f.seek:
+            raise ValueError('Damaged string table: it lists more strings than the file can hold.')
+
         for i in range(num_entries):
             key = get_uint32()
             _flags = f.get_uint8()
             length = f.get_uint16()
-            val = f.get_raw_bytes(length).decode('utf-8')
-            _strings[key] = val
+            val = f.get_raw_bytes(length)
+            if len(val) != length:
+                raise ValueError('Damaged string table: the last string is cut off.')
+            _strings[key] = val.decode('utf-8')
 
         return _strings
 

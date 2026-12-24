@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A damaged or cut-off package no longer freezes the app or fills the memory: impossible string counts, index counts and resource sizes are refused at once.
+- Batch translation waits 5 and then 15 seconds and tries again when a service answers "too many requests", instead of stopping the batch. Cancel still works during the wait. Idea from natachabarbosa236-rgb/sims4-translator@a1667763.
+- The Google engine uses HTTPS and reports an error when Google returns a page without a translation.
+
 ## Version 2.3.9 - 2026-12-12
 
 ### Added
