@@ -7,6 +7,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 import unittest
 from unittest.mock import patch
 
@@ -82,9 +83,9 @@ class ModFolderTestCase(unittest.TestCase):
         write_package(path, tables, instance)
         return path
 
-    def scan(self, **kwargs):
+    def scan(self, destination='VI_VN'):
         rows = scan_mod_folder_task(
-            CancellationToken(), Reporter(), ModScanRequest(self.folder, 'ENG_US', 'VI_VN'), **kwargs)
+            CancellationToken(), Reporter(), ModScanRequest(self.folder, 'ENG_US', destination))
         return {row.name.replace(os.sep, '/'): row for row in rows}
 
     def assertRow(self, row, status, strings, translated):
@@ -216,6 +217,43 @@ class ModScanTaskTests(ModFolderTestCase):
 
         self.assertEqual(row.status, STATUS_UNREADABLE)
         self.assertIn('Damaged resource', row.error)
+
+    def test_unmarked_english_slot_vietnamese_counts_as_translated(self):
+        self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: unicodedata.normalize('NFD', 'Ngủ ngon')}})
+
+        self.assertRow(self.scan()['saved.package'], STATUS_COMPLETE, 2, 2)
+        self.assertRow(self.scan(destination='FRE_FR')['saved.package'], STATUS_UNTRANSLATED, 2, 0)
+
+    def test_untranslated_names_and_numbers_in_a_vietnamese_package(self):
+        self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Bella Goth', 3: 'Ngủ ngon', 4: '123'}})
+
+        self.assertRow(self.scan()['saved.package'], STATUS_PARTIAL, 4, 3)
+
+    def test_unmarked_english_slot_translation_is_paired_with_its_mod(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: '123'}})
+        self.write('mod viet hoa.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: '123'}})
+
+        rows = self.scan()
+
+        self.assertRow(rows['mod.package'], STATUS_COMPLETE, 3, 3)
+        self.assertEqual(rows['mod.package'].translations, ('mod viet hoa.package',))
+        self.assertTrue(rows['mod viet hoa.package'].translation_file)
+
+    def test_one_vietnamese_name_does_not_make_an_english_mod_a_translation(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'Đặng Thị Hương'}})
+        self.write('copy.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'Đặng Thị Hương'}})
+
+        rows = self.scan()
+
+        for name in ('mod.package', 'copy.package'):
+            self.assertFalse(rows[name].translation_file)
+            self.assertRow(rows[name], STATUS_PARTIAL, 3, 1)
+
+    def test_accented_letters_of_other_languages_are_not_vietnamese(self):
+        self.write('mod.package', {'ENG_US': {
+            1: 'Déjà vu à côté', 2: 'Für Öl', 3: 'Żółć i gęś', 4: 'São João', 5: 'Řeč čápů', 6: 'Être ou ne pas être'}})
+
+        self.assertRow(self.scan()['mod.package'], STATUS_UNTRANSLATED, 6, 0)
 
     def test_tables_that_cannot_be_decoded_are_unreadable(self):
         path = self.write('compression.package', {'ENG_US': ENGLISH})
@@ -617,6 +655,17 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertEqual(self.rows()['Hello there'], ('Hello there', FLAG_UNVALIDATED))
         self.assertEqual(self.rows()['See you'], ('See you', FLAG_UNVALIDATED))
         self.assertFalse(undo.available)
+
+    def test_opening_a_mod_fills_it_from_an_unmarked_english_slot_translation(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'}})
+        self.write('mod viet hoa.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: 'See you later'}})
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Hello there': 'Xin chào bạn', 'Good night': 'Ngủ ngon', 'See you': 'See you'})
+        self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
 
     def test_paired_translations_never_replace_an_existing_translation(self):
         mod = self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'},

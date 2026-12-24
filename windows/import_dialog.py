@@ -16,7 +16,7 @@ from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
 from storages.container import Container
-from storages.mod_scan import is_marked
+from storages.mod_scan import source_slot_translations
 from utils.functions import compare, text_to_stbl
 from utils.constants import *
 
@@ -116,9 +116,9 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> None:
             if not os.path.isfile(path):
                 raise OSError(os.strerror(errno.ENOENT))
             strings = storage.read_package(path, by_instance=True)
-            if not strings and is_marked(path, destination):
-                # "Save as package writes to the English slot": no destination table, see the scan.
-                strings = storage.read_package(path, source, by_instance=True)
+            if not strings:  # "Save as package writes to the English slot", see the scan
+                strings = source_slot_translations(
+                    path, storage.read_package(path, source, by_instance=True), destination)
         except Exception as e:  # damaged packages raise more than ValueError; the mods stay open
             failed.append(f'{os.path.basename(path)}: {e}')
             continue

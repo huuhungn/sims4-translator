@@ -8,6 +8,7 @@ utils/mod_scan.py in Rahl81/lingo (MIT).
 
 import os
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Tuple
 
@@ -131,17 +132,47 @@ def is_marked(path: str, destination: str) -> bool:
     return '_' + destination.lower() in os.path.basename(path).lower()
 
 
+# Letters that, among the game's languages, only Vietnamese writes: a-breve, d-bar, o-horn, u-horn and U+1EA0-U+1EF9.
+# shortcut: Vietnamese only, and a string without any of them ("Con ma", "Bàn") counts as English; add a word
+# list if that undercounts real translations.
+_VIETNAMESE = re.compile('[\u0102\u0103\u0110\u0111\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]')
+
+
+def has_vietnamese(text: str) -> bool:
+    return bool(_VIETNAMESE.search(unicodedata.normalize('NFC', text)))
+
+
+def _is_vietnamese_file(strings: dict) -> bool:
+    """Most of the text is Vietnamese. A few Vietnamese names do not make an English mod a translation."""
+    texts = [text for text in strings.values() if has_letters(text)]
+    return sum(map(has_vietnamese, texts)) * 2 > len(texts)
+
+
+def source_slot_translations(name: str, strings: dict, destination: str) -> dict:
+    """The strings of a translation package's source slot that are translations into the destination language."""
+    if is_marked(name, destination):
+        return strings
+    if destination != 'VI_VN':
+        return {}
+    return {key: text for key, text in strings.items() if has_vietnamese(text) or not has_letters(text)}
+
+
 def _is_translated(original: str, translation: str) -> bool:
     return translation != original or not has_letters(original)
 
 
 def _build_rows(packages: list, destination: str) -> tuple:
-    # "Save as package writes to the English slot" leaves the translation in the source slot;
-    # the language in the file name is then the only way to tell it from an original.
+    # "Save as package writes to the English slot" leaves the translation in the source slot; only the
+    # language in the file name or, for Vietnamese, the text itself tells it from an original.
+    vietnamese = destination == 'VI_VN'
+    translated_names = {
+        name for _path, name, source, _fallback, _translations, _error in packages
+        if is_marked(name, destination) or (vietnamese and _is_vietnamese_file(source))
+    }
     plain_keys = set()
     source_keys = set()  # keys that exist in the source language itself
     for _path, name, source, fallback, _translations, _error in packages:
-        if not is_marked(name, destination):
+        if name not in translated_names:
             source_keys.update(source)
             plain_keys.update(source or fallback)
 
@@ -149,24 +180,30 @@ def _build_rows(packages: list, destination: str) -> tuple:
     for path, name, source, fallback, translations, error in packages:
         originals = source or fallback
         other_language = False  # a translation pack for a language we are not scanning for
-        if is_marked(name, destination) and not translations and not plain_keys.isdisjoint(originals):
-            originals, translations = {}, originals
+        # Source-slot strings that are Vietnamese count as translated, one by one.
+        counted = set()
+        if vietnamese:
+            whole_file = name in translated_names  # its names and numbers need no translating
+            counted = {key for key, text in source.items()
+                       if has_vietnamese(text) or (whole_file and not has_letters(text))}
+        if name in translated_names and not translations and not plain_keys.isdisjoint(originals):
+            originals, translations = {}, source_slot_translations(name, originals, destination)
         elif not source and not source_keys.isdisjoint(fallback):
             originals, other_language = {}, True
-        merged.append((path, name, originals, translations, other_language, error))
+        merged.append((path, name, originals, translations, other_language, counted, error))
     packages = merged
 
     # shortcut: pairs by table instance and string id, so the experimental save that renames
     # instances is not recognised. Match on string id alone if users need that.
     index = {}
     all_originals = set()
-    for _path, name, originals, translations, _other_language, _error in packages:
+    for _path, name, originals, translations, _other_language, _counted, _error in packages:
         all_originals.update(originals)
         for key, text in translations.items():
             index.setdefault(key, []).append((text, name))
 
     rows = []
-    for path, name, originals, translations, other_language, error in packages:
+    for path, name, originals, translations, other_language, counted, error in packages:
         if error:
             rows.append(ModScanRow(path, name, STATUS_UNREADABLE, error=error))
         elif originals:
@@ -181,6 +218,8 @@ def _build_rows(packages: list, destination: str) -> tuple:
                         translated += 1
                         used.add(other)
                         break
+                else:
+                    translated += key in counted
             if translated == len(originals):
                 status = STATUS_COMPLETE
             else:
