@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>символи</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>Запис</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -590,6 +594,78 @@
     <string>
       <source>Scan mod folder...</source>
       <translation>Сканувати теку модів...</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Усі</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Не перекладено</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Чернетка</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Затверджено</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>На перевірку</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>Лише змінені</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>Згорнути перегляд</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>Розгорнути перегляд</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>пакет</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>пакети</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>Ручна перевірка</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>Зберегти як package</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>Пошук точного ID рядка. Підтримуються шістнадцяткові значення, наприклад 0x0000002A.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>Пошук оригіналу та перекладу, що починаються із запиту.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>Пошук оригіналу та перекладу, що містять запит.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>Пошук оригіналу та перекладу, що закінчуються запитом.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>Пошук оригіналу та перекладу, що точно збігаються із запитом.</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>Пошук в оригіналі, перекладі та ID за регулярним виразом.</translation>
     </string>
   </context>
   <context name="Messages">
@@ -1267,6 +1343,46 @@ Errors:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Термінологічна база для {locale}: ефективних термінів {effective:,}, вбудованих {bundled:,}, замін користувача {user:,}. Файл користувача: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID глосарія (необов'язково)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Ключ API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Модель Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Ключ API, сумісний з OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>Базовий URL, сумісний з OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Модель, сумісна з OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Базовий URL Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Модель Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>Наборів: {} · готово: {} · знайдено: {} · немає: {}</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>Наборів: {} · готово: {} · знайдено: {} · немає: {}</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1443,6 +1559,10 @@ Errors:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Готово до імпорту відповідних рядків.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Імпорт перекладів</translation>
@@ -1711,6 +1831,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>active background job(s)</source>
       <translation>активні фонові завдання</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>Завершено</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1876,94 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Token Assistant</source>
       <translation>Токен-помічник</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>Імена та займенники</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>Числа та гроші</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>Форматування</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>Ім'я сіма</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>Прізвище сіма</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>Повне ім'я сіма</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>Займенник-підмет</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>Займенник-додаток</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>Присвійний займенник</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>Число</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>Гроші</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>Валюта</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>Десяткове число</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>Розрив рядка</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>Подвійний розрив рядка</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>Пара тегів жирного шрифту</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>Пара тегів курсиву</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>Він/Вона</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>Його/Її</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>Його/Її (присв.)</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>Вставити один екранований розрив рядка</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>Вставити два екрановані розриви рядка</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2157,38 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>Markdown summary (*.md)</source>
       <translation>Підсумок Markdown (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>Критичні</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>Попередження</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>Інформація</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>Записи</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>Пакети</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>Ресурси STBL</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>Цільова мова</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>Профіль</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2223,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>Token safety</source>
       <translation>Безпека жетонів</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>Узгодженість</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2250,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Warning</source>
       <translation>Попередження</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Усі</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2384,62 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>Показано {} з {} пакетів</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>Гібридний</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>Містить</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>Точно</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>Починається з</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>Закінчується на</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID дорівнює</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>Не перекладено</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>На перевірку</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Затверджено</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Чернетка</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>Змінено</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>Невідомо</translation>
     </string>
   </context>
 </ts>

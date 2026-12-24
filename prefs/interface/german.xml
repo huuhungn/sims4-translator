@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>Zeichen</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>Datensatz</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -171,7 +175,7 @@
     </string>
     <string>
       <source>ID</source>
-      <translation>Ausweis</translation>
+      <translation>ID</translation>
     </string>
     <string>
       <source>Status</source>
@@ -445,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Offen</translation>
+      <translation>Öffnen</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -457,7 +461,7 @@
     </string>
     <string>
       <source>Release QA</source>
-      <translation>Geben Sie die Qualitätssicherung frei</translation>
+      <translation>Release-Prüfung</translation>
     </string>
     <string>
       <source>Reset</source>
@@ -590,6 +594,78 @@
     <string>
       <source>Scan mod folder...</source>
       <translation>Mod-Ordner durchsuchen...</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Alle</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Nicht übersetzt</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Entwurf</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Genehmigt</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Zu prüfen</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>Nur geänderte</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>Vorschau einklappen</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>Vorschau ausklappen</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>Package</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>Packages</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>Manuelle Prüfung</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>Als Package speichern</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>Sucht die exakte String-ID. Hex-Werte wie 0x0000002A werden unterstützt.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>Sucht Original- und Übersetzungstext, der mit der Suchanfrage beginnt.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>Sucht Original- und Übersetzungstext, der die Suchanfrage enthält.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>Sucht Original- und Übersetzungstext, der mit der Suchanfrage endet.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>Sucht Original- und Übersetzungstext, der genau der Suchanfrage entspricht.</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>Durchsucht Original, Übersetzung und ID mit einem regulären Ausdruck.</translation>
     </string>
   </context>
   <context name="Messages">
@@ -1267,6 +1343,46 @@ Fehler:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Termbase für {locale}: {effective:,} effektive Begriff(e), {bundled:,} mitgelieferte, {user:,} Benutzerüberschreibung(en). Benutzerdatei: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>Glossar-ID (optional)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Gemini-API-Schlüssel</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Gemini-Modell</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>OpenAI-kompatibler API-Schlüssel</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>OpenAI-kompatible Basis-URL</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>OpenAI-kompatibles Modell</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Ollama-Basis-URL</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Ollama-Modell</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} Pack gelistet · {} bereit · {} gefunden · {} fehlen</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} Packs gelistet · {} bereit · {} gefunden · {} fehlen</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1443,6 +1559,10 @@ Fehler:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Bereit, passende Zeichenfolgen zu importieren.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Übersetzung importieren</translation>
@@ -1653,7 +1773,7 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Klar</translation>
+      <translation>Leeren</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1711,6 +1831,10 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
       <source>active background job(s)</source>
       <translation>aktive(r) Hintergrundjob(s)</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>Fertig</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1876,94 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     <string>
       <source>Token Assistant</source>
       <translation>Token-Assistent</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>Namen und Pronomen</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>Zahlen und Geld</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>Formatierung</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>Vorname des Sims</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>Nachname des Sims</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>Vollständiger Name des Sims</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>Subjektpronomen</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>Objektpronomen</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>Possessivpronomen</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>Zahl</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>Geld</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>Währung</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>Dezimalzahl</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>Zeilenumbruch</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>Doppelter Zeilenumbruch</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>Fett-Tag-Paar</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>Kursiv-Tag-Paar</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>Er/Sie</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>Ihn/Sie</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>Sein/Ihr</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>Einen maskierten Zeilenumbruch einfügen</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>Zwei maskierte Zeilenumbrüche einfügen</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2157,38 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
       <source>Markdown summary (*.md)</source>
       <translation>Markdown-Zusammenfassung (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>Kritisch</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>Warnung</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>Infos</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>Datensätze</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>Packages</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>STBL-Ressourcen</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>Zielsprache</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>Voreinstellung</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2223,10 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
       <source>Token safety</source>
       <translation>Token-Sicherheit</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>Konsistenz</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2250,10 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     <string>
       <source>Warning</source>
       <translation>Warnung</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Alle</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2384,62 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>{} von {} Paketen angezeigt</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>Hybrid</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>Enthält</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>Exakt</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>Beginnt mit</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>Endet mit</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID ist gleich</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>Nicht übersetzt</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Zu prüfen</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Genehmigt</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Entwurf</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>Bearbeitet</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>Unbekannt</translation>
     </string>
   </context>
 </ts>

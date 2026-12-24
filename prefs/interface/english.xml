@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation />
     </string>
+    <string>
+      <source>Record</source>
+      <translation />
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -589,6 +593,78 @@
     </string>
     <string>
       <source>Scan mod folder...</source>
+      <translation />
+    </string>
+    <string>
+      <source>All</source>
+      <translation />
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation />
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation />
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation />
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation />
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation />
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation />
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation />
+    </string>
+    <string>
+      <source>package</source>
+      <translation />
+    </string>
+    <string>
+      <source>packages</source>
+      <translation />
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation />
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation />
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation />
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation />
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation />
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation />
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation />
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
       <translation />
     </string>
   </context>
@@ -1264,6 +1340,46 @@ Errors:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation />
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation />
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation />
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation />
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation />
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation />
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation />
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation />
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation />
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation />
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation />
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1440,6 +1556,10 @@ Errors:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation />
+    </string>
     <string>
       <source>Import translate</source>
       <translation />
@@ -1707,6 +1827,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>active background job(s)</source>
       <translation />
     </string>
+    <string>
+      <source>Finished</source>
+      <translation />
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1747,6 +1871,94 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Token Assistant</source>
+      <translation />
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation />
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation />
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation />
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation />
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation />
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation />
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation />
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation />
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation />
+    </string>
+    <string>
+      <source>Number</source>
+      <translation />
+    </string>
+    <string>
+      <source>Money</source>
+      <translation />
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation />
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation />
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation />
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation />
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation />
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation />
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation />
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation />
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation />
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation />
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
       <translation />
     </string>
   </context>
@@ -1941,6 +2153,38 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>Markdown summary (*.md)</source>
       <translation />
     </string>
+    <string>
+      <source>Critical</source>
+      <translation />
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation />
+    </string>
+    <string>
+      <source>Info</source>
+      <translation />
+    </string>
+    <string>
+      <source>Records</source>
+      <translation />
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation />
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation />
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation />
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation />
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1975,6 +2219,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>Token safety</source>
       <translation />
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation />
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -1997,6 +2245,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Warning</source>
+      <translation />
+    </string>
+    <string>
+      <source>All</source>
       <translation />
     </string>
   </context>
@@ -2127,6 +2379,62 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Showing {} of {} packages</source>
+      <translation />
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation />
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation />
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation />
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation />
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation />
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation />
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation />
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation />
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation />
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation />
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation />
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation />
+    </string>
+    <string>
+      <source>Unknown</source>
       <translation />
     </string>
   </context>

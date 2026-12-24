@@ -19,6 +19,12 @@
 - Building the dictionaries no longer waits forever when one game file is damaged.
 - Batch translation waits 5 and then 15 seconds and tries again when a service answers "too many requests", instead of stopping the batch. Cancel still works during the wait. Idea from natachabarbosa236-rgb/sims4-translator@a1667763.
 - The Google engine uses HTTPS and reports an error when Google returns a page without a translation or with an empty one.
+- The status filters, status badges, search modes, job log, token assistant, release validation labels, provider placeholders, pack summary and other labels that stayed English are translated in every interface language.
+- Rows in the recent jobs drawer are no longer squashed into each other when the window is short, and the drawer and the provider list no longer paint a white or grey strip behind their content.
+- Pill-shaped buttons and badges are rounded again instead of square, keyboard focus is visible on filter chips, tool buttons, check boxes, radio buttons and tabs, and the compiled stylesheet matches resources/theme.qss again.
+- The sort arrow above the column header is no longer a clipped mark, the filter chips share one width, the pack summary in Options is no longer cut off, the translate dialog options no longer overlap, and disabled text is no longer drawn twice.
+- In a window lower than 720 pixels, the text preview and the open jobs drawer no longer cover each other: opening one closes the other, and the drawer returns when there is room.
+- Changing the interface language also updates the list of search modes, and a column header keeps its last word at 125% scale.
 
 ## Version 2.3.9 - 2026-12-12
 

@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>字元</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>記錄</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -590,6 +594,78 @@
     <string>
       <source>Scan mod folder...</source>
       <translation>扫描模组文件夹...</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>全部</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>未翻譯</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>草稿</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>已核准</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>待審查</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>僅已變更</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>收合預覽</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>展開預覽</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>個套件</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>個套件</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>手動驗證</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>另存為 package</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>搜尋完全相符的字串 ID。支援 0x0000002A 這類十六進位值。</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>搜尋以查詢內容開頭的原文和譯文。</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>搜尋包含查詢內容的原文和譯文。</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>搜尋以查詢內容結尾的原文和譯文。</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>搜尋與查詢內容完全相符的原文和譯文。</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>使用正規表示式搜尋原文、譯文和 ID。</translation>
     </string>
   </context>
   <context name="Messages">
@@ -1267,6 +1343,46 @@ Errors:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>{locale} 的術語庫：{effective:,} 個有效術語、{bundled:,} 個內建術語、{user:,} 個使用者覆寫。使用者檔案：{path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>詞彙表 ID（選填）</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Gemini API 金鑰</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Gemini 模型</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>OpenAI 相容 API 金鑰</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>OpenAI 相容基礎 URL</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>OpenAI 相容模型</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Ollama 基礎 URL</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Ollama 模型</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>列出 {} 個資料片 · 就緒 {} · 找到 {} · 缺少 {}</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>列出 {} 個資料片 · 就緒 {} · 找到 {} · 缺少 {}</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1443,6 +1559,10 @@ Errors:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>已準備好匯入相符的字串。</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>导入译本</translation>
@@ -1711,6 +1831,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>active background job(s)</source>
       <translation>活躍的後台作業</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>已完成</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1876,94 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Token Assistant</source>
       <translation>代幣助手</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>名稱與代名詞</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>數字與金額</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>格式</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>模擬市民的名字</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>模擬市民的姓氏</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>模擬市民的全名</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>主格代名詞</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>受格代名詞</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>所有格代名詞</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>數字</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>金額</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>貨幣</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>小數</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>換行</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>雙換行</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>粗體標籤組</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>斜體標籤組</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>他/她</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>他/她（受格）</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>他的/她的</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>插入一個跳脫換行符號</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>插入兩個跳脫換行符號</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2157,38 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>Markdown summary (*.md)</source>
       <translation>Markdown 摘要 (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>嚴重</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>警告</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>資訊</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>記錄</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>套件</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>STBL 資源</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>目標語言</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>預設集</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2223,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
       <source>Token safety</source>
       <translation>代幣安全</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>一致性</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2250,10 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Warning</source>
       <translation>警告</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>全部</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2384,62 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>显示 {} 个，共 {} 个包</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>混合</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>包含</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>完全相符</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>開頭為</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>結尾為</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>正規表示式</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID 等於</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>未翻譯</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>待審查</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>已核准</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>草稿</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>已編輯</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>未知</translation>
     </string>
   </context>
 </ts>

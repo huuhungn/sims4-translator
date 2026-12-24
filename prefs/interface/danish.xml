@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>tegn</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>Post</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -590,6 +594,78 @@
     <string>
       <source>Scan mod folder...</source>
       <translation>Scan mod-mappe...</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Alle</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Ikke oversat</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Udkast</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Godkendt</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Skal tjekkes</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>Kun ændrede</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>Skjul eksempel</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>Vis eksempel</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>pakke</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>pakker</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>Manuel validering</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>Gem som package</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>Søg efter præcist streng-ID. Hex-værdier som 0x0000002A understøttes.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>Søg efter originaltekst og oversættelse, der begynder med søgningen.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>Søg efter originaltekst og oversættelse, der indeholder søgningen.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>Søg efter originaltekst og oversættelse, der slutter med søgningen.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>Søg efter originaltekst og oversættelse, der svarer præcist til søgningen.</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>Søg i original, oversættelse og ID med et regulært udtryk.</translation>
     </string>
   </context>
   <context name="Messages">
@@ -1267,6 +1343,46 @@ Fejl:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Termbase for {locale}: {effective:,} effektive term(er), {bundled:,} indbyggede, {user:,} brugeroverskrivning(er). Brugerfil: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>Ordliste-id (valgfrit)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Gemini API-nøgle</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Gemini-model</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>OpenAI-kompatibel API-nøgle</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>OpenAI-kompatibel basis-URL</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>OpenAI-kompatibel model</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Ollama basis-URL</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Ollama-model</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} pakke vist · {} klar · {} fundet · {} mangler</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} pakker vist · {} klar · {} fundet · {} mangler</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1443,6 +1559,10 @@ Fejl:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Klar til at importere matchende strenge.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Importer oversættelse</translation>
@@ -1711,6 +1831,10 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
       <source>active background job(s)</source>
       <translation>aktive baggrundsjob</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>Færdig</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1876,94 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
     <string>
       <source>Token Assistant</source>
       <translation>Token-assistent</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>Navne og pronominer</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>Tal og penge</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>Formatering</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>Simmens fornavn</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>Simmens efternavn</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>Simmens fulde navn</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>Grundleddets pronomen</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>Genstandsledets pronomen</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>Ejestedord</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>Tal</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>Penge</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>Valuta</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>Decimaltal</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>Linjeskift</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>Dobbelt linjeskift</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>Fed-tagpar</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>Kursiv-tagpar</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>Han/Hun</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>Ham/Hende</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>Hans/Hendes</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>Indsæt ét escapet linjeskift</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>Indsæt to escapede linjeskift</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2157,38 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
       <source>Markdown summary (*.md)</source>
       <translation>Markdown-oversigt (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>Kritisk</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>Advarsel</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>Info</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>Poster</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>Pakker</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>STBL-ressourcer</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>Destination</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>Forudindstilling</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2223,10 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
       <source>Token safety</source>
       <translation>Token sikkerhed</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>Konsistens</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2250,10 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
     <string>
       <source>Warning</source>
       <translation>Advarsel</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Alle</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2384,62 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>Viser {} af {} pakker</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>Hybrid</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>Indeholder</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>Præcis</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>Begynder med</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>Slutter med</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID er lig med</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>Ikke oversat</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Skal tjekkes</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Godkendt</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Udkast</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>Redigeret</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>Ukendt</translation>
     </string>
   </context>
 </ts>

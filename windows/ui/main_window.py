@@ -632,10 +632,12 @@ class Ui_MainWindow(object):
         self.filter_layout.addWidget(self.filter_advanced_toggle, 0, 5)
         self.filter_layout.addWidget(self.advanced_search_panel, 0, 6, 1, 2)
         self.filter_layout.addWidget(self.filter_status_label, 1, 0)
-        self.filter_layout.addWidget(self.filter_all, 1, 1)
-        self.filter_layout.addWidget(self.filter_original, 1, 2, 1, 2)
-        self.filter_layout.addWidget(self.filter_validated, 1, 4, 1, 2)
-        self.filter_layout.addWidget(self.filter_progress, 1, 6, 1, 2)
+        # Their own row, so the chips share the width equally instead of following the search row's columns.
+        chips = QHBoxLayout()
+        chips.setSpacing(8)
+        for chip in (self.filter_all, self.filter_original, self.filter_validated, self.filter_progress):
+            chips.addWidget(chip, 1)
+        self.filter_layout.addLayout(chips, 1, 1, 1, 7)
 
         return board
 

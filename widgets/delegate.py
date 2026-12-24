@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 import themes.balanced as theme
 
 from singletons.config import config
+from singletons.interface import interface
 from singletons.state import app_state
 from utils.constants import *
 from widgets.token_highlight import (
@@ -181,7 +182,7 @@ class MainDelegatePaint(QStyledItemDelegate):
         painter.drawRoundedRect(pill_rect, pill_rect.height() / 2, pill_rect.height() / 2)
 
         painter.setPen(border)
-        painter.drawText(pill_rect, Qt.AlignmentFlag.AlignCenter, label)
+        painter.drawText(pill_rect, Qt.AlignmentFlag.AlignCenter, interface.text('Status', label))
 
     def __paint_rich_text(self, painter, option, index, selected: bool) -> None:
         text = index.data(Qt.ItemDataRole.DisplayRole) or ''
@@ -316,24 +317,21 @@ class HeaderProxy(QProxyStyle):
             sort_option = option.sortIndicator
             rect = option.rect
 
-            text_width = option.fontMetrics.horizontalAdvance(option.text)
-            text_height = option.fontMetrics.height()
-            text_rect = QRect(rect.left() + (rect.width() - text_width) / 2,
-                              rect.top() + 1 + (rect.height() - text_height) / 2,
-                              text_width, text_height)
             painter.setPen(self.text_color)
-            painter.drawText(text_rect, option.text)
+            # Not a box of the measured width: at 125% scale it can be a pixel short and drop the last word.
+            painter.drawText(rect.translated(0, 1),
+                             Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextSingleLine, option.text)
 
             sort_icon = None
             if sort_option == QStyleOptionHeader.SortIndicator.SortDown:
-                sort_icon = QIcon(':/images/life/arrow_down.png').pixmap(10, 6)
+                sort_icon = ':/images/life/arrow_down.png'
             elif sort_option == QStyleOptionHeader.SortIndicator.SortUp:
-                sort_icon = QIcon(':/images/life/arrow_up.png').pixmap(10, 6)
+                sort_icon = ':/images/life/arrow_up.png'
 
             if sort_icon:
-                sort_rect = QRect(rect.left() + (rect.width() - sort_icon.width()) / 2,
-                                  rect.top(), sort_icon.width(), sort_icon.height())
-                painter.drawPixmap(sort_rect, sort_icon)
+                # The glyph fills only the middle half of the image, so a smaller box leaves a speck.
+                sort_rect = QRect(rect.left() + (rect.width() - 12) // 2, rect.top(), 12, 12)
+                painter.drawPixmap(sort_rect, QIcon(sort_icon).pixmap(12, 12))
 
         else:
             super().drawControl(element, option, painter, widget)

@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>karakter</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>Entri</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -590,6 +594,78 @@
     <string>
       <source>Scan mod folder...</source>
       <translation>Pindai folder mod...</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Semua</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Draf</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Disetujui</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Perlu ditinjau</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>Hanya diubah</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>Ciutkan pratinjau</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>Luaskan pratinjau</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>paket</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>paket</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>Validasi manual</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>Simpan sebagai package</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>Cari ID string yang persis. Nilai heksadesimal seperti 0x0000002A didukung.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>Cari teks asli dan terjemahan yang diawali dengan kueri.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>Cari teks asli dan terjemahan yang mengandung kueri.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>Cari teks asli dan terjemahan yang diakhiri dengan kueri.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>Cari teks asli dan terjemahan yang sama persis dengan kueri.</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>Cari teks asli, terjemahan, dan ID dengan ekspresi reguler.</translation>
     </string>
   </context>
   <context name="Messages">
@@ -1267,6 +1343,46 @@ Kesalahan:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Basis istilah untuk {locale}: {effective:,} istilah efektif, {bundled:,} bawaan, {user:,} override pengguna. File pengguna: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID glosarium (opsional)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Kunci API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Model Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Kunci API kompatibel OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>URL dasar kompatibel OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Model kompatibel OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>URL dasar Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Model Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} paket ditampilkan · {} siap · {} ditemukan · {} hilang</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} paket ditampilkan · {} siap · {} ditemukan · {} hilang</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1443,6 +1559,10 @@ Kesalahan:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Siap mengimpor string yang cocok.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Impor terjemahan</translation>
@@ -1711,6 +1831,10 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
       <source>active background job(s)</source>
       <translation>pekerjaan latar belakang aktif</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>Selesai</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1876,94 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     <string>
       <source>Token Assistant</source>
       <translation>Asisten Token</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>Nama dan kata ganti</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>Angka dan uang</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>Pemformatan</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>Nama depan Sim</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>Nama belakang Sim</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>Nama lengkap Sim</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>Kata ganti subjek</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>Kata ganti objek</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>Kata ganti kepemilikan</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>Angka</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>Uang</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>Mata uang</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>Desimal</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>Ganti baris</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>Ganti baris ganda</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>Pasangan tag tebal</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>Pasangan tag miring</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>Dia (subjek)</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>Dia (objek)</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>Miliknya</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>Sisipkan satu ganti baris ter-escape</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>Sisipkan dua ganti baris ter-escape</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2157,38 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
       <source>Markdown summary (*.md)</source>
       <translation>Ringkasan Markdown (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>Kritis</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>Peringatan</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>Informasi</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>Entri</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>Paket</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>Sumber daya STBL</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>Tujuan</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>Prasetel</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2223,10 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
       <source>Token safety</source>
       <translation>Keamanan tanda</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>Konsistensi</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2250,10 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     <string>
       <source>Warning</source>
       <translation>Peringatan</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Semua</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2384,62 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>Menampilkan {} dari {} package</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>Hibrida</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>Mengandung</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>Persis</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>Diawali</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>Diakhiri</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID sama dengan</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>Belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Perlu ditinjau</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Disetujui</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Draf</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>Diedit</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>Tidak diketahui</translation>
     </string>
   </context>
 </ts>

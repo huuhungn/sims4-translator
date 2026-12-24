@@ -97,6 +97,10 @@
       <source>chars</source>
       <translation>ký tự</translation>
     </string>
+    <string>
+      <source>Record</source>
+      <translation>Bản ghi</translation>
+    </string>
   </context>
   <context name="ExportDialog">
     <string>
@@ -591,6 +595,78 @@
       <source>Scan mod folder...</source>
       <translation>Quét thư mục mod...</translation>
     </string>
+    <string>
+      <source>All</source>
+      <translation>Tất cả</translation>
+    </string>
+    <string>
+      <source>Untranslated</source>
+      <translation>Chưa dịch</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Nháp</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Đã duyệt</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Cần xem lại</translation>
+    </string>
+    <string>
+      <source>Modified only</source>
+      <translation>Chỉ đã đổi</translation>
+    </string>
+    <string>
+      <source>Collapse preview</source>
+      <translation>Thu gọn xem trước</translation>
+    </string>
+    <string>
+      <source>Expand preview</source>
+      <translation>Mở rộng xem trước</translation>
+    </string>
+    <string>
+      <source>package</source>
+      <translation>package</translation>
+    </string>
+    <string>
+      <source>packages</source>
+      <translation>package</translation>
+    </string>
+    <string>
+      <source>Manual validation</source>
+      <translation>Kiểm tra thủ công</translation>
+    </string>
+    <string>
+      <source>Save as package</source>
+      <translation>Lưu thành package</translation>
+    </string>
+    <string>
+      <source>Search exact string ID. Hex values like 0x0000002A are supported.</source>
+      <translation>Tìm đúng ID của string. Hỗ trợ giá trị hex như 0x0000002A.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that begins with the query.</source>
+      <translation>Tìm văn bản gốc và bản dịch bắt đầu bằng từ khóa.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that contains the query.</source>
+      <translation>Tìm văn bản gốc và bản dịch có chứa từ khóa.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that ends with the query.</source>
+      <translation>Tìm văn bản gốc và bản dịch kết thúc bằng từ khóa.</translation>
+    </string>
+    <string>
+      <source>Search original and translation text that exactly matches the query.</source>
+      <translation>Tìm văn bản gốc và bản dịch khớp chính xác với từ khóa.</translation>
+    </string>
+    <string>
+      <source>Search original, translation, and ID with a regular expression.</source>
+      <translation>Tìm trong bản gốc, bản dịch và ID bằng biểu thức chính quy.</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -1053,7 +1129,7 @@ Lỗi:
     </string>
     <string>
       <source>Select the folder that contains Data, EP, GP, SP, and FP folders from your The Sims 4 installation.</source>
-      <translation>Chọn thư mục chứa các thư mục Dữ liệu, EP, GP, SP và FP từ bản cài đặt The Sims 4 của bạn.</translation>
+      <translation>Chọn thư mục chứa các thư mục Data, EP, GP, SP và FP từ bản cài đặt The Sims 4 của bạn.</translation>
     </string>
     <string>
       <source>These choices are saved automatically. For Vietnamese release work, keep backups on, leave conflict-free mode off unless testing a copy, and review context-sensitive dictionary matches.</source>
@@ -1267,6 +1343,46 @@ Lỗi:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Termbase cho {locale}: {effective:,} thuật ngữ hiệu lực, {bundled:,} đi kèm, {user:,} ghi đè người dùng. File người dùng: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID glossary (không bắt buộc)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Khóa API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Model Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Khóa API tương thích OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>Base URL tương thích OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Model tương thích OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Base URL Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Model Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} pack trong danh sách · {} sẵn sàng · {} tìm thấy · {} còn thiếu</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} pack trong danh sách · {} sẵn sàng · {} tìm thấy · {} còn thiếu</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1443,6 +1559,10 @@ Lỗi:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Sẵn sàng nhập các string khớp.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Nhập bản dịch</translation>
@@ -1711,6 +1831,10 @@ Sau batch này: khoảng {after:,} ký tự ({percent:.1f}%).</translation>
       <source>active background job(s)</source>
       <translation>tác vụ nền đang chạy</translation>
     </string>
+    <string>
+      <source>Finished</source>
+      <translation>Hoàn tất</translation>
+    </string>
   </context>
   <context name="TokenAssistant">
     <string>
@@ -1752,6 +1876,94 @@ Sau batch này: khoảng {after:,} ký tự ({percent:.1f}%).</translation>
     <string>
       <source>Token Assistant</source>
       <translation>Trợ lý token</translation>
+    </string>
+    <string>
+      <source>Names &amp; Pronouns</source>
+      <translation>Tên và đại từ</translation>
+    </string>
+    <string>
+      <source>Numbers &amp; Money</source>
+      <translation>Số và tiền</translation>
+    </string>
+    <string>
+      <source>Formatting</source>
+      <translation>Định dạng</translation>
+    </string>
+    <string>
+      <source>Sim first name</source>
+      <translation>Tên của Sim</translation>
+    </string>
+    <string>
+      <source>Sim last name</source>
+      <translation>Họ của Sim</translation>
+    </string>
+    <string>
+      <source>Sim full name</source>
+      <translation>Họ tên đầy đủ của Sim</translation>
+    </string>
+    <string>
+      <source>Subject pronoun</source>
+      <translation>Đại từ chủ ngữ</translation>
+    </string>
+    <string>
+      <source>Object pronoun</source>
+      <translation>Đại từ tân ngữ</translation>
+    </string>
+    <string>
+      <source>Possessive pronoun</source>
+      <translation>Đại từ sở hữu</translation>
+    </string>
+    <string>
+      <source>Number</source>
+      <translation>Số</translation>
+    </string>
+    <string>
+      <source>Money</source>
+      <translation>Tiền</translation>
+    </string>
+    <string>
+      <source>Currency</source>
+      <translation>Tiền tệ</translation>
+    </string>
+    <string>
+      <source>Decimal</source>
+      <translation>Số thập phân</translation>
+    </string>
+    <string>
+      <source>Line break</source>
+      <translation>Ngắt dòng</translation>
+    </string>
+    <string>
+      <source>Double line break</source>
+      <translation>Ngắt dòng kép</translation>
+    </string>
+    <string>
+      <source>Bold tag pair</source>
+      <translation>Cặp thẻ in đậm</translation>
+    </string>
+    <string>
+      <source>Italic tag pair</source>
+      <translation>Cặp thẻ in nghiêng</translation>
+    </string>
+    <string>
+      <source>He/She</source>
+      <translation>Anh ấy/Cô ấy</translation>
+    </string>
+    <string>
+      <source>Him/Her</source>
+      <translation>Anh ấy/Cô ấy (tân ngữ)</translation>
+    </string>
+    <string>
+      <source>His/Her</source>
+      <translation>Của anh ấy/cô ấy</translation>
+    </string>
+    <string>
+      <source>Insert one escaped line break</source>
+      <translation>Chèn một ngắt dòng dạng escape</translation>
+    </string>
+    <string>
+      <source>Insert two escaped line breaks</source>
+      <translation>Chèn hai ngắt dòng dạng escape</translation>
     </string>
   </context>
   <context name="TokenValidation">
@@ -1945,6 +2157,38 @@ Sau batch này: khoảng {after:,} ký tự ({percent:.1f}%).</translation>
       <source>Markdown summary (*.md)</source>
       <translation>Tóm tắt Markdown (*.md)</translation>
     </string>
+    <string>
+      <source>Critical</source>
+      <translation>Nghiêm trọng</translation>
+    </string>
+    <string>
+      <source>Warning</source>
+      <translation>Cảnh báo</translation>
+    </string>
+    <string>
+      <source>Info</source>
+      <translation>Thông tin</translation>
+    </string>
+    <string>
+      <source>Records</source>
+      <translation>Bản ghi</translation>
+    </string>
+    <string>
+      <source>Packages</source>
+      <translation>Package</translation>
+    </string>
+    <string>
+      <source>STBL resources</source>
+      <translation>Resource STBL</translation>
+    </string>
+    <string>
+      <source>Destination</source>
+      <translation>Đích</translation>
+    </string>
+    <string>
+      <source>Preset</source>
+      <translation>Cấu hình</translation>
+    </string>
   </context>
   <context name="ValidationCategory">
     <string>
@@ -1979,6 +2223,10 @@ Sau batch này: khoảng {after:,} ký tự ({percent:.1f}%).</translation>
       <source>Token safety</source>
       <translation>An toàn token</translation>
     </string>
+    <string>
+      <source>Consistency</source>
+      <translation>Nhất quán</translation>
+    </string>
   </context>
   <context name="ValidationProfile">
     <string>
@@ -2002,6 +2250,10 @@ Sau batch này: khoảng {after:,} ký tự ({percent:.1f}%).</translation>
     <string>
       <source>Warning</source>
       <translation>Cảnh báo</translation>
+    </string>
+    <string>
+      <source>All</source>
+      <translation>Tất cả</translation>
     </string>
   </context>
   <context name="ModScanDialog">
@@ -2132,6 +2384,62 @@ Sau batch này: khoảng {after:,} ký tự ({percent:.1f}%).</translation>
     <string>
       <source>Showing {} of {} packages</source>
       <translation>Đang hiện {} trên {} package</translation>
+    </string>
+  </context>
+  <context name="SearchMode">
+    <string>
+      <source>Hybrid</source>
+      <translation>Kết hợp</translation>
+    </string>
+    <string>
+      <source>Contains</source>
+      <translation>Chứa</translation>
+    </string>
+    <string>
+      <source>Exact</source>
+      <translation>Chính xác</translation>
+    </string>
+    <string>
+      <source>Begins with</source>
+      <translation>Bắt đầu bằng</translation>
+    </string>
+    <string>
+      <source>Ends with</source>
+      <translation>Kết thúc bằng</translation>
+    </string>
+    <string>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </string>
+    <string>
+      <source>ID equals</source>
+      <translation>ID bằng</translation>
+    </string>
+  </context>
+  <context name="Status">
+    <string>
+      <source>Untranslated</source>
+      <translation>Chưa dịch</translation>
+    </string>
+    <string>
+      <source>Needs review</source>
+      <translation>Cần xem lại</translation>
+    </string>
+    <string>
+      <source>Approved</source>
+      <translation>Đã duyệt</translation>
+    </string>
+    <string>
+      <source>Draft</source>
+      <translation>Nháp</translation>
+    </string>
+    <string>
+      <source>Edited</source>
+      <translation>Đã sửa</translation>
+    </string>
+    <string>
+      <source>Unknown</source>
+      <translation>Không rõ</translation>
     </string>
   </context>
 </ts>

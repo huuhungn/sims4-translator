@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -20,11 +20,13 @@ from utils.task_runner import TaskProgress, task_runner_signals
 
 class JobRow(QFrame):
 
+    MINIMUM_HEIGHT = 38
+
     def __init__(self, title: str, handle=None, parent=None, active: bool = None) -> None:
         super().__init__(parent)
         self.setObjectName('jobRow')
         self.setProperty('state', 'running')
-        self.setMinimumHeight(38)
+        self.setMinimumHeight(self.MINIMUM_HEIGHT)
 
         self.handle = handle
         self.active = handle is not None if active is None else active
@@ -70,6 +72,14 @@ class JobRow(QFrame):
         layout.addWidget(self.progress_bar, 3)
         layout.addWidget(self.percent_label)
         layout.addWidget(self.cancel_button)
+
+    def event(self, event) -> bool:
+        # An explicit minimum height replaces the layout's own, so it has to follow the content
+        # or the scroll area squeezes the row until the title and detail overlap.
+        handled = super().event(event)
+        if event.type() in (QEvent.Type.LayoutRequest, QEvent.Type.Show, QEvent.Type.StyleChange):
+            self.setMinimumHeight(max(self.MINIMUM_HEIGHT, self.sizeHint().height()))
+        return handled
 
     def cancel(self) -> None:
         if self.handle:
@@ -195,6 +205,8 @@ class QJobStatusDrawer(QWidget):
         self.jobs_layout.setContentsMargins(0, 0, 0, 0)
         self.jobs_layout.setSpacing(6)
         self.jobs_scroll.setWidget(self.jobs_widget)
+        # setWidget() turns this on, which paints the system palette behind the themed rows.
+        self.jobs_widget.setAutoFillBackground(False)
 
         self.empty_label = QLabel(interface.text('JobDrawer', 'No active background jobs.'), self.body)
         self.empty_label.setObjectName('jobEmptyLabel')
@@ -346,6 +358,11 @@ class QJobStatusDrawer(QWidget):
 
         self.empty_label.setVisible(visible_rows == 0)
         self.jobs_scroll.setVisible(visible_rows > 0)
+        rows = [*self.__rows.values(), *([self.__legacy_row] if self.__legacy_row else [])]
+        # Under height pressure the list still shows one whole row and scrolls the others.
+        self.jobs_scroll.setMinimumHeight(
+            min(self.jobs_scroll.maximumHeight(), max((row.sizeHint().height() for row in rows), default=0))
+        )
         self.clear_button.setEnabled(visible_rows > running)
 
         if running:

@@ -186,6 +186,7 @@ class ImportDialog(QDialog, Ui_ImportDialog):
         self.rb_selection.setText(interface.text('ImportDialog', 'Selection only'))
         self.cb_replace.setText(interface.text('ImportDialog', 'Replace existing translation'))
         self.btn_import.setText(interface.text('ImportDialog', 'Import'))
+        self.import_summary.setText(interface.text('ImportDialog', 'Ready to import matching strings.'))
         self.btn_cancel.setText(interface.text('ImportDialog', 'Cancel'))
 
     def keyPressEvent(self, event):

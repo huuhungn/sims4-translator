@@ -344,7 +344,7 @@ class ReleaseValidationDialog(QDialog):
         filters = QFrame(self)
         filters.setObjectName('releaseValidationFilters')
         layout = QHBoxLayout(filters)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(10, 6, 10, 6)
         layout.setSpacing(8)
 
         category_label = QLabel(_display_text('ReleaseValidationDialog', 'Category'), filters)

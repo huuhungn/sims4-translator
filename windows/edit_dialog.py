@@ -214,8 +214,8 @@ class EditDialog(QDialog, Ui_EditDialog):
             self.txt_translate_diff.setVisible(False)
             self.lbl_translate_diff.setVisible(False)
 
-        self.txt_resource.setText('Record: STBL - 0x{instance:016x}[0x{id:08x}]'.format(instance=item.resource.instance,
-                                                                                        id=item.id))
+        self.txt_resource.setText('{label}: STBL - 0x{instance:016x}[0x{id:08x}]'.format(
+            label=interface.text('EditWindow', 'Record'), instance=item.resource.instance, id=item.id))
         self.__refresh_token_state()
         self.__sync_suggestions_visibility()
 
