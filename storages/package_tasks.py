@@ -188,7 +188,8 @@ def load_packages_task(
         reporter: TaskReporter,
         request: PackageLoadRequest
 ) -> PackageLoadResult:
-    existing_packages = set(request.existing_package_keys)
+    # The key ends with the file name as given; on Windows its letter case does not make another file.
+    existing_packages = {key.lower() for key in request.existing_package_keys}
     dedupe_keys = set(request.existing_record_keys)
     sid_map = {sid: entries for sid, entries in request.dictionaries.sid_entries}
     source_map = {source: translations for source, translations in request.dictionaries.source_entries}
@@ -205,8 +206,9 @@ def load_packages_task(
         token.raise_if_cancelled()
 
         package = Container(file)
-        if package.key in existing_packages:
+        if package.key.lower() in existing_packages:
             continue
+        existing_packages.add(package.key.lower())
 
         reporter.progress(0, 0, request.file_message_template.format(package.fullname))
         try:

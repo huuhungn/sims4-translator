@@ -16,7 +16,7 @@ from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
 from storages.container import Container
-from storages.mod_scan import has_vietnamese, may_translate, source_slot_translations
+from storages.mod_scan import has_vietnamese, source_slot_translations
 from utils.functions import compare, text_to_stbl
 from utils.constants import *
 
@@ -130,8 +130,7 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> str:
         if not strings:
             failed.append('{}: {}'.format(
                 os.path.basename(path), interface.text('Messages', 'Not found text records in this file!')))
-        # A paired file can still hold the mod's old English, which the scan counts and the fill must not copy.
-        table.update({(path, *key): value for key, value in strings.items() if may_translate(value, destination)})
+        table.update({(path, *key): value for key, value in strings.items()})
 
     def paired_key(item):
         for occurrence in item.occurrences:
@@ -148,7 +147,7 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> str:
              if item.flag == FLAG_UNVALIDATED and compare(item.translate, item.source)
              and not (destination == 'VI_VN' and has_vietnamese(item.source))
              and any(occurrence.package in mods for occurrence in item.occurrences)]
-    # Nobody has read these yet, and the mod may have changed since they were written: ask for review.
+    # Nobody has read these yet, and a paired file may still hold the mod's old English: ask for review.
     stats = apply_translations(items, table, key=paired_key, flag=FLAG_PROGRESS)
 
     message = [interface.text('ImportDialog', 'Filled {} strings from paired translations.').format(stats.applied)]

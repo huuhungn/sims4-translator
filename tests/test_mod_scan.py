@@ -586,7 +586,9 @@ class ModScanOpenTests(ModFolderTestCase):
         storage.load([mod.replace(os.sep, '/')])  # what a file dialog returns
         storage.model.items[0].translate = 'typed'
 
-        storage.load([mod], added=True)  # what the mod scan passes
+        storage.load([mod, mod], added=True)  # what the mod scan passes; a bundle can list a file twice
+        if os.name == 'nt':
+            storage.load([mod.upper()], added=True)
 
         self.assertEqual([package.name for package in storage.packages], ['mod'])
         self.assertEqual([item.translate for item in storage.model.items], ['typed', 'Good night'])
@@ -720,16 +722,16 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertEqual({source: value[0] for source, value in self.rows().items()},
                          {'Xin chào bạn': 'Xin chào bạn', 'Ngủ ngon': 'Ngủ ngon', 'See you': 'Hẹn gặp lại'})
 
-    def test_old_english_in_a_paired_file_is_not_filled(self):
-        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night, all'}})
-        self.write('1_mod_VI_VN.package', {'VI_VN': {1: 'Xin chào', 2: 'Good night'}})
+    def test_unaccented_text_and_old_english_are_filled_for_review(self):
+        self.write('mod.package', {'ENG_US': {1: 'Ghost', 2: 'Good night, all'}})
+        self.write('1_mod_VI_VN.package', {'VI_VN': {1: 'Con ma', 2: 'Good night'}})
 
         messages = self.open_rows('mod.package')
         self.wait_for_message(messages)
 
         self.assertEqual(self.rows(), {
-            'Hello there': ('Xin chào', FLAG_PROGRESS),
-            'Good night, all': ('Good night, all', FLAG_UNVALIDATED),
+            'Ghost': ('Con ma', FLAG_PROGRESS),
+            'Good night, all': ('Good night', FLAG_PROGRESS),
         })
 
     def test_english_slot_translation_is_filled_when_the_source_language_is_not_english(self):
