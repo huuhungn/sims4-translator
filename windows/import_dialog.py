@@ -16,7 +16,7 @@ from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
 from storages.container import Container
-from storages.mod_scan import has_vietnamese, source_slot_translations
+from storages.mod_scan import has_vietnamese, may_translate, source_slot_translations
 from utils.functions import compare, text_to_stbl
 from utils.constants import *
 
@@ -33,8 +33,12 @@ class ImportStats:
         return self.applied + self.unchanged + self.skipped_by_mode + self.missing
 
 
-def apply_translations(items, table, flags=None, replace=True, key=lambda item: item.id) -> ImportStats:
-    """Import table[key(item)] into the items as one undo step. flags=None takes items with any flag."""
+def apply_translations(
+        items, table, flags=None, replace=True, key=lambda item: item.id, flag=FLAG_VALIDATED) -> ImportStats:
+    """Import table[key(item)] into the items as one undo step, marking them with flag.
+
+    flags=None takes items with any flag.
+    """
     applied = 0
     unchanged = 0
     skipped_by_mode = 0
@@ -66,11 +70,11 @@ def apply_translations(items, table, flags=None, replace=True, key=lambda item: 
             if item.flag != FLAG_UNVALIDATED:
                 item.translate_old = item.translate
             item.translate = text_to_stbl(translate)
-            item.flag = FLAG_VALIDATED
+            item.flag = flag
         else:
             if item.flag == FLAG_UNVALIDATED:
                 item.translate = text_to_stbl(translate)
-                item.flag = FLAG_VALIDATED
+                item.flag = flag
             else:
                 item.translate_old = text_to_stbl(translate)
 
@@ -115,16 +119,19 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> str:
             if not os.path.isfile(path):
                 raise OSError(os.strerror(errno.ENOENT))
             strings = storage.read_package(path, by_instance=True)
-            if not strings:  # "Save as package writes to the English slot", see the scan
-                strings = source_slot_translations(
-                    path, storage.read_package(path, source, by_instance=True), destination)
+            # "Save as package writes to the English slot", whatever the source language is. See the scan.
+            for locale in (source, 'ENG_US'):
+                if not strings:
+                    strings = source_slot_translations(
+                        path, storage.read_package(path, locale, by_instance=True), destination)
         except Exception as e:  # damaged packages raise more than ValueError; the mods stay open
             failed.append(f'{os.path.basename(path)}: {e}')
             continue
         if not strings:
             failed.append('{}: {}'.format(
                 os.path.basename(path), interface.text('Messages', 'Not found text records in this file!')))
-        table.update({(path, *key): value for key, value in strings.items()})
+        # A paired file can still hold the mod's old English, which the scan counts and the fill must not copy.
+        table.update({(path, *key): value for key, value in strings.items() if may_translate(value, destination)})
 
     def paired_key(item):
         for occurrence in item.occurrences:
@@ -141,7 +148,8 @@ def import_paired_translations(pairs: dict, cancelled: bool = False) -> str:
              if item.flag == FLAG_UNVALIDATED and compare(item.translate, item.source)
              and not (destination == 'VI_VN' and has_vietnamese(item.source))
              and any(occurrence.package in mods for occurrence in item.occurrences)]
-    stats = apply_translations(items, table, key=paired_key)
+    # Nobody has read these yet, and the mod may have changed since they were written: ask for review.
+    stats = apply_translations(items, table, key=paired_key, flag=FLAG_PROGRESS)
 
     message = [interface.text('ImportDialog', 'Filled {} strings from paired translations.').format(stats.applied)]
     if failed:

@@ -148,6 +148,12 @@ def has_vietnamese(text: str) -> bool:
     return bool(_VIETNAMESE.search(text) or (_SHARED.search(text) and not _NOT_VIETNAMESE.search(text)))
 
 
+def may_translate(text: str, destination: str) -> bool:
+    """False for plain ASCII words when Vietnamese is wanted: that is English a translation file kept."""
+    # Not has_vietnamese: a VI_VN table says what it is, and "Xin chào" has no Vietnamese-only letter.
+    return destination != 'VI_VN' or not text.isascii() or not has_letters(text)
+
+
 def _is_other_language(strings: dict) -> bool:
     """Romanian or Croatian: their own letters are at least as common as the Vietnamese ones, not a few names."""
     texts = [unicodedata.normalize('NFC', text) for text in strings.values()]

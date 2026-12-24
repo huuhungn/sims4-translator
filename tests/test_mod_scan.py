@@ -37,7 +37,7 @@ from storages.mod_scan import (
     scan_mod_folder_task,
 )
 from storages.packages import PackagesStorage
-from utils.constants import FLAG_UNVALIDATED, FLAG_VALIDATED
+from utils.constants import FLAG_PROGRESS, FLAG_UNVALIDATED, FLAG_VALIDATED
 from utils.task_runner import CancellationToken, CancelledTask
 from windows import main_window
 from windows.main_window import MainWindow
@@ -688,9 +688,9 @@ class ModScanOpenTests(ModFolderTestCase):
         self.wait_for_message(messages)
 
         self.assertEqual(self.rows(), {
-            'Hello there': ('Xin ch\u00e0o', FLAG_VALIDATED),
+            'Hello there': ('Xin ch\u00e0o', FLAG_PROGRESS),
             'Good night': ('Good night', FLAG_UNVALIDATED),
-            'See you': ('H\u1eb9n g\u1eb7p l\u1ea1i', FLAG_VALIDATED),
+            'See you': ('H\u1eb9n g\u1eb7p l\u1ea1i', FLAG_PROGRESS),
         })
         self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
 
@@ -720,10 +720,33 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertEqual({source: value[0] for source, value in self.rows().items()},
                          {'Xin chào bạn': 'Xin chào bạn', 'Ngủ ngon': 'Ngủ ngon', 'See you': 'Hẹn gặp lại'})
 
+    def test_old_english_in_a_paired_file_is_not_filled(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night, all'}})
+        self.write('1_mod_VI_VN.package', {'VI_VN': {1: 'Xin chào', 2: 'Good night'}})
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual(self.rows(), {
+            'Hello there': ('Xin chào', FLAG_PROGRESS),
+            'Good night, all': ('Good night, all', FLAG_UNVALIDATED),
+        })
+
+    def test_english_slot_translation_is_filled_when_the_source_language_is_not_english(self):
+        config.set_value('translation', 'source', 'FRE_FR')  # setUp restores it
+        self.write('mod.package', {'FRE_FR': {1: 'Bonjour'}})
+        self.write('1_mod_VI_VN.package', {'ENG_US': {1: 'Xin chào'}})
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual(self.rows(), {'Bonjour': ('Xin chào', FLAG_PROGRESS)})
+        self.assertEqual(messages, ['Filled 1 strings from paired translations.'])
+
     def test_paired_translations_never_replace_an_existing_translation(self):
         mod = self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'},
                                          'VI_VN': {1: 'own text'}})
-        self.write('translation.package', {'VI_VN': {1: 'other', 2: 'other', 3: 'paired'}})
+        self.write('translation.package', {'VI_VN': {1: 'bản khác', 2: 'bản khác', 3: 'được ghép'}})
         app_state.packages_storage.load([mod])
         edited = next(item for item in app_state.packages_storage.model.items if item.source == 'Good night')
         edited.translate, edited.flag = 'typed by hand', FLAG_VALIDATED
@@ -732,13 +755,13 @@ class ModScanOpenTests(ModFolderTestCase):
         self.wait_for_message(messages)
 
         self.assertEqual({source: value[0] for source, value in self.rows().items()},
-                         {'Hello there': 'own text', 'Good night': 'typed by hand', 'See you': 'paired'})
+                         {'Hello there': 'own text', 'Good night': 'typed by hand', 'See you': 'được ghép'})
 
     def test_vanished_and_damaged_paired_files_are_named_and_the_mod_still_opens(self):
         self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'}})
         vanished = self.write('vanished.package', {'VI_VN': {1: 'one'}})
         damaged = self.write('damaged.package', {'VI_VN': {2: 'two'}})
-        self.write('good.package', {'VI_VN': {3: 'three'}})
+        self.write('good.package', {'VI_VN': {3: 'thứ ba'}})
 
         def break_files():
             os.remove(vanished)
@@ -749,7 +772,7 @@ class ModScanOpenTests(ModFolderTestCase):
         self.wait_for_message(messages)
 
         self.assertEqual({source: value[0] for source, value in self.rows().items()},
-                         {'Hello there': 'Hello there', 'Good night': 'Good night', 'See you': 'three'})
+                         {'Hello there': 'Hello there', 'Good night': 'Good night', 'See you': 'thứ ba'})
         self.assertEqual(len(messages), 1)
         self.assertIn('Filled 1 strings', messages[0])
         self.assertIn('vanished.package', messages[0])
