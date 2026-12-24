@@ -11,6 +11,7 @@ from singletons.config import config
 from singletons.expansions import Expansion, expansions
 from singletons.interface import interface
 from windows.options_dialog import Model
+from utils.task_runner import TaskProgress
 from widgets.job_drawer import JobRow, QJobStatusDrawer
 
 
@@ -164,6 +165,33 @@ class JobDrawerStateTests(unittest.TestCase):
             for row in drawer._QJobStatusDrawer__rows.values():
                 self.assertGreaterEqual(row.minimumHeight(), 38)
                 self.assertFalse(row.detail_label.isVisible())
+        finally:
+            close_widget(drawer)
+
+    def test_job_rows_are_never_shorter_than_their_text_and_keep_the_theme_behind_them(self):
+        class Handle:
+            name = 'Scan mod folder'
+            job_id = 'job-detail'
+
+            def cancel(self):
+                pass
+
+        drawer = QJobStatusDrawer()
+        try:
+            drawer.set_expanded(True)
+            drawer.show()
+            drawer.task_started(Handle())
+            drawer.task_progress(Handle(), TaskProgress(1, 1, 'Translations/SlowBurn.package'))
+            drawer.task_finished(Handle(), cancelled=False)
+            app().processEvents()
+            drawer.resize(600, 60)
+            app().processEvents()
+
+            row = next(iter(drawer._QJobStatusDrawer__rows.values()))
+            self.assertGreaterEqual(row.height(), row.sizeHint().height())
+            self.assertGreater(row.sizeHint().height(), JobRow.MINIMUM_HEIGHT)
+            self.assertGreaterEqual(drawer.jobs_scroll.minimumHeight(), row.sizeHint().height())
+            self.assertFalse(drawer.jobs_widget.autoFillBackground())
         finally:
             close_widget(drawer)
 
