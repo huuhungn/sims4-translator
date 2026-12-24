@@ -524,7 +524,13 @@ class ModScanOpenTests(ModFolderTestCase):
         self.addCleanup(app_state.set_dictionaries_storage, previous[1])
         self.addCleanup(app_state.set_packages_storage, previous[0])
         self.window = MainWindow()
-        self.addCleanup(self.window.deleteLater)
+        self.addCleanup(self.dispose_window)
+
+    def dispose_window(self):
+        # A window left alive keeps reacting to app-wide signals and timers in later tests.
+        self.window.filter_timer.stop()
+        self.window.deleteLater()
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
     def open_scan(self, result=QDialog.DialogCode.Rejected):
         """Open the dialog from the menu and close it at once with the given result."""
@@ -574,10 +580,11 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertEqual(dialog.model.rows[0].status, STATUS_COMPLETE)
 
     def test_dialog_with_a_running_scan_is_not_deleted_until_it_finishes(self):
-        release = threading.Event()
+        entered, release = threading.Event(), threading.Event()
         self.addCleanup(release.set)
 
         def blocked(_token, _reporter, _request):
+            entered.set()
             release.wait(5)
             return ()
 
@@ -585,7 +592,10 @@ class ModScanOpenTests(ModFolderTestCase):
             old = self.open_scan()
             old.set_folder(self.folder)
             old.scan()
-            QTest.qWait(50)  # the worker is now inside the task
+            deadline = time.monotonic() + 5
+            while not entered.is_set() and time.monotonic() < deadline:
+                QTest.qWait(10)
+            self.assertTrue(entered.is_set())  # cancelled before it starts, it could finish during the reopen
             old.reject()
             config.set_value('translation', 'destination', 'FRE_FR')
             new = self.open_scan()
@@ -595,7 +605,11 @@ class ModScanOpenTests(ModFolderTestCase):
         self.assertTrue(shiboken6.isValid(old))
         release.set()
         self.wait_for_scan(old)
-        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        # The slot that deletes it is queued separately from the one that clears the handle.
+        deadline = time.monotonic() + 5
+        while shiboken6.isValid(old) and time.monotonic() < deadline:
+            QTest.qWait(10)
+            QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         self.assertFalse(shiboken6.isValid(old))
 
     def open_rows(self, *names, before_open=None):
