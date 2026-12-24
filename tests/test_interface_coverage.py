@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QAbstractButton, QApplication, QGroupBox, QLabel, 
 
 from scripts import visual_i18n_smoke as smoke
 from singletons.interface import interface
+from singletons.state import app_state
 from utils.task_runner import TaskProgress
 from windows.edit_dialog import EditDialog
 from windows.export_dialog import ExportDialog
@@ -110,6 +111,8 @@ class InterfaceCoverageTests(unittest.TestCase):
 
     def test_looked_up_texts_are_in_the_catalog_and_shown_texts_are_translated(self):
         app()
+        # MainWindow publishes its table view and is deleted below; later tests must not see it.
+        self.addCleanup(app_state.set_tableview, app_state.tableview)
         looked_up = set()
         real_text = interface.text
 
