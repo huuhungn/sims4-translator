@@ -15,8 +15,17 @@ from packer.dbpf import DbpfPackage, decode_ref_pack
 from packer.resource import ResourceID
 from packer.stbl import Stbl
 from singletons.translator import Response, translator
+from storages.package_tasks import (
+    DictionarySnapshot,
+    FinalizePackageRequest,
+    PackageLoadRequest,
+    finalize_package_task,
+    load_packages_task,
+)
+from utils.app_logging import LOGGER_NAME
 from utils.task_runner import CancellationToken, CancelledTask
 from windows import translate_dialog
+from windows.options_dialog import DictWorker
 from windows.translate_dialog import TranslationChunkRequest, TranslationItemSnapshot, translate_chunk_task
 
 RID = ResourceID(group=0, instance=1, type=0x220557DA)
@@ -24,6 +33,12 @@ RID = ResourceID(group=0, instance=1, type=0x220557DA)
 
 def table(count, body=b''):
     return b'STBL' + struct.pack('<HBQ2xI', 5, 0, count, 0) + body
+
+
+class SilentReporter:
+
+    def progress(self, *_args):
+        pass
 
 
 class DamagedInputTests(unittest.TestCase):
@@ -60,17 +75,57 @@ class DamagedInputTests(unittest.TestCase):
         with DbpfPackage.read(self.package()) as dbfile:
             self.assertEqual(Stbl(RID, dbfile[RID].content).strings, {1: 'Hello'})
 
-    def test_package_with_an_impossible_index_count_has_no_resources(self):
+    def test_package_with_an_impossible_index_count_is_refused(self):
         def change(data):
             struct.pack_into('<I', data, 36, 0xFFFFFFFF)
             return data
 
-        with DbpfPackage.read(self.package(change)) as dbfile:
-            self.assertEqual(list(dbfile.search_stbl()), [])
+        with DbpfPackage.read(self.package(change)) as dbfile, self.assertRaises(ValueError):
+            dbfile.search_stbl()
 
-    def test_cut_package_has_no_resources(self):
-        with DbpfPackage.read(self.package(lambda data: data[:-20])) as dbfile:
-            self.assertEqual(list(dbfile.search_stbl()), [])
+    def test_cut_package_is_refused(self):
+        with DbpfPackage.read(self.package(self.cut)) as dbfile, self.assertRaises(ValueError):
+            dbfile.search_stbl()
+
+    @staticmethod
+    def cut(data):
+        return data[:-20]
+
+    def test_unreadable_zlib_data_is_a_value_error(self):
+        def change(data):
+            data[96:100] = b'\xff' * 4
+            return data
+
+        with DbpfPackage.read(self.package(change)) as dbfile, self.assertRaises(ValueError):
+            dbfile[RID].content
+
+    def test_damaged_file_does_not_stop_the_other_files(self):
+        files = self.package(), self.package(self.cut), self.package()
+        request = PackageLoadRequest(files, (), (), DictionarySnapshot(), False, True, False, '{}')
+        result = load_packages_task(CancellationToken(), SilentReporter(), request)
+        self.assertEqual([package.path for package in result.packages], [files[0], files[2]])
+        self.assertEqual(len(result.damaged), 1)
+        self.assertIn(os.path.splitext(os.path.basename(files[1]))[0], result.damaged[0])
+
+    def test_failed_save_with_backup_keeps_the_package(self):
+        path = self.package(self.cut)
+        with open(path, 'rb') as fp:
+            before = fp.read()
+        with self.assertRaises(ValueError):
+            finalize_package_task(CancellationToken(), SilentReporter(),
+                                  FinalizePackageRequest(path, path, (), True, 'ENG_US', ''))
+        with open(path, 'rb') as fp:
+            self.assertEqual(fp.read(), before)
+        self.assertFalse(os.path.exists(path + '.backup') or os.path.exists(path + '.tmp'))
+
+    def test_dictionary_worker_always_reports_the_end(self):
+        path = self.package(self.cut)
+        worker = DictWorker(SimpleNamespace(file_source=path, file_dest=path, dictionary='test'))
+        ended = []
+        worker.signals.finished.connect(lambda: ended.append(True))
+        with self.assertLogs(LOGGER_NAME, 'ERROR'):
+            worker.run()
+        self.assertEqual(ended, [True])
 
     def test_oversized_zlib_resource_is_refused(self):
         with DbpfPackage.read(self.package()) as dbfile:
@@ -83,8 +138,9 @@ class DamagedInputTests(unittest.TestCase):
             decode_ref_pack(b'\x90\xfb\xff\xff\xff\xff\xfc')
 
     def test_ref_pack_at_the_best_possible_ratio_is_read(self):
-        data = b'\x10\xfb' + (1 + 1028).to_bytes(3, 'big') + b'\xfd' + b'a' + b'\xcc\x00\x00\xff' + b'\xfc'
-        self.assertEqual(bytes(decode_ref_pack(data)), b'a' * 1029)
+        size = 1 + 1028 * 200
+        data = b'\x10\xfb' + size.to_bytes(3, 'big') + b'\xfda' + b'\xcc\x00\x00\xff' * 200 + b'\xfc'
+        self.assertEqual(bytes(decode_ref_pack(data)), b'a' * size)
 
 
 class RateLimitTests(unittest.TestCase):
@@ -126,6 +182,9 @@ class GoogleTests(unittest.TestCase):
 
     def test_translation_is_read_from_the_page(self):
         self.assertEqual(self.ask('<div class="result-container">A &amp; B</div>'), (200, 'A & B'))
+
+    def test_empty_translation_is_an_error(self):
+        self.assertEqual(self.ask('<div class="result-container"> </div>').status_code, 502)
 
     def test_page_without_a_translation_is_an_error(self):
         self.assertEqual(self.ask('<html>consent page</html>').status_code, 502)

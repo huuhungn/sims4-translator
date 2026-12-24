@@ -86,6 +86,7 @@ class PackageLoadResult:
     loaded: Tuple[str, ...]
     empty: Tuple[str, ...]
     skipped_duplicates: int = 0
+    damaged: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -197,6 +198,7 @@ def load_packages_task(
     occurrences = []
     loaded = []
     empty = []
+    damaged = []
     skipped_duplicates = 0
 
     for file in request.files:
@@ -207,7 +209,11 @@ def load_packages_task(
             continue
 
         reporter.progress(0, 0, request.file_message_template.format(package.fullname))
-        strings = package.open()
+        try:
+            strings = package.open()
+        except ValueError as e:  # one damaged file must not stop the others
+            damaged.append(f'{package.name}: {e}')
+            continue
         token.raise_if_cancelled()
 
         if not strings:
@@ -299,7 +305,8 @@ def load_packages_task(
         occurrences=tuple(occurrences),
         loaded=tuple(loaded),
         empty=tuple(empty),
-        skipped_duplicates=skipped_duplicates
+        skipped_duplicates=skipped_duplicates,
+        damaged=tuple(damaged)
     )
 
 
@@ -405,6 +412,8 @@ def finalize_package_task(
             outpkg.close()
         if is_temp:
             pathlib.Path(source_path).unlink(missing_ok=True)
+        elif not committed:
+            os.replace(source_path, request.source_path)  # give the untouched package its name back
         if not committed:
             pathlib.Path(target_temp_path).unlink(missing_ok=True)
 

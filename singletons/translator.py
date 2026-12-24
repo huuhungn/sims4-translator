@@ -411,7 +411,7 @@ class Translator:
                     content = req.content.decode('utf-8')
                     expr = r'(?s)class="(?:t0|result-container)">(.*?)<'
                     found = re.search(expr, content)
-                    if not found:
+                    if not found or not found.group(1).strip():
                         return Response(502, interface.text('Errors', 'Translation failed with error code: {}').format(502))
                     return Response(200, html.unescape(found.group(1)))
                 else:

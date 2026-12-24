@@ -78,9 +78,17 @@ class ImportDialog(QDialog, Ui_ImportDialog):
         if self.filename.lower().endswith('.xml'):
             table = app_state.packages_storage.read_xml(self.filename)
         elif self.filename.lower().endswith('.stbl'):
-            table = app_state.packages_storage.read_stbl(self.filename)
+            try:
+                table = app_state.packages_storage.read_stbl(self.filename)
+            except ValueError as e:
+                window_signals.message.emit(str(e))
+                return ImportStats()
         elif self.filename.lower().endswith('.package'):
-            table = app_state.packages_storage.read_package(self.filename)
+            try:
+                table = app_state.packages_storage.read_package(self.filename)
+            except ValueError as e:
+                window_signals.message.emit(str(e))
+                return ImportStats()
         elif self.filename.lower().endswith('.json'):
             table = app_state.packages_storage.read_json(self.filename)
         elif self.filename.lower().endswith('.binary'):

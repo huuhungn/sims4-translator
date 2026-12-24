@@ -93,11 +93,11 @@ class _DbpfReader:
             if flags & _CONST_INSTANCE_EX:
                 entry_inst_ex = self.f.get_uint32()
 
-            # A truncated or damaged package has no usable index.
+            # Reading on would give wrong resources, and an empty list would look like a package without text.
             fixed = _CONST_TYPE, _CONST_GROUP, _CONST_INSTANCE_EX
             entry_min = 16 + 4 * sum(not flags & flag for flag in fixed)
             if header.index_count * entry_min > self.f.raw_len - self.f.seek:
-                return
+                raise ValueError('Damaged package: its index is cut off.')
 
             for _ in range(header.index_count):
                 if not flags & _CONST_TYPE:
@@ -233,6 +233,12 @@ class DbpfPackage:
         return self.search(0x220557DA)
 
     def content(self, resource):
+        try:
+            return self._content(resource)
+        except (zlib.error, IndexError) as e:
+            raise ValueError('Damaged resource: the compressed data cannot be read.') from e
+
+    def _content(self, resource):
         assert isinstance(resource, Resource)
         assert resource.package is self
 
@@ -288,7 +294,7 @@ class DbpfPackage:
 
 def decode_ref_pack(ibuf):
     if ibuf[1] != 0xFB:
-        raise Exception('Invalid compressed data')
+        raise ValueError('Damaged resource: invalid compressed data.')
 
     iptr = 2
     optr = 0

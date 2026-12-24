@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import random
 from dataclasses import dataclass
 from typing import List, Tuple
 
@@ -119,7 +120,7 @@ def translate_chunk_task(
         token.raise_if_cancelled()
         if response.status_code != 429 or wait is None:
             break
-        token.wait(wait)
+        token.wait(wait * random.uniform(1, 1.4))  # parallel chunks must not all come back together
 
     if response.status_code != 200:
         return TranslationChunkResult(error=response.text)
