@@ -140,6 +140,8 @@ class Ui_OptionsDialog(object):
         self.providers_content = QWidget(self.providers_scroll)
         self.providers_content.setObjectName('providersContent')
         self.providers_scroll.setWidget(self.providers_content)
+        # setWidget() turns this on, which paints the system palette around the themed sections.
+        self.providers_content.setAutoFillBackground(False)
 
         vlayout = QVBoxLayout(self.providers_content)
         vlayout.setContentsMargins(8, 8, 8, 8)
@@ -465,9 +467,10 @@ class Ui_OptionsDialog(object):
 
         layout_summary.addWidget(self.txt_pack_search, 1)
         layout_summary.addWidget(self.cb_pack_category)
-        layout_summary.addWidget(self.lbl_pack_summary)
 
         layout_pack_manager.addLayout(layout_summary)
+        # Its own row: the translated counts do not fit beside the search field at the minimum width.
+        layout_pack_manager.addWidget(self.lbl_pack_summary)
 
         self.lbl_pack_empty = QLabel(self.gb_pack_manager)
         self.lbl_pack_empty.setObjectName('packHintLabel')

@@ -11,7 +11,8 @@ class Ui_TranslateDialog(object):
 
     def setupUi(self, TranslateDialog):
         TranslateDialog.resize(640, 560)
-        TranslateDialog.setMinimumSize(560, 500)
+        # Width only: an explicit minimum height below the content's squeezes the radio buttons into each other.
+        TranslateDialog.setMinimumWidth(560)
 
         layout = QVBoxLayout(TranslateDialog)
         layout.setContentsMargins(14, 14, 14, 14)

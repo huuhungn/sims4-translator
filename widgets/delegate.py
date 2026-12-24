@@ -327,14 +327,14 @@ class HeaderProxy(QProxyStyle):
 
             sort_icon = None
             if sort_option == QStyleOptionHeader.SortIndicator.SortDown:
-                sort_icon = QIcon(':/images/life/arrow_down.png').pixmap(10, 6)
+                sort_icon = ':/images/life/arrow_down.png'
             elif sort_option == QStyleOptionHeader.SortIndicator.SortUp:
-                sort_icon = QIcon(':/images/life/arrow_up.png').pixmap(10, 6)
+                sort_icon = ':/images/life/arrow_up.png'
 
             if sort_icon:
-                sort_rect = QRect(rect.left() + (rect.width() - sort_icon.width()) / 2,
-                                  rect.top(), sort_icon.width(), sort_icon.height())
-                painter.drawPixmap(sort_rect, sort_icon)
+                # The glyph fills only the middle half of the image, so a smaller box leaves a speck.
+                sort_rect = QRect(rect.left() + (rect.width() - 12) // 2, rect.top(), 12, 12)
+                painter.drawPixmap(sort_rect, QIcon(sort_icon).pixmap(12, 12))
 
         else:
             super().drawControl(element, option, painter, widget)

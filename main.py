@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 from PySide6.QtWidgets import QApplication
-from PySide6.QtGui import QFontDatabase
+from PySide6.QtGui import QColor, QFontDatabase, QPalette
 
 from windows.main_window import MainWindow
 
@@ -33,6 +33,14 @@ def load_application_fonts() -> None:
         QFontDatabase.addApplicationFont(str(path))
 
 
+def remove_disabled_text_etch(app: QApplication) -> None:
+    # The windows style draws disabled text a second time, one pixel off, in this colour. With the
+    # light system palette that reads as two overlapping labels on the dark theme.
+    palette = app.palette()
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Light, QColor(0, 0, 0, 0))
+    app.setPalette(palette)
+
+
 def show_main_window(window: MainWindow) -> None:
     window.showMaximized()
 
@@ -51,6 +59,7 @@ def main() -> None:
 
     load_application_fonts()
 
+    remove_disabled_text_etch(app)
     app.setStyleSheet(stylesheet())
 
     window = MainWindow()

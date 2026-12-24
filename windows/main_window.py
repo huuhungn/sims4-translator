@@ -1474,20 +1474,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             translated_label = interface.text('MainWindow', label)
             button.setText(f'{translated_label} {self.__format_filter_count(value, compact=True)}')
             button.setToolTip(f'{translated_label}: {value:,}')
-        self.__sync_status_chip_layout()
-
-    def __sync_status_chip_layout(self):
         self.filter_translated.setVisible(False)
-        self.filter_layout.removeWidget(self.filter_all)
-        self.filter_layout.removeWidget(self.filter_original)
-        self.filter_layout.removeWidget(self.filter_translated)
-        self.filter_layout.removeWidget(self.filter_validated)
-        self.filter_layout.removeWidget(self.filter_progress)
-
-        self.filter_layout.addWidget(self.filter_all, 1, 1)
-        self.filter_layout.addWidget(self.filter_original, 1, 2, 1, 2)
-        self.filter_layout.addWidget(self.filter_validated, 1, 4, 1, 2)
-        self.filter_layout.addWidget(self.filter_progress, 1, 6, 1, 2)
 
     @staticmethod
     def __format_filter_count(value, compact=False):
