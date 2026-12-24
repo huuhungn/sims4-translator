@@ -92,7 +92,11 @@ class ImportDialog(QDialog, Ui_ImportDialog):
         elif self.filename.lower().endswith('.json'):
             table = app_state.packages_storage.read_json(self.filename)
         elif self.filename.lower().endswith('.binary'):
-            table = app_state.packages_storage.read_binary(self.filename)
+            try:
+                table = app_state.packages_storage.read_binary(self.filename)
+            except ValueError as e:
+                window_signals.message.emit(str(e))
+                return ImportStats()
 
         if self.rb_selection.isChecked():
             items = app_state.tableview.selected_items()

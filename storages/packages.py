@@ -676,6 +676,8 @@ class PackagesStorage(QObject):
                 rid = ResourceID(group=0x80000000, instance=0x00000000, type=0x220557DA)
                 stbl = Stbl(rid, fp.read())
                 return stbl.strings
+        except ValueError:  # damaged table: the import dialog shows the reason
+            raise
         except (IOError, OSError, Exception):
             return {}
 
