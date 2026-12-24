@@ -1,3 +1,4 @@
+/* Pill shapes: Qt draws square corners when border-radius exceeds half of the widget height. */
 * {
     font-family: __FONT_SANS__;
     font-size: 13px;
@@ -162,7 +163,7 @@ QToolBar::separator {
     color: __SURFACE__;
     background: __ACCENT__;
     border: 1px solid __ACCENT_HOVER__;
-    border-radius: 999px;
+    border-radius: 8px;
     padding: 2px 8px;
     font-size: 10px;
     font-weight: 700;
@@ -209,7 +210,7 @@ QToolBar::separator {
 #commandButton {
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 16px;
     color: __TEXT__;
     padding: 4px 9px;
     min-height: 28px;
@@ -309,7 +310,7 @@ QToolBar::separator {
 #selectionStatus {
     background: __SURFACE__;
     border: 1px solid __BORDER_LIGHT__;
-    border-radius: 999px;
+    border-radius: 13px;
     padding: 4px 10px;
     color: __TEXT_MUTED__;
 }
@@ -354,7 +355,7 @@ QToolBar::separator {
     color: __ACCENT_HOVER__;
     background: __SURFACE__;
     border: 1px solid __BORDER_FOCUS__;
-    border-radius: 999px;
+    border-radius: 14px;
     padding: 6px 10px;
     font-weight: 600;
 }
@@ -440,7 +441,7 @@ QToolBar::separator {
 
 #filterChip {
     text-align: center;
-    border-radius: 999px;
+    border-radius: 13px;
     border: 1px solid __BORDER_LIGHT__;
     background: __SURFACE__;
     color: __TEXT_MUTED__;
@@ -465,6 +466,10 @@ QToolBar::separator {
     background: __PANEL_RAISED__;
     color: __ACCENT_HOVER__;
     font-weight: 600;
+}
+
+#filterChip:focus {
+    border-color: __BORDER_FOCUS__;
 }
 
 #secondaryButton {
@@ -616,7 +621,7 @@ QToolBar::separator {
 #tokenStatusBadge {
     background: __SURFACE__;
     border: 1px solid __BORDER_LIGHT__;
-    border-radius: 999px;
+    border-radius: 12px;
     color: __TEXT_MUTED__;
     padding: 4px 10px;
     font-weight: 600;
@@ -708,6 +713,10 @@ QToolBar::separator {
     min-width: 86px;
 }
 
+#sheetSecondary:focus {
+    border-color: __BORDER_FOCUS__;
+}
+
 QToolButton,
 QToolButton:hover {
     border-radius: 8px;
@@ -734,6 +743,14 @@ QToolButton:pressed {
 QToolButton:checked {
     border: 1px solid __BORDER_DARK__;
     background-color: __BUTTON_HOVER__;
+}
+QToolButton:focus {
+    border: 1px solid __BORDER_FOCUS__;
+}
+QCheckBox:focus,
+QRadioButton:focus,
+QTabBar::tab:focus {
+    color: __BORDER_FOCUS__;
 }
 
 QPushButton {
@@ -1123,7 +1140,7 @@ QProgressBar::chunk {
     color: __TEXT__;
     background: __PANEL_RAISED__;
     border: 1px solid __BORDER__;
-    border-radius: 999px;
+    border-radius: 18px;
     padding: 4px 10px;
     min-width: 72px;
     height: 30px;
@@ -1137,6 +1154,10 @@ QProgressBar::chunk {
     color: __SURFACE__;
     background: __BUTTON_DEFAULT__;
     border-color: __BUTTON_DEFAULT_HOVER__;
+}
+
+#jobDrawerToggle:focus {
+    border-color: __BORDER_FOCUS__;
 }
 
 #jobStatusLabel,
@@ -1168,13 +1189,10 @@ QProgressBar::chunk {
     border-color: __TEXT_ERROR__;
 }
 
-#jobRowsScroll {
+#jobRowsScroll,
+#providersScroll {
     background: transparent;
     border: none;
-}
-
-#jobRowsScroll QWidget {
-    background: transparent;
 }
 
 #jobTitle {
@@ -1324,9 +1342,8 @@ QDialog#optionsDialog QTabBar::tab {
 #packSummaryLabel {
     background: __SURFACE__;
     border: 1px solid __BORDER_LIGHT__;
-    border-radius: 999px;
+    border-radius: 13px;
     padding: 5px 10px;
-    min-width: 220px;
 }
 
 #packCategory {
