@@ -1487,6 +1487,18 @@ Kesalahan:
       <source>Apply matching translations while keeping validated work protected.</source>
       <translation>Terapkan terjemahan yang cocok sambil menjaga pekerjaan yang divalidasi tetap terlindungi.</translation>
     </string>
+    <string>
+      <source>Filled {} strings from paired translations.</source>
+      <translation>{} string diisi dari terjemahan pasangannya.</translation>
+    </string>
+    <string>
+      <source>Not loaded:</source>
+      <translation>Tidak dimuat:</translation>
+    </string>
+    <string>
+      <source>Loading was cancelled. Translations were not filled from:</source>
+      <translation>Pemuatan dibatalkan. Terjemahan tidak diisi dari:</translation>
+    </string>
   </context>
   <context name="TranslateDialog">
     <string>

@@ -1487,6 +1487,18 @@ Fejl:
       <source>Apply matching translations while keeping validated work protected.</source>
       <translation>Anvend matchende oversættelser, mens du holder valideret arbejde beskyttet.</translation>
     </string>
+    <string>
+      <source>Filled {} strings from paired translations.</source>
+      <translation>Udfyldte {} strenge fra de parrede oversættelser.</translation>
+    </string>
+    <string>
+      <source>Not loaded:</source>
+      <translation>Ikke indlæst:</translation>
+    </string>
+    <string>
+      <source>Loading was cancelled. Translations were not filled from:</source>
+      <translation>Indlæsningen blev annulleret. Der blev ikke udfyldt oversættelser fra:</translation>
+    </string>
   </context>
   <context name="TranslateDialog">
     <string>

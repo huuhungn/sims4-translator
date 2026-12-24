@@ -1487,6 +1487,18 @@ Lỗi:
       <source>Apply matching translations while keeping validated work protected.</source>
       <translation>Áp dụng các bản dịch phù hợp trong khi vẫn bảo vệ tác phẩm đã được xác thực.</translation>
     </string>
+    <string>
+      <source>Filled {} strings from paired translations.</source>
+      <translation>Đã điền {} chuỗi từ các bản dịch ghép đôi.</translation>
+    </string>
+    <string>
+      <source>Not loaded:</source>
+      <translation>Chưa nạp được:</translation>
+    </string>
+    <string>
+      <source>Loading was cancelled. Translations were not filled from:</source>
+      <translation>Đã hủy nạp. Chưa điền bản dịch từ:</translation>
+    </string>
   </context>
   <context name="TranslateDialog">
     <string>

@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 import shiboken6
-from PySide6.QtCore import QEvent, Qt
+from PySide6.QtCore import QEvent, QItemSelectionModel, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QDialog
 
@@ -19,7 +19,9 @@ from packer.dbpf import DbpfPackage
 from packer.resource import ResourceID
 from packer.stbl import Stbl
 from singletons.config import config
+from singletons.signals import window_signals
 from singletons.state import app_state
+from singletons.undo import undo
 from storages.dictionaries import DictionariesStorage
 from storages.mod_scan import (
     STATUS_COMPLETE,
@@ -33,7 +35,9 @@ from storages.mod_scan import (
     scan_mod_folder_task,
 )
 from storages.packages import PackagesStorage
+from utils.constants import FLAG_UNVALIDATED, FLAG_VALIDATED
 from utils.task_runner import CancellationToken, CancelledTask
+from windows import main_window
 from windows.main_window import MainWindow
 from windows.mod_scan_dialog import ModScanDialog
 
@@ -556,6 +560,110 @@ class ModScanOpenTests(ModFolderTestCase):
         QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         self.assertFalse(shiboken6.isValid(old))
 
+    def open_rows(self, *names, before_open=None):
+        """Scan, select the named rows and open them, then wait for the message about the paired files."""
+        def run(dialog):
+            dialog.set_folder(self.folder)
+            dialog.scan()
+            self.wait_for_scan(dialog)
+            if before_open:
+                before_open()
+            for row in range(dialog.proxy.rowCount()):
+                if dialog.proxy.index(row, 0).data() in names:
+                    dialog.table.selectionModel().select(
+                        dialog.proxy.index(row, 0),
+                        QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows)
+            dialog.open_selected()
+            return dialog.result()
+
+        undo.clean()
+        app_state.dictionaries_storage.load()
+        messages = []
+        window_signals.message.connect(messages.append)
+        self.addCleanup(window_signals.message.disconnect, messages.append)
+        information = patch.object(main_window.QMessageBox, 'information', lambda *_args: None)
+        information.start()
+        self.addCleanup(information.stop)
+        with patch.object(ModScanDialog, 'exec', run):
+            self.window.action_scan_mods.trigger()
+        return messages
+
+    def wait_for_message(self, messages):
+        deadline = time.monotonic() + 20
+        while not messages:
+            self.assertLess(time.monotonic(), deadline, 'no message about the paired translations')
+            QTest.qWait(10)
+
+    def rows(self):
+        return {item.source: (item.translate, item.flag) for item in app_state.packages_storage.model.items}
+
+    def test_opening_a_paired_mod_fills_it_from_the_translation_packages(self):
+        self.write('first.package', {'ENG_US': {1: 'Hello there', 2: 'Good night'}}, instance=1)
+        self.write('translation.package', {'VI_VN': {1: 'Xin ch\u00e0o'}}, instance=1)
+        self.write('second.package', {'ENG_US': {3: 'See you'}}, instance=2)
+        self.write('1_second_VI_VN.package', {'ENG_US': {3: 'H\u1eb9n g\u1eb7p l\u1ea1i'}}, instance=2)
+
+        messages = self.open_rows('first.package', 'second.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual(self.rows(), {
+            'Hello there': ('Xin ch\u00e0o', FLAG_VALIDATED),
+            'Good night': ('Good night', FLAG_UNVALIDATED),
+            'See you': ('H\u1eb9n g\u1eb7p l\u1ea1i', FLAG_VALIDATED),
+        })
+        self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
+
+        undo.restore()  # one step undoes the whole fill
+        self.assertEqual(self.rows()['Hello there'], ('Hello there', FLAG_UNVALIDATED))
+        self.assertEqual(self.rows()['See you'], ('See you', FLAG_UNVALIDATED))
+        self.assertFalse(undo.available)
+
+    def test_paired_translations_never_replace_an_existing_translation(self):
+        mod = self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'},
+                                         'VI_VN': {1: 'own text'}})
+        self.write('translation.package', {'VI_VN': {1: 'other', 2: 'other', 3: 'paired'}})
+        app_state.packages_storage.load([mod])
+        edited = next(item for item in app_state.packages_storage.model.items if item.source == 'Good night')
+        edited.translate, edited.flag = 'typed by hand', FLAG_VALIDATED
+
+        messages = self.open_rows('mod.package')
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Hello there': 'own text', 'Good night': 'typed by hand', 'See you': 'paired'})
+
+    def test_vanished_and_damaged_paired_files_are_named_and_the_mod_still_opens(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'See you'}})
+        vanished = self.write('vanished.package', {'VI_VN': {1: 'one'}})
+        damaged = self.write('damaged.package', {'VI_VN': {2: 'two'}})
+        self.write('good.package', {'VI_VN': {3: 'three'}})
+
+        def break_files():
+            os.remove(vanished)
+            with open(damaged, 'wb') as fp:
+                fp.write(b'broken')
+
+        messages = self.open_rows('mod.package', before_open=break_files)
+        self.wait_for_message(messages)
+
+        self.assertEqual({source: value[0] for source, value in self.rows().items()},
+                         {'Hello there': 'Hello there', 'Good night': 'Good night', 'See you': 'three'})
+        self.assertEqual(len(messages), 1)
+        self.assertIn('Filled 1 strings', messages[0])
+        self.assertIn('vanished.package', messages[0])
+        self.assertIn('damaged.package', messages[0])
+
+    def test_cancelled_load_says_the_translations_were_not_filled(self):
+        self.write('mod.package', {'ENG_US': ENGLISH})
+        self.write('translation.package', {'VI_VN': {1: 'one'}})
+
+        messages = self.open_rows('mod.package')
+        app_state.packages_storage.close()  # cancels the load that is still waiting to start
+        self.wait_for_message(messages)
+
+        self.assertEqual(app_state.packages_storage.model.items, [])
+        self.assertEqual(len(messages), 1)
+        self.assertIn('translation.package', messages[0])
 
 if __name__ == '__main__':
     unittest.main()

@@ -126,6 +126,11 @@ def _read_strings(path: str, source: str, destination: str, token: CancellationT
     return originals, fallback, translations
 
 
+def is_marked(path: str, destination: str) -> bool:
+    """Whether the file name says the package is a translation into the destination language."""
+    return '_' + destination.lower() in os.path.basename(path).lower()
+
+
 def _is_translated(original: str, translation: str) -> bool:
     return translation != original or not has_letters(original)
 
@@ -133,11 +138,10 @@ def _is_translated(original: str, translation: str) -> bool:
 def _build_rows(packages: list, destination: str) -> tuple:
     # "Save as package writes to the English slot" leaves the translation in the source slot;
     # the language in the file name is then the only way to tell it from an original.
-    marker = '_' + destination.lower()
     plain_keys = set()
     source_keys = set()  # keys that exist in the source language itself
     for _path, name, source, fallback, _translations, _error in packages:
-        if marker not in os.path.basename(name).lower():
+        if not is_marked(name, destination):
             source_keys.update(source)
             plain_keys.update(source or fallback)
 
@@ -145,7 +149,7 @@ def _build_rows(packages: list, destination: str) -> tuple:
     for path, name, source, fallback, translations, error in packages:
         originals = source or fallback
         other_language = False  # a translation pack for a language we are not scanning for
-        if marker in os.path.basename(name).lower() and not translations and not plain_keys.isdisjoint(originals):
+        if is_marked(name, destination) and not translations and not plain_keys.isdisjoint(originals):
             originals, translations = {}, originals
         elif not source and not source_keys.isdisjoint(fallback):
             originals, other_language = {}, True

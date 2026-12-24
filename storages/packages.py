@@ -578,21 +578,22 @@ class PackagesStorage(QObject):
         return False
 
     @staticmethod
-    def read_package(path):
+    def read_package(path, language: str = None, by_instance: bool = False):
+        """Strings of one language (the destination by default), by string id or (base instance, string id)."""
         if not os.path.exists(path):
             return {}
 
         table = {}
 
-        language_dest = config.value('translation', 'destination')
+        language = language or config.value('translation', 'destination')
 
         with DbpfPackage.read(path) as dbfile:
             for rid in dbfile.search_stbl():
-                if rid.language == language_dest:
+                if rid.language == language:
                     stbl = Stbl(rid=rid, value=dbfile[rid].content)
                     for sid, value in stbl.strings.items():
                         if value:
-                            table[sid] = value
+                            table[(rid.base_instance, sid) if by_instance else sid] = value
 
         return table
 

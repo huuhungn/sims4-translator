@@ -84,7 +84,7 @@ Open a package, choose a string, edit it in Translation Studio, check token warn
 
 ## Scan Your Mods Folder
 
-**File > Scan mod folder...** (`Ctrl+Shift+O`) checks every `.package` below a folder and shows how many strings each one has and how many are translated into your destination language: untranslated, partial, complete, no text, or unreadable. A translation kept in a separate package in the same folder tree is counted too, except packages saved with the experimental conflict-free mode: it renames the string tables, so they are not paired with their original. Search, filter and sort the list, then double-click a row or use **Open selected**. The scan only reads files.
+**File > Scan mod folder...** (`Ctrl+Shift+O`) checks every `.package` below a folder and shows how many strings each one has and how many are translated into your destination language: untranslated, partial, complete, no text, or unreadable. A translation kept in a separate package in the same folder tree is counted too, except packages saved with the experimental conflict-free mode: it renames the string tables, so they are not paired with their original. Search, filter and sort the list, then double-click a row or use **Open selected**. The scan only reads files. When the row of a mod you open was counted with such a separate translation, its untranslated strings are filled from it, as an import would do, in one undo step.
 
 ## A Quick Look
 

@@ -2,6 +2,7 @@
 
 import sys
 import pyperclip
+from functools import partial
 from pathlib import Path
 from PySide6.QtCore import Qt, QTimer, Slot
 from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QInputDialog, QMainWindow, QMenu, QMessageBox
@@ -13,7 +14,7 @@ from .edit_dialog import EditDialog
 from .options_dialog import OptionsDialog
 from .replace_dialog import ReplaceDialog
 from .export_dialog import ExportDialog
-from .import_dialog import ImportDialog
+from .import_dialog import ImportDialog, import_paired_translations
 from .translate_dialog import TranslateDialog
 from .release_validation_dialog import ReleaseValidationDialog
 from .mod_scan_dialog import ModScanDialog
@@ -929,10 +930,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         return True
 
     @staticmethod
-    def load(filename: str, added: bool = False):
+    def load(filename: str, added: bool = False, finished=None):
         if filename:
             def load_package():
-                app_state.packages_storage.load(filename, added, asynchronous=True)
+                handle = app_state.packages_storage.load(filename, added, asynchronous=True)
+                if finished:
+                    handle.finished.connect(finished)  # the task starts on the next turn of the event loop
 
             if not app_state.dictionaries_storage.loaded:
                 handle = app_state.dictionaries_storage.load(asynchronous=True)
@@ -970,7 +973,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             old.rescan()
         if self.__mod_scan_dialog.exec() == QDialog.DialogCode.Accepted:
-            self.load(self.__mod_scan_dialog.selected_paths, added=app_state.packages_storage.enabled)
+            pairs = self.__mod_scan_dialog.selected_pairs
+            options = {'finished': partial(self.__fill_paired_translations, pairs)} if pairs else {}
+            self.load(self.__mod_scan_dialog.selected_paths, added=app_state.packages_storage.enabled, **options)
+
+    def __fill_paired_translations(self, pairs: dict, cancelled: bool) -> None:
+        import_paired_translations(pairs, cancelled)
+        self.update_workspace_summary()
+        self.update_inspector_item(self.tableview.selected_item())
 
     def import_translation(self):
         filename = open_supported()

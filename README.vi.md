@@ -88,7 +88,7 @@ Bạn cần hỗ trợ? Hãy [báo lỗi hoặc góp ý](https://github.com/huuh
 
 ## Quét Thư Mục Mod
 
-**File > Quét thư mục mod...** (`Ctrl+Shift+O`) kiểm tra mọi tệp `.package` trong thư mục và cho biết mỗi tệp có bao nhiêu chuỗi, đã dịch sang ngôn ngữ đích bao nhiêu: chưa dịch, dịch một phần, đã dịch xong, không có văn bản, hoặc không đọc được. Bản dịch để trong package riêng ở cùng cây thư mục cũng được tính, trừ package lưu bằng chế độ thử nghiệm không xung đột (conflict-free, experimental): chế độ này đổi instance của bảng chuỗi nên không ghép được với bản gốc. Tìm, lọc, sắp xếp danh sách rồi nhấp đúp vào một dòng hoặc bấm **Mở mục đã chọn**. Việc quét chỉ đọc, không ghi gì vào thư mục.
+**File > Quét thư mục mod...** (`Ctrl+Shift+O`) kiểm tra mọi tệp `.package` trong thư mục và cho biết mỗi tệp có bao nhiêu chuỗi, đã dịch sang ngôn ngữ đích bao nhiêu: chưa dịch, dịch một phần, đã dịch xong, không có văn bản, hoặc không đọc được. Bản dịch để trong package riêng ở cùng cây thư mục cũng được tính, trừ package lưu bằng chế độ thử nghiệm không xung đột (conflict-free, experimental): chế độ này đổi instance của bảng chuỗi nên không ghép được với bản gốc. Tìm, lọc, sắp xếp danh sách rồi nhấp đúp vào một dòng hoặc bấm **Mở mục đã chọn**. Việc quét chỉ đọc, không ghi gì vào thư mục. Khi mở một mod mà dòng của nó được tính nhờ bản dịch để riêng như vậy, các chuỗi chưa dịch được điền từ bản đó giống như khi nhập bản dịch, và hoàn tác được trong một bước.
 
 ## Xem Nhanh Giao Diện
 

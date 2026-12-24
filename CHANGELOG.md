@@ -5,6 +5,7 @@
 ### Added
 
 - File > Scan mod folder... (Ctrl+Shift+O) lists every .package below a folder with its string count, translated count and status, counts translations kept in separate packages, and opens the selected ones. The scan only reads files. Idea and status rules from Rahl81/lingo@ffb0bdf (MIT).
+- Opening a mod from the scan also fills its untranslated strings from the separate translation packages the row names, marks them like an import, and undoes in one step.
 
 ### Fixed
 
