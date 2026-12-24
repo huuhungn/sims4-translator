@@ -1343,6 +1343,46 @@ Fehler:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Termbase für {locale}: {effective:,} effektive Begriff(e), {bundled:,} mitgelieferte, {user:,} Benutzerüberschreibung(en). Benutzerdatei: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>Glossar-ID (optional)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Gemini-API-Schlüssel</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Gemini-Modell</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>OpenAI-kompatibler API-Schlüssel</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>OpenAI-kompatible Basis-URL</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>OpenAI-kompatibles Modell</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Ollama-Basis-URL</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Ollama-Modell</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} Pack gelistet · {} bereit · {} gefunden · {} fehlen</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} Packs gelistet · {} bereit · {} gefunden · {} fehlen</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Fehler:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Bereit, passende Zeichenfolgen zu importieren.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Übersetzung importieren</translation>

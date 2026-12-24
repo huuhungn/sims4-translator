@@ -1343,6 +1343,46 @@ Lỗi:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Termbase cho {locale}: {effective:,} thuật ngữ hiệu lực, {bundled:,} đi kèm, {user:,} ghi đè người dùng. File người dùng: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID glossary (không bắt buộc)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Khóa API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Model Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Khóa API tương thích OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>Base URL tương thích OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Model tương thích OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Base URL Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Model Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} pack trong danh sách · {} sẵn sàng · {} tìm thấy · {} còn thiếu</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} pack trong danh sách · {} sẵn sàng · {} tìm thấy · {} còn thiếu</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Lỗi:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Sẵn sàng nhập các string khớp.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Nhập bản dịch</translation>

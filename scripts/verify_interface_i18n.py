@@ -67,6 +67,10 @@ DYNAMIC_INTERFACE_SOURCES |= {
         ),
         'ValidationCategory': ('Consistency',),
         'ValidationSeverity': ('All',),
+        'OptionsDialog': (
+            'DeepL API key', 'Optional glossary ID', 'Gemini API key', 'Gemini model', 'OpenAI-compatible API key',
+            'OpenAI-compatible base URL', 'OpenAI-compatible model', 'Ollama base URL', 'Ollama model',
+        ),
     }.items()
     for source in sources
 }

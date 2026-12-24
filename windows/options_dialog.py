@@ -287,8 +287,12 @@ class Model(QAbstractTableModel):
         ready = self.summary['ready']
         found = self.summary['found']
         missing = self.summary['missing']
-        label = 'pack' if total == 1 else 'packs'
-        return f'{total} {label} listed · {ready} ready · {found} found · {missing} missing'
+        template = interface.text(
+            'OptionsDialog',
+            '{} pack listed · {} ready · {} found · {} missing' if total == 1
+            else '{} packs listed · {} ready · {} found · {} missing',
+        )
+        return template.format(total, ready, found, missing)
 
 
 class PackStatusDelegate(QStyledItemDelegate):
@@ -503,6 +507,18 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.btn_path.setText(interface.text('OptionsDialog', 'Browse...'))
         self.txt_pack_search.setPlaceholderText(interface.text('OptionsDialog', 'Filter packs...'))
         self.__retranslate_pack_categories()
+        for field, source in (
+                (self.txt_deepl_key, 'DeepL API key'),
+                (self.txt_deepl_glossary_id, 'Optional glossary ID'),
+                (self.txt_gemini_key, 'Gemini API key'),
+                (self.cb_gemini_model, 'Gemini model'),
+                (self.txt_openai_key, 'OpenAI-compatible API key'),
+                (self.txt_openai_base_url, 'OpenAI-compatible base URL'),
+                (self.cb_openai_model, 'OpenAI-compatible model'),
+                (self.txt_ollama_base_url, 'Ollama base URL'),
+                (self.cb_ollama_model, 'Ollama model'),
+        ):
+            field.setPlaceholderText(interface.text('OptionsDialog', source))
         self.lbl_path_hint.setText(interface.text(
             'OptionsDialog',
             'Select the folder that contains Data, EP, GP, SP, and FP folders from your The Sims 4 installation.'

@@ -1343,6 +1343,46 @@ Errors:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Терминологическая база для {locale}: эффективных терминов {effective:,}, встроенных {bundled:,}, пользовательских замен {user:,}. Файл пользователя: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID глоссария (необязательно)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Ключ API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Модель Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Ключ API, совместимый с OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>Базовый URL, совместимый с OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Модель, совместимая с OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Базовый URL Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Модель Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>Наборов: {} · готово: {} · найдено: {} · нет: {}</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>Наборов: {} · готово: {} · найдено: {} · нет: {}</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Errors:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Готово к импорту совпадающих строк.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Импорт перевода</translation>

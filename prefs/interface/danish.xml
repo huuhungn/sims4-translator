@@ -1343,6 +1343,46 @@ Fejl:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Termbase for {locale}: {effective:,} effektive term(er), {bundled:,} indbyggede, {user:,} brugeroverskrivning(er). Brugerfil: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>Ordliste-id (valgfrit)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Gemini API-nøgle</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Gemini-model</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>OpenAI-kompatibel API-nøgle</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>OpenAI-kompatibel basis-URL</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>OpenAI-kompatibel model</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Ollama basis-URL</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Ollama-model</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} pakke vist · {} klar · {} fundet · {} mangler</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} pakker vist · {} klar · {} fundet · {} mangler</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Fejl:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Klar til at importere matchende strenge.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Importer oversættelse</translation>

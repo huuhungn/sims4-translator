@@ -1343,6 +1343,46 @@ Errors:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>{locale} 的術語庫：{effective:,} 個有效術語、{bundled:,} 個內建術語、{user:,} 個使用者覆寫。使用者檔案：{path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>詞彙表 ID（選填）</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Gemini API 金鑰</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Gemini 模型</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>OpenAI 相容 API 金鑰</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>OpenAI 相容基礎 URL</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>OpenAI 相容模型</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Ollama 基礎 URL</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Ollama 模型</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>列出 {} 個資料片 · 就緒 {} · 找到 {} · 缺少 {}</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>列出 {} 個資料片 · 就緒 {} · 找到 {} · 缺少 {}</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Errors:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>已準備好匯入相符的字串。</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>导入译本</translation>

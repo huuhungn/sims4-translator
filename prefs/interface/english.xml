@@ -1340,6 +1340,46 @@ Errors:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation />
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation />
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation />
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation />
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation />
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation />
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation />
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation />
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation />
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation />
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation />
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1516,6 +1556,10 @@ Errors:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation />
+    </string>
     <string>
       <source>Import translate</source>
       <translation />

@@ -1343,6 +1343,46 @@ Errori:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Base terminologica per {locale}: {effective:,} termine/i effettivi, {bundled:,} inclusi, {user:,} override utente. File utente: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID glossario (facoltativo)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Chiave API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Modello Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Chiave API compatibile con OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>URL di base compatibile con OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Modello compatibile con OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>URL di base Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Modello Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} pacchetto elencato · {} pronti · {} trovati · {} mancanti</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} pacchetti elencati · {} pronti · {} trovati · {} mancanti</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Errori:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Pronto a importare le stringhe corrispondenti.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Importa Traduzione</translation>

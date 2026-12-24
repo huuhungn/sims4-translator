@@ -1343,6 +1343,46 @@ Błędy:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Baza terminów dla {locale}: {effective:,} efektywnych terminów, {bundled:,} wbudowanych, {user:,} zastąpień użytkownika. Plik użytkownika: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID glosariusza (opcjonalnie)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Klucz API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Model Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Klucz API zgodny z OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>Bazowy URL zgodny z OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Model zgodny z OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>Bazowy URL Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Model Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>Pakiety: {} · gotowe: {} · znalezione: {} · brakujące: {}</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>Pakiety: {} · gotowe: {} · znalezione: {} · brakujące: {}</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Błędy:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Gotowe do importu pasujących ciągów.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Importuj tłumaczenia</translation>

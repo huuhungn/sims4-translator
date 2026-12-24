@@ -1343,6 +1343,46 @@ Erros:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Base terminológica para {locale}: {effective:,} termo(s) efetivo(s), {bundled:,} incluído(s), {user:,} substituição(ões) do usuário. Arquivo do usuário: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID de glossário (opcional)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Chave de API do Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Modelo do Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Chave de API compatível com OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>URL base compatível com OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Modelo compatível com OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>URL base do Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Modelo do Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} pacote listado · {} prontos · {} encontrados · {} ausentes</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} pacotes listados · {} prontos · {} encontrados · {} ausentes</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Erros:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Pronto para importar as strings correspondentes.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Importar tradução</translation>

@@ -1343,6 +1343,46 @@ Kesalahan:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Basis istilah untuk {locale}: {effective:,} istilah efektif, {bundled:,} bawaan, {user:,} override pengguna. File pengguna: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID glosarium (opsional)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Kunci API Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Model Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Kunci API kompatibel OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>URL dasar kompatibel OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Model kompatibel OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>URL dasar Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Model Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} paket ditampilkan · {} siap · {} ditemukan · {} hilang</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} paket ditampilkan · {} siap · {} ditemukan · {} hilang</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Kesalahan:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Siap mengimpor string yang cocok.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Impor terjemahan</translation>

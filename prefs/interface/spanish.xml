@@ -1343,6 +1343,46 @@ Errores:
       <source>Termbase for {locale}: {effective:,} effective term(s), {bundled:,} bundled, {user:,} user override(s). User file: {path}</source>
       <translation>Base terminológica para {locale}: {effective:,} término(s) efectivos, {bundled:,} incluidos, {user:,} reemplazo(s) de usuario. Archivo de usuario: {path}</translation>
     </string>
+    <string>
+      <source>Optional glossary ID</source>
+      <translation>ID de glosario (opcional)</translation>
+    </string>
+    <string>
+      <source>Gemini API key</source>
+      <translation>Clave de API de Gemini</translation>
+    </string>
+    <string>
+      <source>Gemini model</source>
+      <translation>Modelo de Gemini</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible API key</source>
+      <translation>Clave de API compatible con OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible base URL</source>
+      <translation>URL base compatible con OpenAI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible model</source>
+      <translation>Modelo compatible con OpenAI</translation>
+    </string>
+    <string>
+      <source>Ollama base URL</source>
+      <translation>URL base de Ollama</translation>
+    </string>
+    <string>
+      <source>Ollama model</source>
+      <translation>Modelo de Ollama</translation>
+    </string>
+    <string>
+      <source>{} pack listed · {} ready · {} found · {} missing</source>
+      <translation>{} paquete listado · {} listos · {} encontrados · {} ausentes</translation>
+    </string>
+    <string>
+      <source>{} packs listed · {} ready · {} found · {} missing</source>
+      <translation>{} paquetes listados · {} listos · {} encontrados · {} ausentes</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1519,6 +1559,10 @@ Errores:
     </string>
   </context>
   <context name="ImportDialog">
+    <string>
+      <source>Ready to import matching strings.</source>
+      <translation>Listo para importar las cadenas coincidentes.</translation>
+    </string>
     <string>
       <source>Import translate</source>
       <translation>Importar traducción</translation>
