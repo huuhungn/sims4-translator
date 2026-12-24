@@ -132,18 +132,33 @@ def is_marked(path: str, destination: str) -> bool:
     return '_' + destination.lower() in os.path.basename(path).lower()
 
 
-# Letters that, among the game's languages, only Vietnamese writes: a-breve, d-bar, o-horn, u-horn and U+1EA0-U+1EF9.
-# shortcut: Vietnamese only, and a string without any of them ("Con ma", "Bàn") counts as English; add a word
-# list if that undercounts real translations.
-_VIETNAMESE = re.compile('[\u0102\u0103\u0110\u0111\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]')
+# o-horn, u-horn and the tone-marked vowels (U+1EA0-U+1EF9) are written by Vietnamese only.
+_VIETNAMESE = re.compile('[\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]')
+# a-breve is also Romanian and d-bar also Croatian: they count only next to none of the letters below.
+_SHARED = re.compile('[\u0102\u0103\u0110\u0111]')
+# s and t with comma or cedilla, i-circumflex (Romanian); c, z and s with caron, c-acute (Croatian).
+_NOT_VIETNAMESE = re.compile('[\u0218\u0219\u015e\u015f\u021a\u021b\u0162\u0163\u00ce\u00ee'
+                             '\u010c\u010d\u0106\u0107\u017d\u017e\u0160\u0161]')
 
 
 def has_vietnamese(text: str) -> bool:
-    return bool(_VIETNAMESE.search(unicodedata.normalize('NFC', text)))
+    # shortcut: Vietnamese only, and a string without any of these letters ("Con ma", "Bàn") counts as English;
+    # add a word list if that undercounts real translations.
+    text = unicodedata.normalize('NFC', text)
+    return bool(_VIETNAMESE.search(text) or (_SHARED.search(text) and not _NOT_VIETNAMESE.search(text)))
+
+
+def _is_other_language(strings: dict) -> bool:
+    """Romanian or Croatian: their own letters are at least as common as the Vietnamese ones, not a few names."""
+    texts = [unicodedata.normalize('NFC', text) for text in strings.values()]
+    foreign = sum(1 for text in texts if _NOT_VIETNAMESE.search(text))
+    return 0 < foreign >= sum(1 for text in texts if _VIETNAMESE.search(text))
 
 
 def _is_vietnamese_file(strings: dict) -> bool:
     """Most of the text is Vietnamese. A few Vietnamese names do not make an English mod a translation."""
+    if _is_other_language(strings):
+        return False
     texts = [text for text in strings.values() if has_letters(text)]
     return sum(map(has_vietnamese, texts)) * 2 > len(texts)
 
@@ -182,7 +197,7 @@ def _build_rows(packages: list, destination: str) -> tuple:
         other_language = False  # a translation pack for a language we are not scanning for
         # Source-slot strings that are Vietnamese count as translated, one by one.
         counted = set()
-        if vietnamese:
+        if vietnamese and not _is_other_language(source):
             whole_file = name in translated_names  # its names and numbers need no translating
             counted = {key for key, text in source.items()
                        if has_vietnamese(text) or (whole_file and not has_letters(text))}

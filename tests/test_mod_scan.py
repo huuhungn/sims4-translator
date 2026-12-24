@@ -256,6 +256,20 @@ class ModScanTaskTests(ModFolderTestCase):
 
         self.assertRow(self.scan()['mod.package'], STATUS_UNTRANSLATED, 6, 0)
 
+    def test_romanian_and_croatian_are_not_vietnamese(self):
+        self.write('romanian.package', {'ENG_US': {1: 'Casă nouă', 2: 'Bucătărie mare', 3: 'Șemineu și masă'}}, 1)
+        self.write('croatian.package', {'ENG_US': {1: 'Također', 2: 'Čovjek i pas', 3: 'Đurđica'}}, 2)
+
+        rows = self.scan()
+
+        self.assertRow(rows['romanian.package'], STATUS_UNTRANSLATED, 3, 0)
+        self.assertRow(rows['croatian.package'], STATUS_UNTRANSLATED, 3, 0)
+
+    def test_a_foreign_name_does_not_disqualify_a_vietnamese_package(self):
+        self.write('saved.package', {'ENG_US': {1: 'Cảm ơn Igor Klobučar', 2: 'Ngủ ngon', 3: 'Đang ăn'}})
+
+        self.assertRow(self.scan()['saved.package'], STATUS_COMPLETE, 3, 3)
+
     def test_tables_that_cannot_be_decoded_are_unreadable(self):
         path = self.write('compression.package', {'ENG_US': ENGLISH})
         with open(path, 'r+b') as fp:
