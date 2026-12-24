@@ -42,3 +42,6 @@ used only to describe compatibility and intended use.
 The upstream README credits the original idea to xTranslator:
 
 https://www.nexusmods.com/skyrimspecialedition/mods/134
+
+The mod folder scan (`storages/mod_scan.py`) adapts its status rules and the pairing of separate translation
+packages from [Rahl81/lingo](https://github.com/Rahl81/lingo) (MIT), itself a fork of `voky1/sims4-translator`.

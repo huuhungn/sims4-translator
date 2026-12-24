@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+
+"""Scan a mod folder and count how much of each package is translated. Only reads files.
+
+Status rules and the pairing of separate translation packages are adapted from
+utils/mod_scan.py in Rahl81/lingo (MIT).
+"""
+
+import os
+import re
+from dataclasses import dataclass
+from typing import Tuple
+
+from packer.dbpf import DbpfPackage
+from packer.stbl import Stbl
+from utils.task_runner import CancellationToken, CancelledTask, TaskReporter
+
+STATUS_UNTRANSLATED = 'untranslated'
+STATUS_PARTIAL = 'partial'
+STATUS_COMPLETE = 'complete'
+STATUS_NO_TEXT = 'no_text'
+STATUS_UNREADABLE = 'unreadable'
+STATUSES = (STATUS_UNTRANSLATED, STATUS_PARTIAL, STATUS_COMPLETE, STATUS_NO_TEXT, STATUS_UNREADABLE)
+
+# Tokens and tags are removed before looking for letters.
+_NOT_TEXT = re.compile(r'\{[^{}]*\}|</?[a-zA-Z][^>]*>|&[a-zA-Z]+;|&#\d+;|\\n')
+_LETTER = re.compile(r'[^\W\d_]')
+
+
+@dataclass(frozen=True)
+class ModScanRequest:
+    folder: str
+    source_locale: str
+    destination_locale: str
+
+
+@dataclass(frozen=True)
+class ModScanRow:
+    path: str
+    name: str  # relative to the scanned folder
+    status: str
+    strings: int = 0
+    translated: int = 0
+    translations: Tuple[str, ...] = ()  # other packages that supplied translations
+    translation_file: bool = False
+    error: str = ''
+
+
+def has_letters(text: str) -> bool:
+    """False for tokens, numbers and one-word acronyms: they stay the same in every language."""
+    clean = _NOT_TEXT.sub('', text).strip()
+    if not _LETTER.search(clean):
+        return False
+    return not (len(clean.split()) == 1 and clean.isupper())
+
+
+def find_packages(folder: str, token: CancellationToken) -> list:
+    """All .package files below the folder. Linked folders are followed once, loops are not."""
+    try:
+        os.listdir(folder)  # os.walk hides the error for a missing or locked top folder
+    except OSError as e:  # the default text doubles every backslash in the path
+        raise OSError(f'{e.strerror}: {folder}') from e
+    top = os.path.normcase(os.path.realpath(folder))
+    seen = set()
+    found = []
+
+    for root, dirs, files in os.walk(folder, followlinks=True):
+        token.raise_if_cancelled()
+        real = os.path.normcase(os.path.realpath(root))
+        # A link to a parent of the scanned folder would pull in everything around it.
+        if real in seen or top.startswith(os.path.join(real, '')):
+            dirs[:] = []
+            continue
+        seen.add(real)
+        found.extend(os.path.join(root, name) for name in files if name.lower().endswith('.package'))
+
+    return sorted(found, key=str.lower)
+
+
+def _read_strings(path: str, source: str, destination: str, token: CancellationToken) -> tuple:
+    """(original strings, destination strings), keyed by (base instance, string id)."""
+    originals, fallback, translations = {}, {}, {}
+    fallback_locale = None
+
+    with DbpfPackage.read(path) as dbfile:
+        if dbfile.package.get_header() is None:
+            raise ValueError('Not a Sims 4 package.')
+
+        for rid in dbfile.search_stbl():
+            token.raise_if_cancelled()
+            language = rid.language
+            if language == destination:
+                target = translations
+            elif language == source:
+                target = originals
+            elif language and fallback_locale in (None, language):
+                # Without the source language the app opens the first other one, so count that one.
+                fallback_locale = language
+                target = fallback
+            else:
+                continue
+            for sid, text in Stbl(rid, dbfile[rid].content).strings.items():
+                if text:
+                    target[(rid.base_instance, sid)] = text
+
+    return originals or fallback, translations
+
+
+def _is_translated(original: str, translation: str) -> bool:
+    return translation != original or not has_letters(original)
+
+
+def _build_rows(packages: list, destination: str) -> tuple:
+    # "Save as package writes to the English slot" leaves the translation in the source slot;
+    # the language in the file name is then the only way to tell it from an original.
+    marker = '_' + destination.lower()
+    plain_keys = set()
+    for _path, name, originals, _translations, _error in packages:
+        if marker not in os.path.basename(name).lower():
+            plain_keys.update(originals)
+
+    packages = [
+        (path, name, {}, originals, error)
+        if (marker in os.path.basename(name).lower() and not translations and not plain_keys.isdisjoint(originals))
+        else (path, name, originals, translations, error)
+        for path, name, originals, translations, error in packages
+    ]
+
+    # shortcut: pairs by table instance and string id, so the experimental save that renames
+    # instances is not recognised. Match on string id alone if users need that.
+    index = {}
+    all_originals = set()
+    for _path, name, originals, translations, _error in packages:
+        all_originals.update(originals)
+        for key, text in translations.items():
+            index.setdefault(key, []).append((text, name))
+
+    rows = []
+    for path, name, originals, translations, error in packages:
+        if error:
+            rows.append(ModScanRow(path, name, STATUS_UNREADABLE, error=error))
+        elif originals:
+            translated = 0
+            used = set()
+            for key, original in originals.items():
+                if key in translations and _is_translated(original, translations[key]):
+                    translated += 1
+                    continue
+                for text, other in index.get(key, ()):
+                    if other != name and _is_translated(original, text):
+                        translated += 1
+                        used.add(other)
+                        break
+            if translated == len(originals):
+                status = STATUS_COMPLETE
+            else:
+                status = STATUS_PARTIAL if translated else STATUS_UNTRANSLATED
+            rows.append(ModScanRow(path, name, status, len(originals), translated, tuple(sorted(used))))
+        elif not all_originals.isdisjoint(translations):
+            rows.append(ModScanRow(path, name, STATUS_NO_TEXT, translation_file=True))
+        elif translations:
+            rows.append(ModScanRow(path, name, STATUS_COMPLETE, len(translations), len(translations)))
+        else:
+            rows.append(ModScanRow(path, name, STATUS_NO_TEXT))
+
+    return tuple(rows)
+
+
+def scan_mod_folder_task(
+        token: CancellationToken,
+        reporter: TaskReporter,
+        request: ModScanRequest
+) -> Tuple[ModScanRow, ...]:
+    source = request.source_locale
+    if source == request.destination_locale:
+        source = 'ENG_US'
+
+    paths = find_packages(request.folder, token)
+    packages = []
+
+    for number, path in enumerate(paths, 1):
+        token.raise_if_cancelled()
+        name = os.path.relpath(path, request.folder)
+        reporter.progress(number, len(paths), name)
+        try:
+            originals, translations = _read_strings(path, source, request.destination_locale, token)
+            packages.append((path, name, originals, translations, ''))
+        except CancelledTask:
+            raise
+        except Exception as e:  # one damaged package must not stop the scan
+            packages.append((path, name, {}, {}, str(e) or type(e).__name__))
+
+    return _build_rows(packages, request.destination_locale)
