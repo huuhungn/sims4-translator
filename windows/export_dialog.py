@@ -360,9 +360,10 @@ class ExportDialog(QDialog, Ui_ExportDialog):
         self.__validation_handle = self.__runner.start(
             validate_release_task,
             request,
-            job_name=f'Validating release: Export {self.__export_name()}'
+            job_name=(f'{interface.text("MainWindow", "Validating release")}: '
+                      f'{interface.text("ExportDialog", "Export")} {self.__export_name()}')
         )
-        self.__set_busy(True, 'Validating release...')
+        self.__set_busy(True, interface.text('MainWindow', 'Validating release') + '...')
         self.__validation_handle.result.connect(
             lambda report, handle=self.__validation_handle: self.__validation_result(report, handle)
         )

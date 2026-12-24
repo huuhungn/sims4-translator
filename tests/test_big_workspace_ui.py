@@ -1492,6 +1492,38 @@ class WorkspaceProShellTests(unittest.TestCase):
         finally:
             close_widget(window)
 
+    def test_low_window_shows_either_the_preview_or_the_open_jobs_drawer(self):
+        expanded = config.value('view', 'activity_expanded')
+        config.set_value('view', 'activity_expanded', True)
+        window = MainWindow()
+        body = window.activity_drawer.body
+        try:
+            window.resize(900, 620)
+            window.show()
+            app().processEvents()
+            self.assertFalse(body.isHidden())
+
+            window.update_inspector_item(record())
+            app().processEvents()
+            self.assertFalse(window.selection_preview.isHidden())
+            self.assertTrue(body.isHidden())
+            self.assertTrue(config.value('view', 'activity_expanded'))
+
+            window.activity_drawer.toggle_button.click()
+            app().processEvents()
+            self.assertTrue(window.selection_preview.isHidden())
+            self.assertFalse(body.isHidden())
+
+            window.toggle_selection_preview()
+            self.assertTrue(body.isHidden())
+            window.resize(1280, 800)
+            app().processEvents()
+            self.assertFalse(window.selection_preview.isHidden())
+            self.assertFalse(body.isHidden())
+        finally:
+            config.set_value('view', 'activity_expanded', expanded)
+            close_widget(window)
+
     def test_selection_bar_populates_from_record_without_mutating_it(self):
         window = MainWindow()
         item = record()

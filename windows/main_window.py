@@ -366,16 +366,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             col.retranslate()
 
         self.update_workspace_summary()
+        self.__setup_advanced_search_modes()
         self.__sync_search_mode_label()
         self.__filter_density_current = None
         self.__update_command_bar_density()
         self.__apply_workspace_density(force=True)
 
     def __setup_advanced_search_modes(self):
-        if self.advanced_search_mode.count():
-            return
-
-        for label, mode in (
+        filled = self.advanced_search_mode.count() > 0
+        for i, (label, mode) in enumerate((
                 ('Hybrid', SEARCH_IN_ALL),
                 ('Contains', SEARCH_CONTAINS),
                 ('Exact', SEARCH_EXACT),
@@ -383,8 +382,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 ('Ends with', SEARCH_ENDS_WITH),
                 ('Regex', SEARCH_REGEX),
                 ('ID equals', SEARCH_IN_ID),
-        ):
-            self.advanced_search_mode.addItem(interface.text('SearchMode', label), mode)
+        )):
+            text = interface.text('SearchMode', label)
+            if filled:
+                self.advanced_search_mode.setItemText(i, text)
+            else:
+                self.advanced_search_mode.addItem(text, mode)
 
     def __toggle_advanced_search(self, checked: bool):
         self.advanced_search_panel.setVisible(checked)
@@ -608,6 +611,13 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             'MainWindow',
             'Collapse preview' if self.__selection_preview_expanded else 'Expand preview'
         ))
+        # A low window has no room for table rows below both the preview and the open jobs drawer.
+        # The saved drawer setting is kept: the drawer opens again with the room.
+        self.activity_drawer.set_expanded(
+            config.value('view', 'activity_expanded') is not False and not self.__preview_needs_drawer_room())
+
+    def __preview_needs_drawer_room(self):
+        return self.height() < 720 and not self.selection_preview.isHidden()
 
     def toggle_selection_preview(self):
         self.__selection_preview_expanded = not self.__selection_preview_expanded
@@ -628,6 +638,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def __activity_expanded_changed(self, expanded):
         config.set_value('view', 'activity_expanded', expanded)
         config.save()
+        if expanded and self.__preview_needs_drawer_room():
+            self.toggle_selection_preview()
 
     def __sync_workspace_panels(self):
         self.__workspace_panels_updating = True

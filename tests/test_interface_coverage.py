@@ -8,11 +8,15 @@ from unittest.mock import patch
 
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
+from PySide6.QtGui import QFontMetrics
 from PySide6.QtWidgets import QAbstractButton, QApplication, QGroupBox, QLabel, QLineEdit, QTabWidget
 
+from main import load_application_fonts
 from scripts import visual_i18n_smoke as smoke
 from singletons.interface import interface
 from singletons.state import app_state
+from themes.stylesheet import stylesheet
+from utils.constants import COLUMN_MAIN_FLAG
 from utils.task_runner import TaskProgress
 from windows.edit_dialog import EditDialog
 from windows.export_dialog import ExportDialog
@@ -152,6 +156,32 @@ class InterfaceCoverageTests(unittest.TestCase):
         painted = {call.args for call in badges.text.call_args_list}
         for status in ('Untranslated', 'Needs review', 'Approved', 'Draft', 'Edited'):
             self.assertIn(('Status', status), painted)
+
+    def test_language_switch_updates_the_search_modes_and_every_status_badge_fits(self):
+        self.addCleanup(app().setStyleSheet, app().styleSheet())
+        self.addCleanup(app_state.set_tableview, app_state.tableview)
+        load_application_fonts()
+        app().setStyleSheet(stylesheet())
+        smoke.configure_synthetic_workspace()
+        window = MainWindow()
+        window.show()
+        app().processEvents()
+        mode = window.advanced_search_mode
+        values = [mode.itemData(i) for i in range(mode.count())]
+        metrics = QFontMetrics(window.tableview.font())
+        room = window.tableview.columnWidth(COLUMN_MAIN_FLAG) - 16  # the badge keeps 8 px on each side
+        cut = []
+        for path in sorted((smoke.ROOT / 'prefs' / 'interface').glob('*.xml')):
+            with smoke.active_interface(path.stem):
+                window.retranslate()
+                self.assertEqual(mode.itemText(1), interface.text('SearchMode', 'Contains'), path.stem)
+                for status in ('Untranslated', 'Needs review', 'Approved', 'Draft', 'Edited'):
+                    text = interface.text('Status', status)
+                    if metrics.horizontalAdvance(text) > room:
+                        cut.append((path.stem, text, metrics.horizontalAdvance(text), room))
+        self.assertEqual([mode.itemData(i) for i in range(mode.count())], values)
+        self.assertEqual(cut, [])
+        smoke.close_widgets((('main', window),))
 
 
 if __name__ == '__main__':

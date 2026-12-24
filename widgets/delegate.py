@@ -317,13 +317,10 @@ class HeaderProxy(QProxyStyle):
             sort_option = option.sortIndicator
             rect = option.rect
 
-            text_width = option.fontMetrics.horizontalAdvance(option.text)
-            text_height = option.fontMetrics.height()
-            text_rect = QRect(rect.left() + (rect.width() - text_width) / 2,
-                              rect.top() + 1 + (rect.height() - text_height) / 2,
-                              text_width, text_height)
             painter.setPen(self.text_color)
-            painter.drawText(text_rect, option.text)
+            # Not a box of the measured width: at 125% scale it can be a pixel short and drop the last word.
+            painter.drawText(rect.translated(0, 1),
+                             Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextSingleLine, option.text)
 
             sort_icon = None
             if sort_option == QStyleOptionHeader.SortIndicator.SortDown:

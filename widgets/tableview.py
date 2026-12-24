@@ -90,7 +90,7 @@ class QMainTableView(AbstractTableView):
         self.setColumnWidth(COLUMN_MAIN_GROUP, 92)
         self.setColumnWidth(COLUMN_MAIN_SOURCE, 360)
         self.setColumnWidth(COLUMN_MAIN_COMMENT, 175)
-        self.setColumnWidth(COLUMN_MAIN_FLAG, 118)
+        self.setColumnWidth(COLUMN_MAIN_FLAG, 142)
 
         self.setColumnHidden(0, True)
 

@@ -175,7 +175,7 @@
     </string>
     <string>
       <source>ID</source>
-      <translation>Ausweis</translation>
+      <translation>ID</translation>
     </string>
     <string>
       <source>Status</source>
@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Offen</translation>
+      <translation>Öffnen</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -461,7 +461,7 @@
     </string>
     <string>
       <source>Release QA</source>
-      <translation>Geben Sie die Qualitätssicherung frei</translation>
+      <translation>Release-Prüfung</translation>
     </string>
     <string>
       <source>Reset</source>
@@ -1773,7 +1773,7 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Klar</translation>
+      <translation>Leeren</translation>
     </string>
     <string>
       <source>Done</source>

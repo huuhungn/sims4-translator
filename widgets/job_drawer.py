@@ -76,9 +76,10 @@ class JobRow(QFrame):
     def event(self, event) -> bool:
         # An explicit minimum height replaces the layout's own, so it has to follow the content
         # or the scroll area squeezes the row until the title and detail overlap.
-        if event.type() == QEvent.Type.LayoutRequest:
+        handled = super().event(event)
+        if event.type() in (QEvent.Type.LayoutRequest, QEvent.Type.Show, QEvent.Type.StyleChange):
             self.setMinimumHeight(max(self.MINIMUM_HEIGHT, self.sizeHint().height()))
-        return super().event(event)
+        return handled
 
     def cancel(self) -> None:
         if self.handle:

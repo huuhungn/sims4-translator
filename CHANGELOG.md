@@ -23,6 +23,8 @@
 - Rows in the recent jobs drawer are no longer squashed into each other when the window is short, and the drawer and the provider list no longer paint a white or grey strip behind their content.
 - Pill-shaped buttons and badges are rounded again instead of square, keyboard focus is visible on filter chips, tool buttons, check boxes, radio buttons and tabs, and the compiled stylesheet matches resources/theme.qss again.
 - The sort arrow above the column header is no longer a clipped mark, the filter chips share one width, the pack summary in Options is no longer cut off, the translate dialog options no longer overlap, and disabled text is no longer drawn twice.
+- In a window lower than 720 pixels, the text preview and the open jobs drawer no longer cover each other: opening one closes the other, and the drawer returns when there is room.
+- Changing the interface language also updates the list of search modes, and a column header keeps its last word at 125% scale.
 
 ## Version 2.3.9 - 2026-12-12
 
