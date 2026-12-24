@@ -87,6 +87,10 @@ class DamagedInputTests(unittest.TestCase):
         with DbpfPackage.read(self.package(self.cut)) as dbfile, self.assertRaises(ValueError):
             dbfile.search_stbl()
 
+    def test_package_cut_before_its_index_is_refused(self):
+        with DbpfPackage.read(self.package(lambda data: data[:100])) as dbfile, self.assertRaises(ValueError):
+            dbfile.search_stbl()
+
     @staticmethod
     def cut(data):
         return data[:-20]
@@ -117,6 +121,25 @@ class DamagedInputTests(unittest.TestCase):
         with open(path, 'rb') as fp:
             self.assertEqual(fp.read(), before)
         self.assertFalse(os.path.exists(path + '.backup') or os.path.exists(path + '.tmp'))
+
+    def test_second_save_with_backup_keeps_the_first_backup(self):
+        path = self.package()
+        with open(path, 'rb') as fp:
+            before = fp.read()
+        for _ in range(2):
+            finalize_package_task(CancellationToken(), SilentReporter(),
+                                  FinalizePackageRequest(path, path, (), True, 'ENG_US', ''))
+        with open(path + '.backup', 'rb') as fp:
+            self.assertEqual(fp.read(), before)
+        self.assertTrue(os.path.exists(path + '.backup2'))
+
+    def test_damaged_stbl_file_is_reported(self):
+        path = os.path.splitext(self.package())[0] + '.stbl'
+        with open(path, 'wb') as fp:
+            fp.write(b'STBL\x05\x00\x00' + b'\xff' * 30)
+        request = PackageLoadRequest((path,), (), (), DictionarySnapshot(), False, True, False, '{}')
+        result = load_packages_task(CancellationToken(), SilentReporter(), request)
+        self.assertEqual((len(result.damaged), result.empty), (1, ()))
 
     def test_dictionary_worker_always_reports_the_end(self):
         path = self.package(self.cut)

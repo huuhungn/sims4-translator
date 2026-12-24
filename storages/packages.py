@@ -269,12 +269,11 @@ class PackagesStorage(QObject):
         elif result.loaded:
             self.model.layoutChanged.emit()
 
-        if result.empty or result.damaged:
-            if result.damaged:
-                names = "\n".join(result.empty + result.damaged)
-                window_signals.message.emit(
-                    interface.text('Messages', 'Not found text records in following files:') + "\n\n{}".format(names))
-            elif file_count == 1:
+        if result.damaged:
+            window_signals.message.emit("\n".join(result.damaged))
+
+        if result.empty:
+            if file_count == 1:
                 window_signals.message.emit(interface.text('Messages', 'Not found text records in this file!'))
             elif file_count == len(result.empty):
                 window_signals.message.emit(interface.text('Messages', 'Not found text records in this files!'))

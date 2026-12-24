@@ -28,8 +28,10 @@ class Packer:
 
     @seek.setter
     def seek(self, val):
-        if self.writable or val <= self.raw_len:
-            self.raw.seek(val)
+        if not self.writable and val > self.raw_len:
+            # Staying where we are would read unrelated bytes as if they were the requested data.
+            raise ValueError('Damaged file: it ends before the data it points to.')
+        self.raw.seek(val)
 
     @contextlib.contextmanager
     def at(self, pos):

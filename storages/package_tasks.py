@@ -342,6 +342,16 @@ def save_package_task(
     return SavePackageResult(path=request.path, resource_count=len(stbl))
 
 
+def _free_backup_path(path: str) -> str:
+    """Never overwrite an earlier backup: it may be the only copy of the original package."""
+    backup = path + '.backup'
+    number = 2
+    while os.path.exists(backup):
+        backup = f'{path}.backup{number}'
+        number += 1
+    return backup
+
+
 def finalize_package_task(
         token: CancellationToken,
         reporter: TaskReporter,
@@ -363,7 +373,7 @@ def finalize_package_task(
 
     is_temp = False
     if request.backup and source_path.lower() == target_path.lower():
-        source_path = source_path + '.backup'
+        source_path = _free_backup_path(source_path)
         os.rename(request.source_path, source_path)
     else:
         source_path = create_temporary_copy(source_path)
@@ -412,10 +422,10 @@ def finalize_package_task(
             outpkg.close()
         if is_temp:
             pathlib.Path(source_path).unlink(missing_ok=True)
-        elif not committed:
-            os.replace(source_path, request.source_path)  # give the untouched package its name back
         if not committed:
             pathlib.Path(target_temp_path).unlink(missing_ok=True)
+            if not is_temp:
+                os.replace(source_path, request.source_path)  # give the untouched package its name back
 
     return FinalizePackageResult(source_path=request.source_path, target_path=target_path, resource_count=resource_count)
 

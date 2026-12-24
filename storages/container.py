@@ -176,6 +176,8 @@ class Container:
                 for sid, source in stbl.strings.items():
                     line += 1
                     items.append((rid, sid, source, source, '', line, line))
+        except ValueError:  # damaged table: the loader reports the reason
+            raise
         except (IOError, OSError, Exception):
             return []
 
@@ -274,6 +276,8 @@ class Container:
                     line += 1
                     items.append((rid, sid, source, source, '', line, line))
 
+        except ValueError:  # damaged table: the loader reports the reason
+            raise
         except (IOError, OSError, Exception):
             return []
 
