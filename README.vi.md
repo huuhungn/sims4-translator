@@ -90,6 +90,8 @@ Bạn cần hỗ trợ? Hãy [báo lỗi hoặc góp ý](https://github.com/huuh
 
 **File > Quét thư mục mod...** (`Ctrl+Shift+O`) kiểm tra mọi tệp `.package` trong thư mục và cho biết mỗi tệp có bao nhiêu chuỗi, đã dịch sang ngôn ngữ đích bao nhiêu: chưa dịch, dịch một phần, đã dịch xong, không có văn bản, hoặc không đọc được. Bản dịch để trong package riêng ở cùng cây thư mục cũng được tính, trừ package lưu bằng chế độ thử nghiệm không xung đột (conflict-free, experimental): chế độ này đổi instance của bảng chuỗi nên không ghép được với bản gốc. Tìm, lọc, sắp xếp danh sách rồi nhấp đúp vào một dòng hoặc bấm **Mở mục đã chọn**. Việc quét chỉ đọc, không ghi gì vào thư mục. Khi mở một mod mà dòng của nó được tính nhờ bản dịch để riêng như vậy, các chuỗi chưa dịch được điền từ bản đó, được đánh dấu cần duyệt và hoàn tác được trong một bước. Hãy xem lại các chuỗi này: tệp dịch có thể cũ hơn mod và còn sót tiếng Anh cũ. Giới hạn đã biết: khi ngôn ngữ đích là tiếng Việt, bản dịch có sẵn trong ô tiếng Anh của chính mod cũng bị thay nếu không có chữ cái nào chỉ tiếng Việt dùng; chuỗi trùng cả mã lẫn nội dung với một mod đã mở trước đó chỉ thuộc về mod kia, nên không được điền, trừ khi mod kia cũng có bản dịch ghép đôi. Khi ngôn ngữ đích là tiếng Việt, bản dịch lưu vào ô tiếng Anh mà tên tệp không có `_VI_VN` vẫn được nhận ra nhờ các chữ cái chỉ tiếng Việt dùng; chuỗi không có chữ nào như vậy vẫn bị tính là chưa dịch.
 
+![Bảng quét thư mục mod với trạng thái dịch của từng package](docs/assets/readme/vi/mod-scan.png)
+
 ## Xem Nhanh Giao Diện
 
 ### Workspace dạng bảng
