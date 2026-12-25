@@ -55,7 +55,7 @@
     </string>
     <string>
       <source>Draft</source>
-      <translation>吃水</translation>
+      <translation>草稿</translation>
     </string>
     <string>
       <source>Needs Review</source>
@@ -417,7 +417,7 @@
     </string>
     <string>
       <source>Export</source>
-      <translation>出口</translation>
+      <translation>匯出</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -425,7 +425,7 @@
     </string>
     <string>
       <source>Import</source>
-      <translation>進口</translation>
+      <translation>匯入</translation>
     </string>
     <string>
       <source>Instance</source>
@@ -1765,7 +1765,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Cancelled</source>
-      <translation>取消</translation>
+      <translation>已取消</translation>
     </string>
     <string>
       <source>Cancelling...</source>
@@ -1805,7 +1805,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Queued</source>
-      <translation>排隊</translation>
+      <translation>排隊中</translation>
     </string>
     <string>
       <source>Recent jobs</source>
@@ -1813,7 +1813,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Running</source>
-      <translation>跑步</translation>
+      <translation>執行中</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1821,11 +1821,11 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Started</source>
-      <translation>開始</translation>
+      <translation>已開始</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>工作</translation>
+      <translation>處理中</translation>
     </string>
     <string>
       <source>active background job(s)</source>

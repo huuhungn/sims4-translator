@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Ouvert</translation>
+      <translation>Ouvrir</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -1813,7 +1813,7 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Courir</translation>
+      <translation>En cours</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1825,7 +1825,7 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Travailler</translation>
+      <translation>En cours</translation>
     </string>
     <string>
       <source>active background job(s)</source>

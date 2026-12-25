@@ -1813,7 +1813,7 @@ Após este lote: cerca de {after:,} caracteres ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Correndo</translation>
+      <translation>Em execução</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1825,7 +1825,7 @@ Após este lote: cerca de {after:,} caracteres ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Trabalhando</translation>
+      <translation>Processando</translation>
     </string>
     <string>
       <source>active background job(s)</source>

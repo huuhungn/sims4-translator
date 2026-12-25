@@ -401,7 +401,7 @@
     </string>
     <string>
       <source>Approve</source>
-      <translation>Menyetujui</translation>
+      <translation>Setujui</translation>
     </string>
     <string>
       <source>Approve all translations</source>
@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>Menganggur</translation>
+      <translation>Siaga</translation>
     </string>
     <string>
       <source>Import</source>
@@ -1773,7 +1773,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Jelas</translation>
+      <translation>Bersihkan</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1793,7 +1793,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Idle</source>
-      <translation>Menganggur</translation>
+      <translation>Siaga</translation>
     </string>
     <string>
       <source>Jobs</source>
@@ -1805,7 +1805,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Queued</source>
-      <translation>Mengantri</translation>
+      <translation>Dalam antrean</translation>
     </string>
     <string>
       <source>Recent jobs</source>
@@ -1813,7 +1813,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Berlari</translation>
+      <translation>Berjalan</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1825,7 +1825,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Bekerja</translation>
+      <translation>Memproses</translation>
     </string>
     <string>
       <source>active background job(s)</source>

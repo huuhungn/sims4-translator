@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>Простой</translation>
+      <translation>Ожидание</translation>
     </string>
     <string>
       <source>Import</source>
@@ -1793,7 +1793,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Idle</source>
-      <translation>Простой</translation>
+      <translation>Ожидание</translation>
     </string>
     <string>
       <source>Jobs</source>
@@ -1813,7 +1813,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Running</source>
-      <translation>Бег</translation>
+      <translation>Выполняется</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1821,11 +1821,11 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Started</source>
-      <translation>Началось</translation>
+      <translation>Запущено</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Работаю</translation>
+      <translation>Обработка</translation>
     </string>
     <string>
       <source>active background job(s)</source>

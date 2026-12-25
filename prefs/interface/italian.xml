@@ -401,7 +401,7 @@
     </string>
     <string>
       <source>Approve</source>
-      <translation>Approvare</translation>
+      <translation>Approva</translation>
     </string>
     <string>
       <source>Approve all translations</source>
@@ -417,7 +417,7 @@
     </string>
     <string>
       <source>Export</source>
-      <translation>Esportazione</translation>
+      <translation>Esporta</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Aperto</translation>
+      <translation>Apri</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -1773,7 +1773,7 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Chiaro</translation>
+      <translation>Cancella</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1813,7 +1813,7 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Correre</translation>
+      <translation>In esecuzione</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1825,7 +1825,7 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Funzionante</translation>
+      <translation>In corso</translation>
     </string>
     <string>
       <source>active background job(s)</source>

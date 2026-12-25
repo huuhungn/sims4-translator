@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>inactivo</translation>
+      <translation>Inactivo</translation>
     </string>
     <string>
       <source>Import</source>
@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Abierto</translation>
+      <translation>Abrir</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -1773,15 +1773,15 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Clear</source>
-      <translation>Borrar</translation>
+      <translation>Limpiar</translation>
     </string>
     <string>
       <source>Done</source>
-      <translation>hecho</translation>
+      <translation>Hecho</translation>
     </string>
     <string>
       <source>Error</source>
-      <translation>error</translation>
+      <translation>Error</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
@@ -1793,7 +1793,7 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Idle</source>
-      <translation>inactivo</translation>
+      <translation>Inactivo</translation>
     </string>
     <string>
       <source>Jobs</source>
@@ -1813,7 +1813,7 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Running</source>
-      <translation>corriendo</translation>
+      <translation>En curso</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1821,11 +1821,11 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Started</source>
-      <translation>iniciado</translation>
+      <translation>Iniciado</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>trabajando</translation>
+      <translation>Procesando</translation>
     </string>
     <string>
       <source>active background job(s)</source>

@@ -1813,7 +1813,7 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Løb</translation>
+      <translation>Kører</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1821,7 +1821,7 @@ Efter denne batch: ca. {after:,} tegn ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Started</source>
-      <translation>Startede</translation>
+      <translation>Startet</translation>
     </string>
     <string>
       <source>Working</source>

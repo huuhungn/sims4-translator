@@ -1765,11 +1765,11 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     </string>
     <string>
       <source>Cancelled</source>
-      <translation>Abgesagt</translation>
+      <translation>Abgebrochen</translation>
     </string>
     <string>
       <source>Cancelling...</source>
-      <translation>Stornierung...</translation>
+      <translation>Wird abgebrochen...</translation>
     </string>
     <string>
       <source>Clear</source>
@@ -1813,7 +1813,7 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Laufen</translation>
+      <translation>Läuft</translation>
     </string>
     <string>
       <source>Show jobs</source>
@@ -1825,7 +1825,7 @@ Nach diesem Stapel: etwa {after:,} Zeichen ({percent:.1f} %).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Arbeiten</translation>
+      <translation>Wird bearbeitet</translation>
     </string>
     <string>
       <source>active background job(s)</source>
