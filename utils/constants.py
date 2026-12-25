@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-APP_VERSION = '2.3.9'
+APP_VERSION = '2.4.0'
 APP_RELEASE_CANDITATE = False
 DICTIONARY_VERSION = 4
 
