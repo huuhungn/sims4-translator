@@ -545,7 +545,7 @@
     </string>
     <string>
       <source>draft</source>
-      <translation>草案</translation>
+      <translation>草稿</translation>
     </string>
     <string>
       <source>needs review</source>
@@ -1785,11 +1785,11 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>完成：前台工作</translation>
+      <translation>完成：前台作業</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>隱藏職位</translation>
+      <translation>隱藏作業</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -1797,7 +1797,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>工作機會</translation>
+      <translation>作業</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
@@ -1809,7 +1809,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>最近的工作</translation>
+      <translation>最近的作業</translation>
     </string>
     <string>
       <source>Running</source>
@@ -1817,7 +1817,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>顯示職位</translation>
+      <translation>顯示作業</translation>
     </string>
     <string>
       <source>Started</source>

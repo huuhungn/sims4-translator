@@ -64,6 +64,8 @@ class BuildWindowsScriptTests(unittest.TestCase):
             'python scripts\\verify_interface_i18n.py --all --version 2.4.0 --strict-empty --strict-missing',
             script,
         )
+        self.assertIn('python scripts\\visual_i18n_smoke.py --languages english brasil chinese danish french german indonesian italian polish russian spanish ukrainian vietnamese --version 2.4.0 --strict-layout', script)
+        self.assertIn('python scripts\\visual_i18n_smoke.py --pseudo --version 2.4.0 --strict-layout', script)
         self.assertIn('git diff --check', script)
 
     def test_release_check_keeps_gui_output_requirement_outside_clean_build(self):

@@ -545,7 +545,7 @@
     </string>
     <string>
       <source>draft</source>
-      <translation>проект</translation>
+      <translation>чернетка</translation>
     </string>
     <string>
       <source>needs review</source>
@@ -1789,7 +1789,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Приховати робочі місця</translation>
+      <translation>Приховати завдання</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -1797,7 +1797,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Вакансії</translation>
+      <translation>Завдання</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
@@ -1809,7 +1809,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Останні вакансії</translation>
+      <translation>Останні завдання</translation>
     </string>
     <string>
       <source>Running</source>
@@ -1817,7 +1817,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Показати робочі місця</translation>
+      <translation>Показати завдання</translation>
     </string>
     <string>
       <source>Started</source>

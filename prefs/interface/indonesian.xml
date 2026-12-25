@@ -1785,11 +1785,11 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Selesai: pekerjaan latar depan</translation>
+      <translation>Selesai: tugas latar depan</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Sembunyikan pekerjaan</translation>
+      <translation>Sembunyikan tugas</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -1797,11 +1797,11 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Pekerjaan</translation>
+      <translation>Tugas</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
-      <translation>Tidak ada pekerjaan latar belakang yang aktif.</translation>
+      <translation>Tidak ada tugas latar belakang yang aktif.</translation>
     </string>
     <string>
       <source>Queued</source>
@@ -1809,7 +1809,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Pekerjaan terkini</translation>
+      <translation>Tugas terbaru</translation>
     </string>
     <string>
       <source>Running</source>
@@ -1817,7 +1817,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Tunjukkan pekerjaan</translation>
+      <translation>Tampilkan tugas</translation>
     </string>
     <string>
       <source>Started</source>
@@ -1829,7 +1829,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>active background job(s)</source>
-      <translation>pekerjaan latar belakang aktif</translation>
+      <translation>tugas latar belakang aktif</translation>
     </string>
     <string>
       <source>Finished</source>

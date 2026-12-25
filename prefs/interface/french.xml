@@ -1785,7 +1785,7 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Terminé : travail de premier plan</translation>
+      <translation>Terminé : tâche de premier plan</translation>
     </string>
     <string>
       <source>Hide jobs</source>
@@ -1797,11 +1797,11 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Emplois</translation>
+      <translation>Tâches</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
-      <translation>Aucun travail d'arrière-plan actif.</translation>
+      <translation>Aucune tâche d'arrière-plan active.</translation>
     </string>
     <string>
       <source>Queued</source>
@@ -1809,7 +1809,7 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Emplois récents</translation>
+      <translation>Tâches récentes</translation>
     </string>
     <string>
       <source>Running</source>
@@ -1817,7 +1817,7 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Afficher les emplois</translation>
+      <translation>Afficher les tâches</translation>
     </string>
     <string>
       <source>Started</source>
@@ -1829,7 +1829,7 @@ Après ce lot : environ {after:,} caractères ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>active background job(s)</source>
-      <translation>travail(s) d'arrière-plan actif(s)</translation>
+      <translation>tâche(s) d'arrière-plan active(s)</translation>
     </string>
     <string>
       <source>Finished</source>

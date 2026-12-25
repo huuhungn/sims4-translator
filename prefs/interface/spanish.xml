@@ -1785,11 +1785,11 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Terminado: trabajo en primer plano</translation>
+      <translation>Terminada: tarea en primer plano</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Ocultar trabajos</translation>
+      <translation>Ocultar tareas</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -1797,11 +1797,11 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Empleos</translation>
+      <translation>Tareas</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
-      <translation>No hay trabajos en segundo plano activos.</translation>
+      <translation>No hay tareas activas en segundo plano.</translation>
     </string>
     <string>
       <source>Queued</source>
@@ -1809,7 +1809,7 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Trabajos recientes</translation>
+      <translation>Tareas recientes</translation>
     </string>
     <string>
       <source>Running</source>
@@ -1817,7 +1817,7 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Mostrar trabajos</translation>
+      <translation>Mostrar tareas</translation>
     </string>
     <string>
       <source>Started</source>
@@ -1829,7 +1829,7 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>active background job(s)</source>
-      <translation>trabajos activos en segundo plano</translation>
+      <translation>tareas activas en segundo plano</translation>
     </string>
     <string>
       <source>Finished</source>

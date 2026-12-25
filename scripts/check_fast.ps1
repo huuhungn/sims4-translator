@@ -54,6 +54,15 @@ try {
         python scripts\verify_interface_i18n.py --all --version 2.4.0 --strict-empty --strict-missing
     }
 
+    # The release workflow runs the same two checks; here they fail before a tag exists.
+    Invoke-Step 'Check the layout in every interface language' {
+        python scripts\visual_i18n_smoke.py --languages english brasil chinese danish french german indonesian italian polish russian spanish ukrainian vietnamese --version 2.4.0 --strict-layout --no-screenshots
+    }
+
+    Invoke-Step 'Check the layout with lengthened text' {
+        python scripts\visual_i18n_smoke.py --pseudo --version 2.4.0 --strict-layout --no-screenshots
+    }
+
     Invoke-Step 'Check Markdown links and images' {
         @'
 from pathlib import Path
