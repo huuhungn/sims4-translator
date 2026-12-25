@@ -734,6 +734,14 @@ class ModScanOpenTests(ModFolderTestCase):
                          {'Hello there': 'Xin chào bạn', 'Good night': 'Ngủ ngon', 'See you': 'See you'})
         self.assertEqual(messages, ['Filled 2 strings from paired translations.'])
 
+    def test_opening_a_mod_fills_shared_accents_from_a_vietnamese_file(self):
+        self.write('mod.package', {'ENG_US': {1: 'Hello there', 2: 'Good night', 3: 'Bread'}})
+        self.write('mod viet hoa.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: 'Bánh Mì'}})
+
+        self.wait_for_message(self.open_rows('mod.package'))
+
+        self.assertEqual(self.rows()['Bread'], ('Bánh Mì', FLAG_PROGRESS))
+
     def test_vietnamese_in_the_source_slot_of_the_opened_mod_is_kept(self):
         self.write('saved.package', {'ENG_US': {1: 'Xin chào bạn', 2: 'Ngủ ngon', 3: 'See you'}})
         self.write('older.package', {'VI_VN': {1: 'bản cũ', 3: 'Hẹn gặp lại'}})
