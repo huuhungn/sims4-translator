@@ -140,9 +140,13 @@ _SHARED = re.compile('[\u0102\u0103\u0110\u0111]')
 _NOT_VIETNAMESE = re.compile('[\u0218\u0219\u015e\u015f\u021a\u021b\u0162\u0163\u00ce\u00ee'
                              '\u010c\u010d\u0106\u0107\u017d\u017e\u0160\u0161]')
 
+# Vietnamese vowels that French, Italian or Portuguese write too: they count only in a mostly Vietnamese file.
+_ACCENTED = re.compile('[\u00c0-\u00c3\u00c8-\u00ca\u00cc\u00cd\u00d2-\u00d5\u00d9\u00da\u00dd'
+                       '\u00e0-\u00e3\u00e8-\u00ea\u00ec\u00ed\u00f2-\u00f5\u00f9\u00fa\u00fd]')
+
 
 def has_vietnamese(text: str) -> bool:
-    # shortcut: Vietnamese only, and a string without any of these letters ("Con ma", "Bàn") counts as English;
+    # shortcut: Vietnamese only, and a string without any of these letters ("Con ma") counts as English;
     # add a word list if that undercounts real translations.
     text = unicodedata.normalize('NFC', text)
     return bool(_VIETNAMESE.search(text) or (_SHARED.search(text) and not _NOT_VIETNAMESE.search(text)))
@@ -163,13 +167,19 @@ def _is_vietnamese_file(strings: dict) -> bool:
     return sum(map(has_vietnamese, texts)) * 2 > len(texts)
 
 
+def _is_translated_in_vietnamese_file(text: str) -> bool:
+    """Names without any mark stay uncounted; numbers and symbols need no translating."""
+    return (has_vietnamese(text) or not has_letters(text)
+            or bool(_ACCENTED.search(unicodedata.normalize('NFC', text))))
+
+
 def source_slot_translations(name: str, strings: dict, destination: str) -> dict:
     """The strings of a translation package's source slot that are translations into the destination language."""
     if is_marked(name, destination):
         return strings
     if destination != 'VI_VN':
         return {}
-    return {key: text for key, text in strings.items() if has_vietnamese(text) or not has_letters(text)}
+    return {key: text for key, text in strings.items() if _is_translated_in_vietnamese_file(text)}
 
 
 def _is_translated(original: str, translation: str) -> bool:
@@ -198,9 +208,8 @@ def _build_rows(packages: list, destination: str) -> tuple:
         # Source-slot strings that are Vietnamese count as translated, one by one.
         counted = set()
         if vietnamese and not _is_other_language(source):
-            whole_file = name in translated_names  # its names and numbers need no translating
-            counted = {key for key, text in source.items()
-                       if has_vietnamese(text) or (whole_file and not has_letters(text))}
+            is_counted = _is_translated_in_vietnamese_file if name in translated_names else has_vietnamese
+            counted = {key for key, text in source.items() if is_counted(text)}
         if name in translated_names and not translations and not plain_keys.isdisjoint(originals):
             originals, translations = {}, source_slot_translations(name, originals, destination)
         elif not source and not source_keys.isdisjoint(fallback):
