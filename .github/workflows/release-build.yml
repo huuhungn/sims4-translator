@@ -65,6 +65,7 @@ jobs:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
           python scripts\visual_i18n_smoke.py --languages english german russian ukrainian brasil chinese vietnamese --version $env:RELEASE_VERSION --strict-layout --screenshots
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python scripts\visual_i18n_smoke.py --pseudo --version $env:RELEASE_VERSION --strict-layout --screenshots
 
       - name: Upload visual i18n QA screenshots

@@ -401,7 +401,7 @@
     </string>
     <string>
       <source>Approve</source>
-      <translation>Approvare</translation>
+      <translation>Approva</translation>
     </string>
     <string>
       <source>Approve all translations</source>
@@ -417,7 +417,7 @@
     </string>
     <string>
       <source>Export</source>
-      <translation>Esportazione</translation>
+      <translation>Esporta</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Aperto</translation>
+      <translation>Apri</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -1773,7 +1773,7 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Chiaro</translation>
+      <translation>Cancella</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1785,11 +1785,11 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Finito: lavoro in primo piano</translation>
+      <translation>Completata: attività in primo piano</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Nascondi posti di lavoro</translation>
+      <translation>Nascondi attività</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -1797,11 +1797,11 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Lavori</translation>
+      <translation>Attività</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
-      <translation>Nessun lavoro in background attivo.</translation>
+      <translation>Nessuna attività in background in corso.</translation>
     </string>
     <string>
       <source>Queued</source>
@@ -1809,15 +1809,15 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Lavori recenti</translation>
+      <translation>Attività recenti</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Correre</translation>
+      <translation>In esecuzione</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Mostra lavori</translation>
+      <translation>Mostra attività</translation>
     </string>
     <string>
       <source>Started</source>
@@ -1825,11 +1825,11 @@ Dopo questo batch: circa {after:,} caratteri ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Funzionante</translation>
+      <translation>In corso</translation>
     </string>
     <string>
       <source>active background job(s)</source>
-      <translation>lavori in background attivi</translation>
+      <translation>attività in background in corso</translation>
     </string>
     <string>
       <source>Finished</source>

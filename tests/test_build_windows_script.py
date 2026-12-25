@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -64,7 +66,24 @@ class BuildWindowsScriptTests(unittest.TestCase):
             'python scripts\\verify_interface_i18n.py --all --version 2.4.0 --strict-empty --strict-missing',
             script,
         )
+        self.assertIn('python scripts\\visual_i18n_smoke.py --languages english brasil chinese danish french german indonesian italian polish russian spanish ukrainian vietnamese --version 2.4.0 --strict-layout', script)
+        self.assertIn('python scripts\\visual_i18n_smoke.py --pseudo --version 2.4.0 --strict-layout', script)
         self.assertIn('git diff --check', script)
+
+    @unittest.skipUnless(shutil.which('powershell'), 'needs Windows PowerShell')
+    def test_a_failed_step_stops_the_script(self):
+        for name in ('check_fast', 'build_windows', 'check_release'):
+            script = Path(f'scripts/{name}.ps1').read_text(encoding='utf-8')
+            step = re.search(r'^function Invoke-Step \{.*?^\}', script, re.S | re.M).group()
+            for code, reached in ((0, True), (3, False)):
+                with self.subTest(script=name, exit_code=code):
+                    result = subprocess.run(
+                        ['powershell', '-NoProfile', '-Command',
+                         f"$ErrorActionPreference = 'Stop'\n{step}\n"
+                         f"Invoke-Step 'Sample' {{ cmd /c exit {code} }}\nWrite-Host 'next step'"],
+                        capture_output=True, text=True, timeout=60)
+                    self.assertEqual('next step' in result.stdout, reached)
+                    self.assertEqual(result.returncode == 0, reached)
 
     def test_release_check_keeps_gui_output_requirement_outside_clean_build(self):
         script = Path('scripts/check_release.ps1').read_text(encoding='utf-8')

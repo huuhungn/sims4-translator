@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>Простой</translation>
+      <translation>Ожидание</translation>
     </string>
     <string>
       <source>Import</source>
@@ -545,7 +545,7 @@
     </string>
     <string>
       <source>draft</source>
-      <translation>проект</translation>
+      <translation>черновик</translation>
     </string>
     <string>
       <source>needs review</source>
@@ -1785,19 +1785,19 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Выполнено: работа на переднем плане</translation>
+      <translation>Выполнено: задание на переднем плане</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Скрыть вакансии</translation>
+      <translation>Скрыть задания</translation>
     </string>
     <string>
       <source>Idle</source>
-      <translation>Простой</translation>
+      <translation>Ожидание</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Вакансии</translation>
+      <translation>Задания</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
@@ -1809,23 +1809,23 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Недавние вакансии</translation>
+      <translation>Недавние задания</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Бег</translation>
+      <translation>Выполняется</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Показать вакансии</translation>
+      <translation>Показать задания</translation>
     </string>
     <string>
       <source>Started</source>
-      <translation>Началось</translation>
+      <translation>Запущено</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Работаю</translation>
+      <translation>Обработка</translation>
     </string>
     <string>
       <source>active background job(s)</source>

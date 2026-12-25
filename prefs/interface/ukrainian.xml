@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>Бездіяльність</translation>
+      <translation>Очікування</translation>
     </string>
     <string>
       <source>Import</source>
@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>відкритий</translation>
+      <translation>Відкрити</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -545,7 +545,7 @@
     </string>
     <string>
       <source>draft</source>
-      <translation>проект</translation>
+      <translation>чернетка</translation>
     </string>
     <string>
       <source>needs review</source>
@@ -1773,7 +1773,7 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Clear</source>
-      <translation>ясно</translation>
+      <translation>Очистити</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1789,15 +1789,15 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Приховати робочі місця</translation>
+      <translation>Приховати завдання</translation>
     </string>
     <string>
       <source>Idle</source>
-      <translation>Бездіяльність</translation>
+      <translation>Очікування</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Вакансії</translation>
+      <translation>Завдання</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
@@ -1809,23 +1809,23 @@ After this batch: about {after:,} characters ({percent:.1f}%).</source>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Останні вакансії</translation>
+      <translation>Останні завдання</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Біг</translation>
+      <translation>Виконується</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Показати робочі місця</translation>
+      <translation>Показати завдання</translation>
     </string>
     <string>
       <source>Started</source>
-      <translation>розпочато</translation>
+      <translation>Розпочато</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Працює</translation>
+      <translation>Обробка</translation>
     </string>
     <string>
       <source>active background job(s)</source>

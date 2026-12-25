@@ -13,7 +13,12 @@ function Invoke-Step {
     )
 
     Write-Host "==> $Name"
+    # PowerShell does not stop on a failed program, so check its exit code here.
+    $global:LASTEXITCODE = 0
     & $Command
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Name failed with exit code $LASTEXITCODE."
+    }
 }
 
 Push-Location $RepoRoot
@@ -34,6 +39,7 @@ try {
                 python -m ruff check . --select E9,F63,F7,F82
             } else {
                 Write-Warning 'Ruff is not installed; install requirements-dev.txt to enable focused lint checks.'
+                $global:LASTEXITCODE = 0
             }
         }
     }
@@ -52,6 +58,15 @@ try {
 
     Invoke-Step 'Verify interface coverage' {
         python scripts\verify_interface_i18n.py --all --version 2.4.0 --strict-empty --strict-missing
+    }
+
+    # The release workflow checks the layout too; here a problem shows before a tag exists.
+    Invoke-Step 'Check the layout in every interface language' {
+        python scripts\visual_i18n_smoke.py --languages english brasil chinese danish french german indonesian italian polish russian spanish ukrainian vietnamese --version 2.4.0 --strict-layout --no-screenshots
+    }
+
+    Invoke-Step 'Check the layout with lengthened text' {
+        python scripts\visual_i18n_smoke.py --pseudo --version 2.4.0 --strict-layout --no-screenshots
     }
 
     Invoke-Step 'Check Markdown links and images' {

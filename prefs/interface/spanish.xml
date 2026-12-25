@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>inactivo</translation>
+      <translation>Inactivo</translation>
     </string>
     <string>
       <source>Import</source>
@@ -449,7 +449,7 @@
     </string>
     <string>
       <source>Open</source>
-      <translation>Abierto</translation>
+      <translation>Abrir</translation>
     </string>
     <string>
       <source>Open Editor</source>
@@ -1773,35 +1773,35 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Clear</source>
-      <translation>Borrar</translation>
+      <translation>Limpiar</translation>
     </string>
     <string>
       <source>Done</source>
-      <translation>hecho</translation>
+      <translation>Hecho</translation>
     </string>
     <string>
       <source>Error</source>
-      <translation>error</translation>
+      <translation>Error</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Terminado: trabajo en primer plano</translation>
+      <translation>Terminada: tarea en primer plano</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Ocultar trabajos</translation>
+      <translation>Ocultar tareas</translation>
     </string>
     <string>
       <source>Idle</source>
-      <translation>inactivo</translation>
+      <translation>Inactivo</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Empleos</translation>
+      <translation>Tareas</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
-      <translation>No hay trabajos en segundo plano activos.</translation>
+      <translation>No hay tareas activas en segundo plano.</translation>
     </string>
     <string>
       <source>Queued</source>
@@ -1809,27 +1809,27 @@ Después de este lote: aproximadamente {after:,} caracteres ({percent:.1f}%).</t
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Trabajos recientes</translation>
+      <translation>Tareas recientes</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>corriendo</translation>
+      <translation>En curso</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Mostrar trabajos</translation>
+      <translation>Mostrar tareas</translation>
     </string>
     <string>
       <source>Started</source>
-      <translation>iniciado</translation>
+      <translation>Iniciado</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>trabajando</translation>
+      <translation>Procesando</translation>
     </string>
     <string>
       <source>active background job(s)</source>
-      <translation>trabajos activos en segundo plano</translation>
+      <translation>tareas activas en segundo plano</translation>
     </string>
     <string>
       <source>Finished</source>

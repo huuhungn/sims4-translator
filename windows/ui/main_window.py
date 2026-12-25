@@ -488,7 +488,6 @@ class Ui_MainWindow(object):
 
         self.selection_status = QLabel('Idle', bar)
         self.selection_status.setObjectName('selectionStatus')
-        self.selection_status.setMinimumWidth(92)
         self.selection_status.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.selection_validate = QPushButton('Approve', bar)
@@ -662,5 +661,8 @@ class Ui_MainWindow(object):
         self.command_scope_layout.addWidget(self.filter_clear, 0, 6)
         self.command_scope_layout.setColumnStretch(2, 2)
         self.command_scope_layout.setColumnStretch(4, 1)
+        # In a narrow window the two lists give way before the buttons beside them are cut.
+        self.filter_file.setMinimumWidth(180)
+        self.filter_instance.setMinimumWidth(132)
 
         self.command_layout.addWidget(self.command_scope_group)

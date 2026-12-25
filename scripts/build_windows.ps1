@@ -23,7 +23,12 @@ function Invoke-Step {
     )
 
     Write-Host "==> $Name"
+    # PowerShell does not stop on a failed program, so check its exit code here.
+    $global:LASTEXITCODE = 0
     & $Command
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Name failed with exit code $LASTEXITCODE."
+    }
 }
 
 Push-Location $RepoRoot

@@ -545,7 +545,7 @@
     </string>
     <string>
       <source>draft</source>
-      <translation>projekt</translation>
+      <translation>szkic</translation>
     </string>
     <string>
       <source>needs review</source>
@@ -1773,7 +1773,7 @@ Po tej partii: około {after:,} znaków ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Jasne</translation>
+      <translation>Wyczyść</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1785,11 +1785,11 @@ Po tej partii: około {after:,} znaków ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Ukończony: praca na pierwszym planie</translation>
+      <translation>Ukończono: zadanie na pierwszym planie</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Ukryj oferty pracy</translation>
+      <translation>Ukryj zadania</translation>
     </string>
     <string>
       <source>Idle</source>
@@ -1797,7 +1797,7 @@ Po tej partii: około {after:,} znaków ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Praca</translation>
+      <translation>Zadania</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
@@ -1809,23 +1809,23 @@ Po tej partii: około {after:,} znaków ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Najnowsze oferty pracy</translation>
+      <translation>Ostatnie zadania</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Bieganie</translation>
+      <translation>W toku</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Pokaż oferty pracy</translation>
+      <translation>Pokaż zadania</translation>
     </string>
     <string>
       <source>Started</source>
-      <translation>Rozpoczęło się</translation>
+      <translation>Rozpoczęto</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Pracujący</translation>
+      <translation>Przetwarzanie</translation>
     </string>
     <string>
       <source>active background job(s)</source>

@@ -401,7 +401,7 @@
     </string>
     <string>
       <source>Approve</source>
-      <translation>Menyetujui</translation>
+      <translation>Setujui</translation>
     </string>
     <string>
       <source>Approve all translations</source>
@@ -421,7 +421,7 @@
     </string>
     <string>
       <source>Idle</source>
-      <translation>Menganggur</translation>
+      <translation>Siaga</translation>
     </string>
     <string>
       <source>Import</source>
@@ -1773,7 +1773,7 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Clear</source>
-      <translation>Jelas</translation>
+      <translation>Bersihkan</translation>
     </string>
     <string>
       <source>Done</source>
@@ -1785,39 +1785,39 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Finished: foreground job</source>
-      <translation>Selesai: pekerjaan latar depan</translation>
+      <translation>Selesai: tugas latar depan</translation>
     </string>
     <string>
       <source>Hide jobs</source>
-      <translation>Sembunyikan pekerjaan</translation>
+      <translation>Sembunyikan tugas</translation>
     </string>
     <string>
       <source>Idle</source>
-      <translation>Menganggur</translation>
+      <translation>Siaga</translation>
     </string>
     <string>
       <source>Jobs</source>
-      <translation>Pekerjaan</translation>
+      <translation>Tugas</translation>
     </string>
     <string>
       <source>No active background jobs.</source>
-      <translation>Tidak ada pekerjaan latar belakang yang aktif.</translation>
+      <translation>Tidak ada tugas latar belakang yang aktif.</translation>
     </string>
     <string>
       <source>Queued</source>
-      <translation>Mengantri</translation>
+      <translation>Dalam antrean</translation>
     </string>
     <string>
       <source>Recent jobs</source>
-      <translation>Pekerjaan terkini</translation>
+      <translation>Tugas terbaru</translation>
     </string>
     <string>
       <source>Running</source>
-      <translation>Berlari</translation>
+      <translation>Berjalan</translation>
     </string>
     <string>
       <source>Show jobs</source>
-      <translation>Tunjukkan pekerjaan</translation>
+      <translation>Tampilkan tugas</translation>
     </string>
     <string>
       <source>Started</source>
@@ -1825,11 +1825,11 @@ Setelah batch ini: sekitar {after:,} karakter ({percent:.1f}%).</translation>
     </string>
     <string>
       <source>Working</source>
-      <translation>Bekerja</translation>
+      <translation>Memproses</translation>
     </string>
     <string>
       <source>active background job(s)</source>
-      <translation>pekerjaan latar belakang aktif</translation>
+      <translation>tugas latar belakang aktif</translation>
     </string>
     <string>
       <source>Finished</source>

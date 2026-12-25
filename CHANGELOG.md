@@ -25,6 +25,8 @@
 - The sort arrow above the column header is no longer a clipped mark, the filter chips share one width, the pack summary in Options is no longer cut off, the translate dialog options no longer overlap, and disabled text is no longer drawn twice.
 - In a window lower than 720 pixels, the text preview and the open jobs drawer no longer cover each other: opening one closes the other, and the drawer returns when there is room.
 - Changing the interface language also updates the list of search modes, and a column header keeps its last word at 125% scale.
+- In a narrow window, the package and instance lists give way before the buttons and the status label beside them are cut.
+- The job drawer no longer calls background tasks "job offers" or "employment", a running task is no longer "jogging", and other labels with the wrong meaning (Open, Clear, Idle, Draft) are corrected in eleven interface languages.
 
 ## Version 2.3.9 - 2026-12-12
 
