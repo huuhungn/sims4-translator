@@ -13,6 +13,8 @@ These images are screenshots of The Sims 4 Translator Plus using synthetic or de
 | `workspace.png` | English README workspace section | English UI screenshot showing table-first workflow, Selection Preview, filters, token highlighting, and activity dock. |
 | `editor.png` | English README editor section | English UI screenshot showing Translation Studio and token safety. |
 | `validate-release.png` | English README validation section | English UI screenshot showing the pre-release validation report. |
+| `mod-scan.png` | English README mod folder section | English UI screenshot of the mod folder scan with invented package names. |
+| `vi/mod-scan.png` | Vietnamese README mod folder section | Vietnamese UI screenshot of the same invented scan result. |
 | `vi/workspace.png` | Vietnamese README workspace section | Vietnamese UI screenshot using demo translation data. |
 | `vi/editor.png` | Vietnamese README editor section | Vietnamese UI screenshot. Original source text remains English; translation text is Vietnamese. |
 | `vi/validate-release.png` | Vietnamese README validation section | Vietnamese UI screenshot showing localized validation labels and synthetic/demo issue data. |
