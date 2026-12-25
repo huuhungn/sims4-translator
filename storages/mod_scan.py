@@ -140,13 +140,14 @@ _SHARED = re.compile('[\u0102\u0103\u0110\u0111]')
 _NOT_VIETNAMESE = re.compile('[\u0218\u0219\u015e\u015f\u021a\u021b\u0162\u0163\u00ce\u00ee'
                              '\u010c\u010d\u0106\u0107\u017d\u017e\u0160\u0161]')
 
-# Vietnamese vowels that French, Italian or Portuguese write too: they count only in a mostly Vietnamese file.
-_ACCENTED = re.compile('[\u00c0-\u00c3\u00c8-\u00ca\u00cc\u00cd\u00d2-\u00d5\u00d9\u00da\u00dd'
-                       '\u00e0-\u00e3\u00e8-\u00ea\u00ec\u00ed\u00f2-\u00f5\u00f9\u00fa\u00fd]')
+# Vietnamese vowels that other languages (French, Italian, Portuguese...) write too: they count only in a mostly
+# Vietnamese file. shortcut: accented English left in such a file ("Café") counts too; compare with the mod if needed.
+_ACCENTED = re.compile('[\u00c0-\u00c3\u00c8-\u00ca\u00cc\u00cd\u00d2-\u00d5\u00d9\u00da\u00dd\u0128\u0168'
+                       '\u00e0-\u00e3\u00e8-\u00ea\u00ec\u00ed\u00f2-\u00f5\u00f9\u00fa\u00fd\u0129\u0169]')
 
 
 def has_vietnamese(text: str) -> bool:
-    # shortcut: Vietnamese only, and a string without any of these letters ("Con ma") counts as English;
+    # shortcut: Vietnamese only, and a string without any of these letters ("Con ma", "Bàn") counts as English;
     # add a word list if that undercounts real translations.
     text = unicodedata.normalize('NFC', text)
     return bool(_VIETNAMESE.search(text) or (_SHARED.search(text) and not _NOT_VIETNAMESE.search(text)))
@@ -169,8 +170,9 @@ def _is_vietnamese_file(strings: dict) -> bool:
 
 def _is_translated_in_vietnamese_file(text: str) -> bool:
     """Names without any mark stay uncounted; numbers and symbols need no translating."""
+    text = unicodedata.normalize('NFC', text)
     return (has_vietnamese(text) or not has_letters(text)
-            or bool(_ACCENTED.search(unicodedata.normalize('NFC', text))))
+            or bool(_ACCENTED.search(text) and not _NOT_VIETNAMESE.search(text)))
 
 
 def source_slot_translations(name: str, strings: dict, destination: str) -> dict:
@@ -190,10 +192,11 @@ def _build_rows(packages: list, destination: str) -> tuple:
     # "Save as package writes to the English slot" leaves the translation in the source slot; only the
     # language in the file name or, for Vietnamese, the text itself tells it from an original.
     vietnamese = destination == 'VI_VN'
-    translated_names = {
+    vietnamese_names = {
         name for _path, name, source, _fallback, _translations, _error in packages
-        if is_marked(name, destination) or (vietnamese and _is_vietnamese_file(source))
+        if vietnamese and _is_vietnamese_file(source)
     }
+    translated_names = vietnamese_names | {package[1] for package in packages if is_marked(package[1], destination)}
     plain_keys = set()
     source_keys = set()  # keys that exist in the source language itself
     for _path, name, source, fallback, _translations, _error in packages:
@@ -208,8 +211,10 @@ def _build_rows(packages: list, destination: str) -> tuple:
         # Source-slot strings that are Vietnamese count as translated, one by one.
         counted = set()
         if vietnamese and not _is_other_language(source):
-            is_counted = _is_translated_in_vietnamese_file if name in translated_names else has_vietnamese
-            counted = {key for key, text in source.items() if is_counted(text)}
+            whole_file = name in translated_names  # its names and numbers need no translating
+            counted = {key for key, text in source.items()
+                       if has_vietnamese(text) or (whole_file and not has_letters(text))
+                       or (name in vietnamese_names and _is_translated_in_vietnamese_file(text))}
         if name in translated_names and not translations and not plain_keys.isdisjoint(originals):
             originals, translations = {}, source_slot_translations(name, originals, destination)
         elif not source and not source_keys.isdisjoint(fallback):
